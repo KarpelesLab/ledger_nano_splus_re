@@ -572,5 +572,185 @@
    "C19.2"
   ],
   "note": "hi-res islands: VSYS/VREG_2V7/VDD with C19"
+ },
+ {
+  "net": "U3_P1",
+  "layer": "B",
+  "pts": [
+   "TP3.1",
+   "v28"
+  ],
+  "note": "back photo"
+ },
+ {
+  "net": "J1_1",
+  "layer": "B",
+  "pts": [
+   "J1.1",
+   [
+    4.0,
+    5.3
+   ],
+   [
+    5.3,
+    3.8
+   ],
+   [
+    6.9,
+    3.8
+   ],
+   [
+    7.4,
+    3.3
+   ],
+   "TP14.1"
+  ],
+  "note": "back photo"
+ },
+ {
+  "net": "TP1_NET",
+  "layer": "B",
+  "pts": [
+   "TP1.1",
+   [
+    22.0,
+    2.2
+   ],
+   "v59"
+  ],
+  "note": "back photo"
+ },
+ {
+  "net": "TP1_NET",
+  "layer": "F",
+  "pts": [
+   "v59",
+   "R2.2"
+  ],
+  "note": "front photo"
+ },
+ {
+  "net": "U5_EN",
+  "layer": "B",
+  "pts": [
+   "TP16.1",
+   [
+    27.3,
+    3.0
+   ],
+   "v81"
+  ],
+  "note": "back photo"
+ },
+ {
+  "net": "U5_EN",
+  "layer": "F",
+  "pts": [
+   "v81",
+   "U5.3"
+  ],
+  "note": "front photo"
+ },
+ {
+  "net": "U5_EN",
+  "layer": "B",
+  "pts": [
+   "TP16.1",
+   [
+    24.4,
+    3.6
+   ],
+   [
+    17.0,
+    3.6
+   ],
+   "v44"
+  ],
+  "note": "back photo"
+ },
+ {
+  "net": "TP21_NET",
+  "layer": "B",
+  "pts": [
+   "TP21.1",
+   [
+    34.2,
+    3.6
+   ],
+   "v96"
+  ],
+  "note": "back photo"
+ },
+ {
+  "net": "TP21_NET",
+  "layer": "F",
+  "pts": [
+   "v96",
+   "D4.1"
+  ],
+  "note": "front photo"
+ },
+ {
+  "net": "J2_8",
+  "layer": "F",
+  "pts": [
+   "v104",
+   "J2.8"
+  ],
+  "note": "front photo"
+ },
+ {
+  "net": "TP20_NET",
+  "layer": "B",
+  "pts": [
+   "TP20.1",
+   "v101"
+  ],
+  "note": "back photo"
+ },
+ {
+  "net": "TP15_NET",
+  "layer": "B",
+  "pts": [
+   "TP15.1",
+   "v102"
+  ],
+  "note": "back photo"
+ },
+ {
+  "net": "TP15_NET",
+  "layer": "B",
+  "pts": [
+   "TP15.1",
+   "v97"
+  ],
+  "note": "back photo"
+ },
+ {
+  "net": "J2_10",
+  "layer": "F",
+  "pts": [
+   "D2.1",
+   "J2.10"
+  ],
+  "note": "front photo"
+ },
+ {
+  "net": "J2_11",
+  "layer": "F",
+  "pts": [
+   "J2.11",
+   "v103"
+  ],
+  "note": "front photo"
+ },
+ {
+  "net": "J2_13",
+  "layer": "F",
+  "pts": [
+   "J2.13",
+   "v105"
+  ],
+  "note": "front photo"
  }
 ]
