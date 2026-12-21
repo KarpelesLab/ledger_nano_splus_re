@@ -76,7 +76,10 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
   (no isolation ring in the back pour), so the ESD diodes' common side (D2/D3/D5 pin 2, C17.2) is GND. USB test pads: **TP29 = D+** (PA12 → v70 → v103 → pad 11), **TP30 = D−** (PA11 → v71 → v104 → pad 8, and v104 → back lane → v105 → pad 13).
   J2 back pin B6 ← v102 ← TP15/D1/C17 (lane clear).
 - **VBUS** also reaches L1.2 (front lane under the SW2 label → v44), U5 EN (TP16) and R13 (DISCH resistor, via v85 → v81).
-- **Q1**: pin 3 ← v72 ← v76 ← R14.1.
+- **Q1 = PMOS VBUS load switch** (textbook STUSB4500 sink): source (pin 2) = **VBUS_IN** (R15.1 → v75 → Q1.2 on the
+  front, v75 → back lane along y≈9.1 → v97/TP15/C17/D1 → v102 → USB-C back pin B6); gate (pin 1) ← v72 ← v76 ← R14 ←
+  VBUS_EN_SNK, R12 gate-to-source pull-up; drain (pin 3) = the board's VBUS (LDO, boost, R13), its copper hidden
+  (inferred).
 
 - **Display (J1, Hirose BM20)** — every J1 lane read on the back (raw close-ups 014159/014204, 400–550 px/mm,
   binarized); the lanes are nested so they cannot cross, and all functions match the Nano X pinout:
@@ -137,7 +140,7 @@ their QFN pad.
 
 - **On a net** (traced or read from copper islands): all other pads.
 - **No copper leaves the pad on either outer layer, probably not connected** (marked no-connect in KiCad):
-  J2.1, J2.3, J2.6, J2.7, J2.9, J2.14, J2.15, J2.18, J2.20, U2.2, U2.3, U2.6, U2.7, U2.8, U2.9, U2.10, U2.11, U2.12, U2.13, U2.14, U2.15, U2.16, U2.25, U2.26, U2.27, U2.28, U2.29, U2.30, U2.32, U4.3, U4.11, U4.14, U4.15, U4.17, U3.4, U5.4, J1.13, J1.14, J1.15, J1.16, R12.2, R14.2.
+  J2.1, J2.3, J2.6, J2.7, J2.9, J2.14, J2.15, J2.18, J2.20, U2.2, U2.3, U2.6, U2.7, U2.8, U2.9, U2.10, U2.11, U2.12, U2.13, U2.14, U2.15, U2.16, U2.25, U2.26, U2.27, U2.28, U2.29, U2.30, U2.32, U4.3, U4.11, U4.14, U4.15, U4.17, U3.4, U5.4, J1.13, J1.14, J1.15, J1.16, R14.2.
 - **Inner layer** (the board has more than two layers): SE inner balls C2–C5 escape on an inner layer. Exactly four
   signals reach it through vias whose outer copper is only a dead-end stub, so by elimination they map one-to-one:
   **C2 → display D/C# (J1.5 → TP11 → v24), C3 → right button (v119/TP1), C4 → TP10 (v113), C5 → display MOSI

@@ -955,32 +955,6 @@
   "note": "back island J1.12-v3; J1.12 = panel VCC on the Nano X pinout"
  },
  {
-  "net": "N_C18_1",
-  "layer": "F",
-  "pts": [
-   "Q1.2",
-   "v77"
-  ],
-  "note": "front island Q1.2-v77; v77 on the C18.1/U4.19/U4.20 island"
- },
- {
-  "net": "Q1_P3",
-  "layer": "F",
-  "pts": [
-   "Q1.3",
-   "v72"
-  ],
-  "note": "front island Q1-v72/v75"
- },
- {
-  "net": "Q1_P3",
-  "layer": "F",
-  "pts": [
-   "Q1.3",
-   "v75"
-  ]
- },
- {
   "net": "DISP_MOSI",
   "layer": "B",
   "pts": [
@@ -1282,7 +1256,7 @@
   "note": "raw front 014128: lane between two gaps under the SW2 label"
  },
  {
-  "net": "Q1_P3",
+  "net": "Q1_GATE",
   "layer": "B",
   "pts": [
    "v76",
@@ -1921,7 +1895,7 @@
   "note": "front: lane from C1.1 right along y=9.3, then down the right side of R4.2/R1.2 (pull-up rail)"
  },
  {
-  "net": "Q1_P3",
+  "net": "Q1_GATE",
   "layer": "F",
   "pts": [
    "v76",
@@ -2468,7 +2442,7 @@
   "note": "stub (gaps.py): 0.13 mm segmentation gap between Polygon and Polygon, continuous copper on the photo"
  },
  {
-  "net": "N_Q1_1",
+  "net": "Q1_GATE",
   "layer": "F",
   "w": 0.1,
   "pts": [
@@ -2783,5 +2757,90 @@
    "J2.B4"
   ],
   "note": "raw back 014226 (190 px/mm binarized): lane from TP30 down-right, along y=8.95, then up into back pin B4"
+ },
+ {
+  "net": "Q1_GATE",
+  "layer": "F",
+  "w": 0.12,
+  "pts": [
+   "Q1.1",
+   [
+    24.75,
+    11.6
+   ],
+   [
+    25.05,
+    11.45
+   ],
+   "v72"
+  ],
+  "note": "raw front 014137 (binarized): v72 lobe tail runs under the silk bar into Q1.1 (medium: under silk)"
+ },
+ {
+  "net": "VBUS_IN",
+  "layer": "F",
+  "w": 0.15,
+  "pts": [
+   "R15.1",
+   [
+    26.0,
+    9.6
+   ],
+   "v75",
+   [
+    26.05,
+    11.3
+   ],
+   "Q1.2"
+  ],
+  "note": "raw front 014137 (280 px/mm): one straight lane R15.1 -> v75 -> Q1.2"
+ },
+ {
+  "net": "VBUS_IN",
+  "layer": "B",
+  "w": 0.15,
+  "pts": [
+   "v75",
+   [
+    26.4,
+    10.2
+   ],
+   [
+    27.3,
+    9.1
+   ],
+   [
+    31.3,
+    9.1
+   ],
+   [
+    32.1,
+    9.95
+   ],
+   [
+    32.9,
+    10.85
+   ],
+   [
+    32.9,
+    12.6
+   ],
+   "v97"
+  ],
+  "note": "raw back 014214/014220: v75 lane up-right, along y=9.1 between the TP17 label lines, diagonal down-right past v94, down under the TP15 label into v97 (VBUS_IN)"
+ },
+ {
+  "net": "VBUS_IN",
+  "layer": "F",
+  "w": 0.12,
+  "pts": [
+   "Q1.2",
+   [
+    26.12,
+    12.45
+   ],
+   "R12.2"
+  ],
+  "note": "raw front 014137: narrow neck from Q1.2 down to R12.2 (medium) - R12 = gate-source pull-up of the PMOS switch"
  }
 ]
