@@ -235,5 +235,107 @@
    "TP28.1"
   ],
   "note": "confirmed by owner 2026-12-22"
+ },
+ {
+  "net": "U4_DISCH",
+  "layer": "F",
+  "pts": [
+   "R13.1",
+   [
+    30.25,
+    5.2
+   ],
+   "U4.9"
+  ]
+ },
+ {
+  "net": "U4_VBUS_EN_SNK",
+  "layer": "F",
+  "pts": [
+   "U4.16",
+   "v80"
+  ]
+ },
+ {
+  "net": "U4_VBUS_EN_SNK",
+  "layer": "B",
+  "pts": [
+   "v80",
+   "TP19.1"
+  ]
+ },
+ {
+  "net": "TP17",
+  "layer": "B",
+  "pts": [
+   "TP17.1",
+   [
+    28.55,
+    11.15
+   ],
+   "v86"
+  ]
+ },
+ {
+  "net": "U4_SDA",
+  "layer": "F",
+  "pts": [
+   "U4.8",
+   [
+    30.75,
+    5.2
+   ],
+   "v88"
+  ],
+  "note": "likely: front path to v88 partly hidden"
+ },
+ {
+  "net": "U4_SDA",
+  "layer": "B",
+  "pts": [
+   "v88",
+   [
+    30.7,
+    4.0
+   ],
+   [
+    30.4,
+    3.3
+   ],
+   "TP5.1"
+  ]
+ },
+ {
+  "net": "U4_SCL",
+  "layer": "F",
+  "pts": [
+   "U4.7",
+   [
+    31.2,
+    5.25
+   ],
+   [
+    31.7,
+    5.0
+   ],
+   [
+    31.7,
+    4.3
+   ],
+   "v91"
+  ],
+  "note": "likely: front path to v91 partly hidden"
+ },
+ {
+  "net": "U4_SCL",
+  "layer": "B",
+  "pts": [
+   "v91",
+   [
+    32.3,
+    3.4
+   ],
+   "TP4.1"
+  ]
  }
 ]
