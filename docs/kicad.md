@@ -115,7 +115,7 @@ their QFN pad.
 - **On a net** (traced or read from copper islands): all other pads.
 - **No copper leaves the pad on either outer layer, probably not connected** (marked no-connect in KiCad):
   J2.1, J2.3, J2.4, J2.6, J2.7, J2.9, J2.14, J2.15, J2.18, J2.20, U2.2, U2.3, U2.6, U2.7, U2.8, U2.9, U2.10, U2.11, U2.12, U2.13, U2.14, U2.15, U2.16, U2.25, U2.26, U2.27, U2.28, U2.29, U2.30, U2.32, U4.11, U4.14, U4.15, U4.17, U3.4, U5.4, J1.13, J1.14, J1.15, J1.16, R12.2, R14.2.
-- **Inner layer only**: SE balls C2–C5. MOSI (… TP8 → v38) and the right button (SW1 → TP1 → v120, a mask-covered via) reach
+- **Inner layer only**: SE balls C2–C5. MOSI (… TP8 → v38) and the right button (SW1 → TP1 → v119, a mask-covered via) reach
   through vias with no copper on the other outer layer, so they land on two of C2–C5 via an inner layer. J1.5 → C14.2/TP22 and
   J1.9 → v14 (U3 pin 6 node) are traced (medium).
 - **Inferred by function** where the outer copper stops: VBUS on L1.2 (boost input), U5.1 (LDO input), R15.1 (VBUS sense); GND on TP18.
