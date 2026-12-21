@@ -77,7 +77,7 @@ PARTS = {
 for i in range(1, 6):
     PARTS.setdefault("D%d" % i, dict(title="Diode (marked P)", package="SOD-523",
                                      notes="Next to the USB-C receptacle: probably ESD protection."))
-TESTPADS = {"TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
+TESTPADS = {"TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
             "TP28": "MCU NRST (pin 4), on C3 (confirmed by the owner)"}
 
 # SE ball names (top view, A1 = silk-dot corner), from docs/secure_element.md
@@ -115,6 +115,8 @@ NETS = {
     "SE_C2_TP11": "SE ball C2 -> inner layer -> v24 -> test pad TP11 (pairing inferred).",
     "SE_C4_TP10": "SE ball C4 -> inner layer -> v113 -> test pad TP10 (pairing inferred).",
     "DISP_MOSI": "Display MOSI: J1 pin 1 -> TP14 -> v32 -> v37 -> TP8 -> v38 -> inner layer -> SE ball C5 (ball pairing inferred).",
+    "SWDIO": "SWD data: MCU PA13 -> v64 -> back -> v68 -> v117 -> test pad TP25.",
+    "SWCLK": "SWD clock: MCU PA14 -> v62 -> back -> test pad TP24 (medium).",
     "BTN_RIGHT": "Right button SW1 -> v89 -> back lane along the top edge -> TP1 (R2 pull-up via v59) -> v119 -> inner layer -> SE ball C3 (ball pairing inferred).",
     "BTN_LEFT": "Left button SW2 -> v34 -> TP2 -> back -> v33 -> R4 (pull-up to +3V0) -> SE ball A3: the SE reads the button directly.",
     "SW2_SIG": "Left button SW2 to test pad TP2 (MCU side not traced yet).",

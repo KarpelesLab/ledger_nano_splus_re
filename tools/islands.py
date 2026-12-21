@@ -28,7 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HIRES = os.environ.get("HIRES")
 SCALE = 1.5 if HIRES else 1.0
 PX, O = 200.0 * SCALE, 220 * SCALE
-REACH = int(17 * SCALE) | 1
+REACH = int(os.environ.get("REACH", 17 * SCALE)) | 1
 CACHE = os.path.join(ROOT, "tools", ".islands_cache.npz")
 
 
