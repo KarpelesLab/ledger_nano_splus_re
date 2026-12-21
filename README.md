@@ -3,6 +3,8 @@
 Hardware reverse-engineering notes for the Ledger Nano S+. The current focus is the
 secure element, which the Nano S+, Flex and Stax all share.
 
+**Interactive 3D board viewer: https://karpeleslab.github.io/ledger_nano_splus_re/**
+
 ## Contents
 
 | Path | What |
