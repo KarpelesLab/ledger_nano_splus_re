@@ -565,7 +565,8 @@ def build_pcb(sym_uuids, with_copper=True):
     allnets = set(NETS)
     copper = json.load(open(COPPER_FILE)) if (with_copper and os.path.exists(COPPER_FILE)) else {}
     for c in copper.get("polys", []):
-        allnets.add(c["net"])
+        if c.get("net"):
+            allnets.add(c["net"])
     for v in copper.get("vias", []):
         if v.get("net"):
             allnets.add(v["net"])
