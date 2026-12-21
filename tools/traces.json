@@ -902,35 +902,6 @@
   "note": "raw close-up 014122: v9 teardrop trace to v19"
  },
  {
-  "net": "DISP_VDD",
-  "layer": "B",
-  "pts": [
-   "J1.11",
-   [
-    4.4,
-    7.8
-   ],
-   [
-    5.3,
-    7.85
-   ],
-   [
-    5.5,
-    8.3
-   ],
-   [
-    5.5,
-    9.6
-   ],
-   [
-    4.95,
-    10.6
-   ],
-   "v11"
-  ],
-  "note": "medium: lane followed on raw 014159; lower part inferred"
- },
- {
   "net": "BTN_LEFT",
   "layer": "B",
   "pts": [
@@ -1211,35 +1182,6 @@
   "note": "raw back close-up 014159/014204 (J1 lanes): lane past C16 (decoupling) down to v11"
  },
  {
-  "net": "DISP_VDD",
-  "layer": "B",
-  "pts": [
-   "C16.2",
-   [
-    5.35,
-    11.6
-   ],
-   "v11"
-  ]
- },
- {
-  "net": "DISP_VDD",
-  "layer": "F",
-  "pts": [
-   "v11",
-   [
-    5.0,
-    11.8
-   ],
-   [
-    6.8,
-    9.9
-   ],
-   "R16.1"
-  ],
-  "note": "front close-up 014122: diagonal v11 -> R16.1"
- },
- {
   "net": "SE_D2",
   "layer": "F",
   "pts": [
@@ -1280,5 +1222,80 @@
    "v10"
   ],
   "note": "medium: right-column frame lane on raw back 014159 -> v10; J1.5 = D/C# on the Nano X pinout"
+ },
+ {
+  "net": "DISP_VDD",
+  "layer": "B",
+  "pts": [
+   "C16.2",
+   [
+    5.45,
+    9.4
+   ],
+   [
+    5.4,
+    8.0
+   ],
+   [
+    4.6,
+    7.65
+   ],
+   "J1.11"
+  ],
+  "note": "raw back 014159: C16.2 lane up to J1.11"
+ },
+ {
+  "net": "SE_C1",
+  "layer": "B",
+  "pts": [
+   "v11",
+   [
+    4.9,
+    11.5
+   ],
+   [
+    4.9,
+    9.4
+   ],
+   [
+    4.4,
+    9.2
+   ],
+   [
+    3.0,
+    9.0
+   ],
+   [
+    2.7,
+    8.6
+   ],
+   [
+    2.7,
+    7.0
+   ],
+   "J1.8"
+  ],
+  "note": "medium: v11 lane joins J1's middle bundle; which left-column pin (4/6/8) inferred: CS# (pulled up by R7)"
+ },
+ {
+  "net": "SE_C1",
+  "layer": "F",
+  "pts": [
+   "R7.1",
+   [
+    8.4,
+    9.45
+   ],
+   [
+    7.8,
+    9.85
+   ],
+   [
+    5.0,
+    12.0
+   ],
+   "v11"
+  ],
+  "note": "raw front 014122: diagonal R7.1 -> v11"
  }
 ]
