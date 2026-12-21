@@ -696,7 +696,7 @@
   "note": "back photo"
  },
  {
-  "net": "TP15_NET",
+  "net": "N_C17_1",
   "layer": "B",
   "pts": [
    "TP15.1",
@@ -705,7 +705,7 @@
   "note": "back photo"
  },
  {
-  "net": "TP15_NET",
+  "net": "N_C17_1",
   "layer": "B",
   "pts": [
    "TP15.1",
@@ -1530,5 +1530,69 @@
    "v44"
   ],
   "note": "raw front 014128: lane between two gaps under the SW2 label"
+ },
+ {
+  "net": "Q1_P3",
+  "layer": "B",
+  "pts": [
+   "v76",
+   [
+    26.0,
+    9.3
+   ],
+   [
+    25.4,
+    9.9
+   ],
+   [
+    25.1,
+    10.3
+   ],
+   "v72"
+  ],
+  "note": "back lane (segmented at 300 px/mm), clear"
+ },
+ {
+  "net": "VBUS",
+  "layer": "B",
+  "pts": [
+   "v81",
+   [
+    28.6,
+    3.2
+   ],
+   "v85"
+  ],
+  "note": "back lane: STUSB4500 DISCH resistor R13 to VBUS"
+ },
+ {
+  "net": "U4_VSYS_VDD",
+  "layer": "B",
+  "pts": [
+   "v90",
+   [
+    31.95,
+    10.6
+   ],
+   [
+    32.35,
+    9.8
+   ],
+   "v94"
+  ],
+  "note": "medium, back lane"
+ },
+ {
+  "net": "N_C17_1",
+  "layer": "F",
+  "pts": [
+   "v97",
+   [
+    33.0,
+    12.5
+   ],
+   "D1.1"
+  ],
+  "note": "medium, front"
  }
 ]
