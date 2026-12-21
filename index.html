@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger Nano S+ board map</title>
+<style>
+  :root {
+    --bg: #f6f6f3; --fg: #1d1f22; --muted: #5d636b; --card: #ffffff; --line: #dcdcd6; --accent: #1f5fae;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15171b; --fg: #e8e8e8; --muted: #a0a4ab; --card: #1e2126; --line: #31353c; --accent: #6ea8ff; }
+  }
+  html { background: var(--bg); }
+  body { margin: 0 auto; max-width: 920px; padding: 32px 16px 64px; color: var(--fg); background: var(--bg);
+         font: 16px/1.6 system-ui, -apple-system, Segoe UI, sans-serif; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 21px; margin: 40px 0 8px; }
+  .lead { font-size: 18px; color: var(--muted); margin-top: 0; }
+  a { color: var(--accent); }
+  .hero { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px;
+          margin: 24px 0; text-decoration: none; color: inherit; }
+  .hero img { width: 100%; height: auto; border-radius: 6px; display: block; }
+  .hero p { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+  .go { display: inline-block; margin-top: 12px; padding: 8px 14px; border-radius: 6px; background: var(--accent); color: var(--bg);
+        font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td:first-child { white-space: nowrap; }
+  .tablewrap { overflow-x: auto; }
+  code { font: 13px ui-monospace, monospace; }
+  .note { border-left: 3px solid var(--accent); padding: 4px 12px; color: var(--muted); }
+  ul { padding-left: 20px; }
+</style>
+</head>
+<body>
+<h1>Ledger Nano S+ board map</h1>
+<p class="lead">A KiCad reconstruction of the Ledger Nano S+ main board from photos, that you can explore in 3D. The focus
+  is the new secure element, the ST33K1M5 that the Nano S+, Flex and Stax share.</p>
+
+<a class="hero" href="kicad/viewer3d.html">
+  <img src="docs/img/render_iso.png" alt="Render of the reconstructed Nano S+ board" width="1600" height="900">
+  <p>Every part placed from the photos, with its marking, and the board photos on both faces. Hover a part for what it
+    is and the name of each pin, or a pad or via to light up its net.</p>
+  <span class="go">Open the 3D viewer</span>
+</a>
+
+<h2>What is on the board</h2>
+<div class="tablewrap">
+<table>
+  <tr><th>Part</th><th>What it is</th></tr>
+  <tr><td>U1 ST33K1M5</td><td>Secure element: STMicroelectronics ST33K1M5 (maskset K460), a 24-ball 0.4 mm WLCSP with
+    Ledger's own marking. Dual Cortex-M35P in lockstep, up to 1.5 MB flash. B1 is VCC, 12 balls are GND, A3/A4 go
+    through R4/R1 toward the MCU.</td></tr>
+  <tr><td>U2 STM32F042K6</td><td>Main (non-secure) MCU, the same as on the Nano S (UFQFPN32).</td></tr>
+  <tr><td>U4 STUSB4500L</td><td>USB Type-C sink controller, next to the Hirose USB-C receptacle J2.</td></tr>
+  <tr><td>U5 (AD30), U3 (LTAEB) + L1</td><td>3.0 V LDO, and a not-yet-identified switching regulator with its inductor.</td></tr>
+  <tr><td>J1, SW1, SW2, D1–D5</td><td>Board-to-board display connector on the back, the two side buttons, ESD diodes.</td></tr>
+  <tr><td>TP1–TP30</td><td>Gold test pads on the back, some with a via in the pad.</td></tr>
+</table>
+</div>
+
+<h2>Using the 3D viewer</h2>
+<ul>
+  <li>Drag to rotate, right-drag to pan, scroll to zoom; the Top, Bottom and Angle buttons reset the camera. On a
+    phone or tablet, drag to rotate, pinch to zoom, drag with two fingers to pan, and tap anything for details.</li>
+  <li>Hover a part for its description and the net on each of its pins. Hover a pad or via to light up its net.</li>
+  <li><b>Photos on the board</b> lays the photos of the bare front and of the back on the two faces.</li>
+</ul>
+
+<h2>Caveats</h2>
+<p class="note">This is a reconstruction from photos, not the manufacturer's design. Positions are accurate to about
+  0.05 mm, footprints and 3D models are approximate, and <b>most of the copper is not traced yet</b>: only the nets
+  read with confidence are entered. Details are in the
+  <a href="https://github.com/KarpelesLab/ledger_nano_splus_re">repository</a>.</p>
+
+<p class="note">Ledger and Nano S Plus are trademarks of Ledger SAS; this project is not affiliated with or endorsed by Ledger.</p>
+</body>
+</html>

@@ -30,6 +30,10 @@ secure element, which the Nano S+, Flex and Stax all share.
 
 ![3D render](docs/img/render_iso.png)
 
+**Interactive 3D viewer:** https://karpeleslab.github.io/ledger_nano_splus_re/ (or serve `kicad/` over HTTP and open
+`kicad/viewer3d.html`). Rebuild its data (`kicad/scene.js`, `kicad/photo_*.jpg`) after regenerating the board with
+`python3 tools/export_scene.py`. Published by `.github/workflows/pages.yml` on every push to `master`.
+
 ## External references
 
 - [ST33K1M5C and ST33K1M5T B01 – Security Target for composition](https://sec-certs.org/cc/9238e8b74c987b68/target.pdf)

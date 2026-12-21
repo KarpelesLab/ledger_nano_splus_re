@@ -50,6 +50,7 @@ Custom ones in `kicad/ledger_nano_splus.pretty`, all measured on the bare board:
 | Script | Use |
 |---|---|
 | `tools/gen_kicad.py` | Build the project (`--no-images` skips the photo underlays, faster). |
+| `tools/export_scene.py` | Export `kicad/scene.js` + `kicad/photo_*.jpg` for the 3D viewer `kicad/viewer3d.html` (same viewer as the Nano S). |
 | `tools/crop.py` | Annotated crop of either side for hand tracing: `crop.py out.jpg x0 y0 x1 y1 F|B [scale]` (board mm). Labels every pad and via. |
 | `tools/annotate.py` | Same, tiled over the whole board. |
 | `tools/trace_nets.py` | Automatic copper segmentation and net extraction → `tools/nets_auto.json`, `docs/img/trace_*.jpg`. **Not reliable** (≈70 % right: thin traces near the QFNs drop out, low-contrast areas merge into the pour). Use only as a hint. |
