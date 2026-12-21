@@ -803,22 +803,23 @@
   "net": "SE_D4",
   "layer": "F",
   "pts": [
-   "v19",
+   "v9",
+   [
+    5.3,
+    8.65
+   ],
+   [
+    5.95,
+    9.08
+   ],
    [
     7.6,
-    9.35
+    9.12
    ],
-   [
-    5.4,
-    9.3
-   ],
-   [
-    5.0,
-    8.9
-   ],
-   "v9"
+   "v19"
   ],
-  "note": "raw close-up 014122: v9 teardrop trace to v19"
+  "note": "raw close-up 014122: v9 teardrop trace to v19",
+  "w": 0.12
  },
  {
   "net": "BTN_LEFT",
