@@ -1360,5 +1360,72 @@
    ]
   ],
   "note": "medium: TP27 can only reach the lowest SE-link lane (CLK) without crossing"
+ },
+ {
+  "net": "BTN_RIGHT",
+  "layer": "B",
+  "pts": [
+   "TP1.1",
+   [
+    22.5,
+    2.1
+   ],
+   [
+    17.5,
+    2.0
+   ],
+   [
+    16.3,
+    2.9
+   ],
+   [
+    14.3,
+    4.5
+   ],
+   "v120"
+  ],
+  "note": "raw back 014210/014204: TP1 lane down-left to a mask-covered via; nothing on the front -> inner layer to the SE"
+ },
+ {
+  "net": "N_C14_2",
+  "layer": "B",
+  "pts": [
+   "J1.5",
+   [
+    4.45,
+    6.35
+   ],
+   [
+    4.9,
+    5.75
+   ],
+   [
+    5.6,
+    5.25
+   ],
+   "C14.2"
+  ],
+  "note": "medium, raw back 014159 (flux smears over the lanes)"
+ },
+ {
+  "net": "U3_P6",
+  "layer": "B",
+  "pts": [
+   "J1.9",
+   [
+    4.5,
+    7.15
+   ],
+   [
+    5.2,
+    6.85
+   ],
+   [
+    5.6,
+    6.95
+   ],
+   "v14"
+  ],
+  "note": "medium, raw back 014159"
  }
 ]

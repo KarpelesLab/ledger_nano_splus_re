@@ -157,7 +157,9 @@ VIAS = [(0.44, 0.762), (0.512, 9.786), (0.524, 11.798), (0.838, 7.678), (1.06, 1
         # solder-filled thermal vias in the U2/U4 exposed pads (seen on the back)
         (18.78, 9.33), (19.89, 9.33), (20.99, 9.33), (29.54, 7.10), (30.40, 7.10), (30.40, 8.05),
         # via-in-pad / pad-adjacent vias at back test pads
-        (8.07, 10.58), (11.03, 10.54), (12.58, 12.52), (15.72, 13.08), (20.78, 13.06), (23.34, 13.05), (4.03, 11.12)]
+        (8.07, 10.58), (11.03, 10.54), (12.58, 12.52), (15.72, 13.08), (20.78, 13.06), (23.34, 13.05), (4.03, 11.12),
+        # mask-covered via, no copper on the front: the right-button lane drops to an inner layer here
+        (13.95, 4.75)]
 
 # v4 is the centre of hole H2 (owner), not a via; kept in VIAS so via numbers stay stable
 NOT_VIAS = {(1.06, 12.959)}
