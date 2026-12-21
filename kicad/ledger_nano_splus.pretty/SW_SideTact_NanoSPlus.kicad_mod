@@ -1,0 +1,215 @@
+(footprint "SW_SideTact_NanoSPlus"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Side-push tact switch SW1/SW2 (Nano S+). Edge-side pads 0.85x0.55 at x=+-1.19 y=-0.54, rear pads 1.25x0.78 at x=+-1.03 y=+0.54 (measured). Actuator protrudes into the board-edge recess (-y).")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "441d6b0c-3ade-4948-a637-75bd4508382e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "SW_SideTact_NanoSPlus"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "680b75b8-00d7-49d5-92bc-2f97db3e39a0")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cbfe6131-1308-4a7a-a91d-005f447a9008")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "edb5a886-870b-491c-9769-c4b14beaa48a")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.9 -1.8)
+		(end 1.9 -1.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "fa33a095-6e25-4c7d-b0d3-d4f2ddb46caa")
+	)
+	(fp_line
+		(start -1.9 1.2)
+		(end -1.9 -1.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "510fb984-4149-4f79-8261-621954bc26ec")
+	)
+	(fp_line
+		(start 1.9 -1.8)
+		(end 1.9 1.2)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "d9d312d2-0fb0-42b1-ab8c-cb69731e9eba")
+	)
+	(fp_line
+		(start 1.9 1.2)
+		(end -1.9 1.2)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "f6eb32d6-e206-4fad-934c-c9bbb1937afa")
+	)
+	(fp_line
+		(start -1.5 -1)
+		(end 1.5 -1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "d0bb1706-abef-4a56-8135-f7a25c5a86e2")
+	)
+	(fp_line
+		(start -1.5 1)
+		(end -1.5 -1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "9319970f-1731-4c37-9e5c-0be10c9c3b67")
+	)
+	(fp_line
+		(start -0.5 -1.6)
+		(end 0.5 -1.6)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "8e8c5a97-c0f1-48c3-b053-87a33a6d7e55")
+	)
+	(fp_line
+		(start -0.5 -1)
+		(end -0.5 -1.6)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "e66c1988-bb36-44c1-a69d-588125946349")
+	)
+	(fp_line
+		(start 0.5 -1.6)
+		(end 0.5 -1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ba61d71d-8fcc-42e9-b491-cf5c199cf7ca")
+	)
+	(fp_line
+		(start 0.5 -1)
+		(end -0.5 -1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "b5b5e263-a987-49b0-8adb-05bcc4756ecd")
+	)
+	(fp_line
+		(start 1.5 -1)
+		(end 1.5 1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "e1d90ea5-8b9d-42f3-a8d1-12a390a5da16")
+	)
+	(fp_line
+		(start 1.5 1)
+		(end -1.5 1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "03afccd0-f862-40d2-bc5a-5d172f9b4c0a")
+	)
+	(pad "1" smd roundrect
+		(at -1.19 -0.54)
+		(size 0.85 0.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "f88a022a-210a-4a76-809f-606b7fa3d252")
+	)
+	(pad "2" smd roundrect
+		(at 1.19 -0.54)
+		(size 0.85 0.55)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "e9596f89-cf89-4d0b-aec9-dec0ca0fc043")
+	)
+	(pad "3" smd roundrect
+		(at -1.03 0.54)
+		(size 1.25 0.78)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "e8eefea1-b5d2-4fef-ad90-18a421d3cf94")
+	)
+	(pad "4" smd roundrect
+		(at 1.03 0.54)
+		(size 1.25 0.78)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "38cd1fa7-4c8e-4994-9bec-6306601d962d")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/ledger_nano_splus.3dshapes/SW_SideTact_NanoSPlus.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

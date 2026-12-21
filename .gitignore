@@ -1,2 +1,6 @@
 *.swp
 *~
+__pycache__/
+kicad/*-backups/
+kicad/*.lck
+kicad/fp-info-cache

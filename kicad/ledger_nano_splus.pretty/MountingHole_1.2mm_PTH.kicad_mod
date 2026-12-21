@@ -1,0 +1,59 @@
+(footprint "MountingHole_1.2mm_PTH"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Plated mounting hole, 1.2 mm drill, 1.6 mm ring (measured).")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "1d169ad0-bdb4-4038-893c-94a300d7dd11")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "MountingHole_1.2mm_PTH"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "8d754c75-d827-482e-a901-df00f88f9eeb")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b5bf40ca-e7b4-4343-8b8e-a647c327c814")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a5dce288-7dbe-4c79-80ad-6d6cb2b658bf")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.6 1.6)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "34973554-99fc-483f-889c-4aaff942709b")
+	)
+	(embedded_fonts no)
+)
