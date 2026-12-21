@@ -172,7 +172,7 @@
   ]
  },
  {
-  "net": "GND",
+  "net": "U4_VREG_1V2",
   "layer": "B",
   "pts": [
    "TP17.1",
