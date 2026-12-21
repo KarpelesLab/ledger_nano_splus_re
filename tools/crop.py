@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""crop.py OUT x0 y0 x1 y1 [F|B|FB] [scale]: annotated crop of the stitched photos (board mm, front view)."""
+import os, sys, cv2, numpy as np, pcbnew
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+out = sys.argv[1]; x0, y0, x1, y1 = map(float, sys.argv[2:6]); sides = sys.argv[6] if len(sys.argv) > 6 else "FB"
+sc = float(sys.argv[7]) if len(sys.argv) > 7 else 1.0
+b = pcbnew.LoadBoard(os.path.join(ROOT, "kicad/ledger_nano_splus.kicad_pcb"))
+vias = [t for t in b.GetTracks() if isinstance(t, pcbnew.PCB_VIA)]
+tiles = []
+for side in sides:
+    im = cv2.imread(os.path.join(ROOT, "docs/img", "stitched_front_bare.jpg" if side == "F" else "stitched_back.jpg"))
+    X0, Y0, X1, Y1 = [int(v * 200 + 220) for v in (x0, y0, x1, y1)]
+    c = cv2.resize(im[Y0:Y1, X0:X1], None, fx=sc, fy=sc, interpolation=cv2.INTER_CUBIC)
+    P = lambda x, y: (int(((pcbnew.ToMM(x) - 100) * 200 + 220 - X0) * sc), int(((pcbnew.ToMM(y) - 100) * 200 + 220 - Y0) * sc))
+    layer = pcbnew.F_Cu if side == "F" else pcbnew.B_Cu
+    for fp in b.GetFootprints():
+        for pd in fp.Pads():
+            if not pd.GetLayerSet().Contains(layer): continue
+            x, y = P(pd.GetPosition().x, pd.GetPosition().y)
+            if not (0 <= x < c.shape[1] and 0 <= y < c.shape[0]): continue
+            t = fp.GetReference() + "." + pd.GetNumber()
+            cv2.putText(c, t, (x - 7 * len(t), y + 5), 0, 0.5, (0, 0, 0), 4); cv2.putText(c, t, (x - 7 * len(t), y + 5), 0, 0.5, (0, 255, 255), 1)
+    for i, v in enumerate(vias):
+        x, y = P(v.GetPosition().x, v.GetPosition().y)
+        if 0 <= x < c.shape[1] and 0 <= y < c.shape[0]:
+            cv2.putText(c, "v%d" % i, (x + 10, y - 10), 0, 0.5, (0, 0, 0), 4); cv2.putText(c, "v%d" % i, (x + 10, y - 10), 0, 0.5, (255, 120, 255), 1)
+    cv2.putText(c, side, (10, 30), 0, 1, (255, 255, 255), 2)
+    tiles.append(c)
+cv2.imwrite(out, np.vstack(tiles) if len(tiles) > 1 and tiles[0].shape[1] > tiles[0].shape[0] else np.hstack(tiles))

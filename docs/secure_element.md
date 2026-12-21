@@ -271,6 +271,27 @@ The ISO7816 UARTs, SWP, SPI and I²C presumably come out on those GPIOs.
 - **[TBD]** To settle C1: check for a short between C1 and B1 (if shorted, it is a second `VCC1` ball, and `VCC2` is elsewhere or internal). Then measure C1's voltage under power and compare it with B1. `VCC2` may be a separate IO/SWP-domain supply.
 - Reset and clock would be GPIO functions or internal (the chip has its own clock and reset managers).
 
+### 3.2 Board connections traced so far (KiCad reconstruction, photos only)
+
+From the stitched bare-board photos (`docs/img/stitched_front_bare.jpg`, `stitched_back.jpg`), with the
+chip footprint placed in the KiCad model (`kicad/`, see `docs/kicad.md`). Part references below are the
+Nano S+ silkscreen. Here **U1** is the SE, **U2** the STM32F042K6 and **U4** the STUSB4500L.
+
+| Ball | Goes to | Confidence |
+|---|---|---|
+| B1 (VCC, measured) | C2.1 (decoupling) and the via just above the chip at (10.05, 9.71) mm | high |
+| A3 | R4.1 (0402, series). R4.2 leads on toward the MCU **[TBD]** | high |
+| A4 | R1.1 (0402, series). R1.2 leads on toward the MCU **[TBD]** | high |
+| C1 (not GND, measured) | R7.1 (0402). So C1 is fed or pulled through R7, which fits a supply/reset pin fed via a resistor **[TBD]** what is on R7.2 | high |
+| D2 | the via in back test pad **TP12** | high |
+| D4 | via at (8.54, 11.67) mm, continues on the back **[TBD]** | medium |
+| D1 (GND, measured) | front ground pour | high |
+| D3, D5, D6, C2–C5 | traces leave towards the left part of the board (test pads TP9–TP13, TP22/23 area) **[TBD]** | — |
+
+Board coordinates are in mm from the top-left corner of the board, front view, USB-C on the right.
+Note: the removal photos show solder smears bridging D3–C3, C5–B5 and D4/D5 on the bare footprint; they
+are rework damage, not board connections.
+
 ## 4. Other observations
 
 - Bond pads (small copper dots) run around the whole die perimeter under the RDL. Several perimeter pads go to the GND bus, which is why it is so wide.

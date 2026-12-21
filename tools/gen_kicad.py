@@ -154,7 +154,9 @@ VIAS = [(0.44, 0.762), (0.512, 9.786), (0.524, 11.798), (0.838, 7.678), (1.06, 1
         (33.068, 4.303), (33.097, 12.943), (33.314, 7.48), (35.197, 12.011), (35.351, 7.018), (35.604, 9.166),
         (36.291, 10.712), (36.556, 7.31), (36.59, 5.843), (36.727, 8.714),
         # solder-filled thermal vias in the U2/U4 exposed pads (seen on the back)
-        (18.78, 9.33), (19.89, 9.33), (20.99, 9.33), (29.54, 7.10), (30.40, 7.10), (30.40, 8.05)]
+        (18.78, 9.33), (19.89, 9.33), (20.99, 9.33), (29.54, 7.10), (30.40, 7.10), (30.40, 8.05),
+        # via-in-pad / pad-adjacent vias at back test pads
+        (8.07, 10.58), (11.03, 10.54), (12.58, 12.52), (15.72, 13.08), (20.78, 13.06), (23.34, 13.05), (4.03, 11.12)]
 
 NETS = {}            # filled from tools/nets.json
 NETS_FILE = os.path.join(ROOT, "tools", "nets.json")
@@ -374,7 +376,7 @@ def sym_text(name, pins_left, pins_right, w=10.16, descr="", ref="U", fp=""):
     return "\n".join(out)
 
 
-SE_FUNC = {"B1": ("VCC", "power_in"), "D1": ("GND", "power_in")}
+SE_FUNC = {"B1": ("VCC", "power_in"), "D1": ("GND", "power_in")}  # measured
 for b in ("A1", "A2", "A5", "A6", "B2", "B3", "B4", "B5", "B6", "C6", "D6"):
     SE_FUNC[b] = ("GND", "power_in")
 
@@ -627,6 +629,8 @@ def build_pcb(sym_uuids, with_copper=True):
 
     ds = board.GetDesignSettings()
     ds.m_TrackMinWidth = mm(0.08); ds.m_MinClearance = mm(0.08)
+    ds.m_MinThroughDrill = mm(0.2); ds.m_HoleClearance = mm(0.1); ds.m_CopperEdgeClearance = mm(0.1)
+    ds.m_HoleToHoleMin = mm(0.2)
     path = os.path.join(OUT, PRJ + ".kicad_pcb")
     board.Save(path)
     if "GND" in nets:
