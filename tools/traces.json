@@ -1623,5 +1623,26 @@
    "v98"
   ],
   "note": "raw front 014141, medium"
+ },
+ {
+  "net": "CC2",
+  "layer": "B",
+  "pts": [
+   "v98",
+   [
+    34.0,
+    7.6
+   ],
+   "TP30.1"
+  ],
+  "note": "raw back 014226: copper area v98/v100/TP30 (medium)"
+ },
+ {
+  "net": "CC2",
+  "layer": "B",
+  "pts": [
+   "TP30.1",
+   "v100"
+  ]
  }
 ]
