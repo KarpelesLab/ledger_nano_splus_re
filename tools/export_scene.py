@@ -114,7 +114,7 @@ NETS = {
     "CC1": "USB-C CC1: STUSB4500 pins 1/2 -> v95 -> back -> TP20 -> v101 -> front -> ESD diode D5 -> USB-C pad 17.",
     "CC2": "USB-C CC2: STUSB4500 pins 4/5 -> v96 -> ESD diode D4 and back test pad TP21; receptacle pad 4 by symmetry with CC1 on pad 17 (inferred, hidden under the connector).",
     "VBUS": "USB VBUS: USB-C back pins B2/B3, then an inner layer to the LDO (U5.1/U5.3, TP16), the boost inductor L1.2, R13 and R15.",
-    "VCC_PANEL": "Display panel supply: U3 boost output (R8.1, top of the feedback divider) -> v3 -> J1 pin 12 (VCC on the Nano X pinout).",
+    "VCC_PANEL": "Display panel supply: U3 boost output (pin 5, D6 cathode, C12) and R8.1 (top of the feedback divider) -> v3 -> J1 pin 12 (VCC on the Nano X pinout). Pin 5 to R8.1 is inferred (hidden under U3).",
     "DISP_VDD": "Display logic VDD: J1 pins 3 and 11 tied by a back lane on the inner side of the connector; C16 decoupling; inferred via-in-pad v120 to R16.1 (RES# pull-up) and the inner supply.",
     "DISP_DC": "Display D/C#: J1 pin 5 -> back lane along y=3.85 -> TP11 -> v24 -> inner layer -> SE ball C2 (ball pairing inferred).",
     "DISP_VCOMH": "Display VCOMH: J1 pin 9 -> C14 top pad (VCOMH capacitor, other pad to the ground pour) -> test pad TP22.",
@@ -126,7 +126,7 @@ NETS = {
     "BTN_RIGHT": "Right button SW1 -> v89 -> back lane along the top edge -> TP1 (R2 pull-up via v59) -> v119 -> inner layer -> SE ball C3 (ball pairing inferred).",
     "BTN_LEFT": "Left button SW2 -> v34 -> TP2 -> back -> v33 -> R4 (pull-up to +3V0) -> SE ball A3: the SE reads the button directly.",
     "SW2_SIG": "Left button SW2 to test pad TP2 (MCU side not traced yet).",
-    "U3_P1": "U3 pin 1 to the inductor L1 (switch node?).", "U3_P5": "U3 pin 5 with D6 and C12.",
+    "U3_P1": "U3 pin 1 to the inductor L1 (switch node?).", 
     "U3_P3": "U3 pin 3 with R10.", "R11_P2": "R11 to back test pad TP23.",
 }
 

@@ -2148,7 +2148,7 @@
   "note": "stub (gaps.py): 0.01 mm segmentation gap between Pad 3 of U3 and Polygon, continuous copper on the photo"
  },
  {
-  "net": "U3_P5",
+  "net": "VCC_PANEL",
   "layer": "F",
   "w": 0.1,
   "pts": [
@@ -2164,7 +2164,7 @@
   "note": "stub (gaps.py): 0.05 mm segmentation gap between Polygon and Pad 2 of C12, continuous copper on the photo"
  },
  {
-  "net": "U3_P5",
+  "net": "VCC_PANEL",
   "layer": "F",
   "w": 0.1,
   "pts": [
@@ -2180,7 +2180,7 @@
   "note": "stub (gaps.py): 0.01 mm segmentation gap between Polygon and Pad 1 of D6, continuous copper on the photo"
  },
  {
-  "net": "U3_P5",
+  "net": "VCC_PANEL",
   "layer": "F",
   "w": 0.1,
   "pts": [
@@ -2196,7 +2196,7 @@
   "note": "stub (gaps.py): 0.01 mm segmentation gap between Pad 5 of U3 and Polygon, continuous copper on the photo"
  },
  {
-  "net": "U3_P5",
+  "net": "VCC_PANEL",
   "layer": "F",
   "w": 0.1,
   "pts": [

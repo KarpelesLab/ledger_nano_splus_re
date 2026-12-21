@@ -99,7 +99,9 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
   ESD diodes D2/D3/D5 on pads 10/12/17 with common cathodes.
 - **U3 regulator (display boost)**: pin 1 = SW → L1.1 (and TP3, v23, v28); pin 2 GND; pin 3 = FB → R10/R8 divider;
   pin 5 → D6 cathode and C12; **pin 6 = VIN = VBUS** (C10.1 opens onto L1.2 on the front; D6 anode and v15 on the
-  same copper), so D6 is the VIN → VOUT bypass diode.
+  same copper), so D6 is the VIN → VOUT bypass diode. **VOUT (pin 5, D6 cathode, C12) = panel VCC** (R8.1 → v3 → J1.12) is
+  inferred by function: R8.1 is the top of the FB divider (R8/R10 → pin 3). The front copper of the two does not
+  meet outside the U3 body (a lane runs under the package, y≈5.25, not resolvable).
 - **Display VDD source**: J1.3/J1.11/C16.2 have no other copper on the outer layers, and R16.1 (front, solder-mask
   window all round) sits exactly over C16.2 (back). An **inferred via-in-pad v120** joins them (and the inner supply
   plane); R16 is then the RES# pull-up to VDD.
