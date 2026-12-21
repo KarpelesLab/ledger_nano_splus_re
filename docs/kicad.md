@@ -71,7 +71,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 
 - **SWD / programming test pads (back)**: TP18 = +3V0, TP24 = SWCLK (PA14 → v62), TP25 = SWDIO (PA13 → v64 → v68 → v117),
   TP26 = GND, TP28 = NRST. Read from the back lane bundle at 300–420 px/mm.
-- **USB-C CC**: CC1 (U4.1/U4.2) → v95 → back → **TP20**; CC2 (U4.4/U4.5) → v98 (back side not resolved). USB test pads: **TP29 = D−** (→ v103), **TP30 = D+** (→ v104, medium).
+- **USB-C CC**: CC1 (U4.1/U4.2) → v95 → back → **TP20**; CC2 (U4.4/U4.5) → v98 (back side not resolved). USB test pads: **TP29 = D+** (PA12 → v70 → v103 → pad 11), **TP30 = D−** (PA11 → v71 → v104 → pad 8, medium).
   J2 back pin B6 ← v102 ← TP15/D1/C17 (lane clear).
 - **VBUS** also reaches L1.2 (front lane under the SW2 label → v44), U5 EN (TP16) and R13 (DISCH resistor, via v85 → v81).
 - **Q1**: pin 3 ← v72 ← v76 ← R14.1.
@@ -85,7 +85,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 - **SE ↔ MCU**: I/O (A4/PA9/TP7), CLK (D5/PA8/TP6), RST (D3/PA10, R3). SE VCC (B1, C2, +3V0). See `secure_element.md` §3.2.
 - **+3V0 rail**: U5 (AD30) pin 5 → C21/C20/R2 → MCU VDDA (pin 5), C9/C1, R1/R4/R7 pull-ups, SE B1.
 - **MCU**: VDD (C7), VDDIO2 (C5), NRST (C3, TP28), BOOT0 to the exposed pad (GND), SWCLK PA14 → v62, SWDIO PA13 → v64,
-  **USB D+ PA12 → v70 → back pair → v104 → USB-C pad 8, D− PA11 → v71 → v103 → pad 11** (medium).
+  **USB D+ PA12 → v70 → TP29 → v103 → USB-C pad 11, D− PA11 → v71 → TP30 → v104 → pad 8** (D− medium).
 - **USB-C / STUSB4500L**: VBUS (back pins B2/B3, pad 13 via v105, TP29), shell GND, CC1+CC1DB tied (→ v95), CC2+CC2DB tied,
   VSYS/VREG_2V7/VDD + C19, DISCH → R13, VBUS_EN_SNK → TP19, I²C SDA → TP5 and SCL → TP4 (likely), VBUS_VS_DISCH → R15,
   ESD diodes D2/D3/D5 on pads 10/12/17 with common cathodes.

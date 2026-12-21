@@ -779,40 +779,6 @@
   "note": "medium: pair followed on raw close-ups 014137 (front) / 014220 (back); D+/D- order inferred from nesting"
  },
  {
-  "net": "USB_DP",
-  "layer": "B",
-  "pts": [
-   "v70",
-   [
-    25.0,
-    6.05
-   ],
-   [
-    32.0,
-    6.05
-   ],
-   [
-    32.6,
-    6.4
-   ],
-   [
-    35.5,
-    6.4
-   ],
-   "v104"
-  ],
-  "note": "medium: pair followed on raw close-ups 014137 (front) / 014220 (back); D+/D- order inferred from nesting"
- },
- {
-  "net": "USB_DP",
-  "layer": "F",
-  "pts": [
-   "v104",
-   "J2.8"
-  ],
-  "note": "medium: pair followed on raw close-ups 014137 (front) / 014220 (back); D+/D- order inferred from nesting"
- },
- {
   "net": "USB_DM",
   "layer": "F",
   "pts": [
@@ -830,40 +796,6 @@
     6.9
    ],
    "v71"
-  ],
-  "note": "medium: pair followed on raw close-ups 014137 (front) / 014220 (back); D+/D- order inferred from nesting"
- },
- {
-  "net": "USB_DM",
-  "layer": "B",
-  "pts": [
-   "v71",
-   [
-    25.1,
-    6.25
-   ],
-   [
-    32.0,
-    6.25
-   ],
-   [
-    32.6,
-    6.6
-   ],
-   [
-    35.6,
-    7.0
-   ],
-   "v103"
-  ],
-  "note": "medium: pair followed on raw close-ups 014137 (front) / 014220 (back); D+/D- order inferred from nesting"
- },
- {
-  "net": "USB_DM",
-  "layer": "F",
-  "pts": [
-   "v103",
-   "J2.11"
   ],
   "note": "medium: pair followed on raw close-ups 014137 (front) / 014220 (back); D+/D- order inferred from nesting"
  },
@@ -1625,52 +1557,6 @@
   "note": "raw front 014141, medium"
  },
  {
-  "net": "USB_DM",
-  "layer": "B",
-  "pts": [
-   "TP29.1",
-   [
-    35.8,
-    6.5
-   ],
-   "v103"
-  ],
-  "note": "raw back 014226: clear"
- },
- {
-  "net": "USB_DP",
-  "layer": "B",
-  "pts": [
-   "v104",
-   [
-    37.0,
-    6.4
-   ],
-   [
-    37.25,
-    6.7
-   ],
-   [
-    37.25,
-    8.6
-   ],
-   [
-    36.8,
-    9.2
-   ],
-   [
-    36.3,
-    9.2
-   ],
-   [
-    35.6,
-    8.6
-   ],
-   "TP30.1"
-  ],
-  "note": "raw back 014226: v104 lane and TP30 lane meet (medium)"
- },
- {
   "net": "N_C17_1",
   "layer": "B",
   "pts": [
@@ -1686,5 +1572,128 @@
    "J2.B6"
   ],
   "note": "raw back 014226: clear lane v102 -> J2.B6"
+ },
+ {
+  "net": "USB_DP",
+  "layer": "B",
+  "pts": [
+   "v70",
+   [
+    25.0,
+    6.05
+   ],
+   [
+    32.0,
+    6.05
+   ],
+   [
+    32.6,
+    6.5
+   ],
+   [
+    34.6,
+    6.5
+   ],
+   [
+    35.9,
+    6.6
+   ],
+   "v103"
+  ],
+  "note": "raw back 014226/014220: pair lanes cannot cross; upper lane ends at the TP29/v103 junction"
+ },
+ {
+  "net": "USB_DP",
+  "layer": "B",
+  "pts": [
+   "TP29.1",
+   [
+    35.8,
+    6.3
+   ],
+   [
+    35.9,
+    6.6
+   ]
+  ],
+  "note": "clear"
+ },
+ {
+  "net": "USB_DP",
+  "layer": "F",
+  "pts": [
+   "v103",
+   "J2.11"
+  ]
+ },
+ {
+  "net": "USB_DM",
+  "layer": "B",
+  "pts": [
+   "v71",
+   [
+    25.1,
+    6.3
+   ],
+   [
+    32.0,
+    6.3
+   ],
+   [
+    32.6,
+    6.85
+   ],
+   [
+    34.5,
+    6.85
+   ],
+   [
+    34.7,
+    7.6
+   ],
+   "TP30.1"
+  ],
+  "note": "raw back 014226/014220: pair lanes cannot cross; upper lane ends at the TP29/v103 junction (medium)"
+ },
+ {
+  "net": "USB_DM",
+  "layer": "B",
+  "pts": [
+   "TP30.1",
+   [
+    35.6,
+    8.6
+   ],
+   [
+    36.3,
+    9.25
+   ],
+   [
+    36.8,
+    9.25
+   ],
+   [
+    37.25,
+    8.6
+   ],
+   [
+    37.25,
+    6.7
+   ],
+   [
+    37.0,
+    6.4
+   ],
+   "v104"
+  ],
+  "note": "medium"
+ },
+ {
+  "net": "USB_DM",
+  "layer": "F",
+  "pts": [
+   "v104",
+   "J2.8"
+  ]
  }
 ]

@@ -77,7 +77,7 @@ PARTS = {
 for i in range(1, 6):
     PARTS.setdefault("D%d" % i, dict(title="Diode (marked P)", package="SOD-523",
                                      notes="Next to the USB-C receptacle: probably ESD protection."))
-TESTPADS = {"TP30": "USB D+ (medium)", "TP29": "USB D-", "TP20": "CC1 (STUSB4500 pins 1/2, via v95)", "TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
+TESTPADS = {"TP29": "USB D+ (PA12)", "TP30": "USB D- (PA11, medium)", "TP20": "CC1 (STUSB4500 pins 1/2, via v95)", "TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
             "TP28": "MCU NRST (pin 4), on C3 (confirmed by the owner)"}
 
 # SE ball names (top view, A1 = silk-dot corner), from docs/secure_element.md
@@ -107,8 +107,8 @@ NETS = {
     "U4_SCL": "STUSB4500 SCL (pin 7) to back test pad TP4 via v91 (front path partly hidden: to confirm).",
     "U4_DISCH": "STUSB4500 DISCH (pin 9) to the discharge resistor R13.",
     "U4_VBUS_EN_SNK": "STUSB4500 VBUS_EN_SNK (pin 16) to back test pad TP19 via v80.",
-    "USB_DP": "USB D+: MCU PA12 (pin 22) -> v70 -> back pair -> v104 -> USB-C pad 8 (medium).",
-    "USB_DM": "USB D-: MCU PA11 (pin 21) -> v71 -> back pair -> v103 -> USB-C pad 11 (medium).",
+    "USB_DP": "USB D+: MCU PA12 -> v70 -> back -> TP29 -> v103 -> USB-C pad 11.",
+    "USB_DM": "USB D-: MCU PA11 -> v71 -> back -> TP30 -> v104 -> USB-C pad 8 (medium).",
     "VBUS": "USB VBUS: USB-C back pins B2/B3 and pad 13 (via v105), test pad TP29.",
     "VCC_PANEL": "Display panel supply: U3 boost output (R8.1, top of the feedback divider) -> v3 -> J1 pin 12 (VCC on the Nano X pinout).",
     "DISP_VDD": "Display logic VDD: J1 pins 3 and 11 tied (VDD on the Nano X pinout).",
