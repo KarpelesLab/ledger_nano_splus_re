@@ -12,6 +12,8 @@ VIAS = [tuple(map(float, m)) for m in re.findall(r"\(([\d.]+), ([\d.]+)\)", _blk
 tiles = []
 for side in sides:
     im = cv2.imread(os.path.join(ROOT, "docs/img", "stitched_front_bare.jpg" if side == "F" else "stitched_back.jpg"))
+    if os.environ.get("ISLDIR"):        # pre-rendered island overlay (same frame as the photo)
+        im = cv2.imread(os.path.join(os.environ["ISLDIR"], "islov_%s.jpg" % side))
     X0, Y0, X1, Y1 = [int(v * 200 + 220) for v in (x0, y0, x1, y1)]
     c = im[Y0:Y1, X0:X1].copy()
     gp = os.environ.get("GAPDIR")
@@ -21,6 +23,18 @@ for side in sides:
     c = cv2.resize(c, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA)
     P = lambda x, y: (int(((pcbnew.ToMM(x) - 100) * 200 + 220 - X0) * sc), int(((pcbnew.ToMM(y) - 100) * 200 + 220 - Y0) * sc))
     layer = pcbnew.F_Cu if side == "F" else pcbnew.B_Cu
+    if os.environ.get("GRID"):          # mm grid: thin lines every 0.5 mm, labels every 1 mm
+        import math
+        for gx in np.arange(math.ceil(x0 * 2) / 2, x1, 0.5):
+            X = int((gx - x0) * 200 * sc)
+            cv2.line(c, (X, 0), (X, c.shape[0]), (255, 255, 255) if gx % 1 == 0 else (150, 150, 150), 1)
+            if gx % 1 == 0:
+                cv2.putText(c, "%g" % gx, (X + 2, 14), 0, 0.45, (255, 255, 255), 1)
+        for gy in np.arange(math.ceil(y0 * 2) / 2, y1, 0.5):
+            Y = int((gy - y0) * 200 * sc)
+            cv2.line(c, (0, Y), (c.shape[1], Y), (255, 255, 255) if gy % 1 == 0 else (150, 150, 150), 1)
+            if gy % 1 == 0:
+                cv2.putText(c, "%g" % gy, (2, Y - 2), 0, 0.45, (255, 255, 255), 1)
     for fp in b.GetFootprints():
         for pd in fp.Pads():
             if not pd.GetLayerSet().Contains(layer): continue

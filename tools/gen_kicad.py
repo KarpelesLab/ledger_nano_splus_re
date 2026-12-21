@@ -602,6 +602,12 @@ def build_pcb(sym_uuids, with_copper=True):
                     fp.Remove(it)
 
     vianet = {tuple(v["xy"]): v.get("net") for v in copper.get("vias", [])}
+    vn_file = os.path.join(ROOT, "tools", "via_nets.json")
+    if with_copper and os.path.exists(vn_file):
+        for k, n in json.load(open(vn_file)).items():
+            vianet[VIAS[int(k[1:])]] = n
+            if n not in nets:
+                ni = pcbnew.NETINFO_ITEM(board, n); board.Add(ni); nets[n] = ni
     for x, y in VIAS:
         v = pcbnew.PCB_VIA(board)
         v.SetPosition(V(OX + x, OY + y)); v.SetWidth(mm(0.5)); v.SetDrill(mm(0.25))
@@ -630,6 +636,28 @@ def build_pcb(sym_uuids, with_copper=True):
         s.SetPolyPoints([V(OX + x, OY + y) for x, y in c["pts"]])
         s.SetNet(nets[c["net"]])
         board.Add(s)
+
+    # Silkscreen as photographed (tools/extract_silk.py): every printed label, TP numbers, codes, outlines
+    silk_file = os.path.join(ROOT, "tools", "silk.json")
+    if os.path.exists(silk_file):
+        for sp in json.load(open(silk_file)):
+            ps = pcbnew.SHAPE_POLY_SET()
+            ps.NewOutline()
+            for x, y in sp["outline"]:
+                ps.Append(mm(OX + x), mm(OY + y))
+            for h in sp["holes"]:
+                ps.NewHole()
+                for x, y in h:
+                    ps.Append(mm(OX + x), mm(OY + y), 0, 0)
+            sh = pcbnew.PCB_SHAPE(board)
+            sh.SetShape(pcbnew.SHAPE_T_POLY); sh.SetFilled(True); sh.SetWidth(0)
+            sh.SetLayer(pcbnew.F_SilkS if sp["layer"] == "F" else pcbnew.B_SilkS)
+            sh.SetPolyShape(ps)
+            board.Add(sh)
+        for fp in board.GetFootprints():          # the photographed silk replaces the footprints' own
+            for it in list(fp.GraphicalItems()):
+                if it.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+                    fp.Remove(it)
 
     if "GND" in nets:
         for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
