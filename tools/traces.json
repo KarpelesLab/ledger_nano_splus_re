@@ -745,12 +745,38 @@
   "note": "front photo"
  },
  {
-  "net": "J2_13",
+  "net": "VBUS",
   "layer": "F",
   "pts": [
    "J2.13",
    "v105"
   ],
   "note": "front photo"
+ },
+ {
+  "net": "J2_12",
+  "layer": "F",
+  "pts": [
+   "D3.1",
+   [
+    36.5,
+    7.95
+   ],
+   "J2.12"
+  ],
+  "note": "raw close-up 014146, medium"
+ },
+ {
+  "net": "J2_17",
+  "layer": "F",
+  "pts": [
+   "D5.1",
+   [
+    36.6,
+    9.95
+   ],
+   "J2.17"
+  ],
+  "note": "raw close-up 014146, medium"
  }
 ]
