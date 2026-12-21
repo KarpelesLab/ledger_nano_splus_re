@@ -1,0 +1,58 @@
+(footprint "MountingHole_1.1mm_NPTH"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Non-plated hole, 1.1 mm (measured on the photos).")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "0f4073e5-c9c5-49d0-82a4-f3adff59f55e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "MountingHole_1.1mm_NPTH"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "eff81f18-e9e5-461d-b611-dfb4e8ff74cf")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "268f943c-267f-466e-a64a-0a79ce3372a2")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d6dfb535-284b-4cf2-b668-c2bf362e7afa")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 1.1 1.1)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(uuid "dd33ca43-a2f5-443b-9488-75dd2b816ad1")
+	)
+	(embedded_fonts no)
+)

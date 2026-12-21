@@ -1105,5 +1105,138 @@
    "Q1.3",
    "v75"
   ]
+ },
+ {
+  "net": "DISP_MOSI",
+  "layer": "B",
+  "pts": [
+   "TP14.1",
+   [
+    8.8,
+    3.3
+   ],
+   [
+    10.6,
+    4.8
+   ],
+   [
+    11.5,
+    5.6
+   ],
+   [
+    11.9,
+    6.8
+   ],
+   "v32"
+  ],
+  "note": "raw back close-up 014159/014204 (J1 lanes): long diagonal TP14 -> v32, clear"
+ },
+ {
+  "net": "DISP_IREF",
+  "layer": "B",
+  "pts": [
+   "J1.10",
+   [
+    2.15,
+    7.3
+   ],
+   [
+    2.45,
+    7.6
+   ],
+   [
+    2.45,
+    9.6
+   ],
+   [
+    3.0,
+    10.3
+   ],
+   "TP23.1"
+  ],
+  "note": "raw back close-up 014159/014204 (J1 lanes): middle lane to TP23; IREF = R11 to GND as on the Nano X"
+ },
+ {
+  "net": "DISP_VCOMH",
+  "layer": "B",
+  "pts": [
+   "J1.9",
+   [
+    3.3,
+    7.2
+   ],
+   [
+    3.3,
+    8.6
+   ],
+   [
+    2.0,
+    9.2
+   ],
+   [
+    1.5,
+    9.6
+   ],
+   "TP9.1"
+  ],
+  "note": "medium: lane into TP9 (-> v7 -> C13 to GND = VCOMH cap, Nano X pin 9)"
+ },
+ {
+  "net": "DISP_VCOMH",
+  "layer": "B",
+  "pts": [
+   "TP9.1",
+   "v7"
+  ]
+ },
+ {
+  "net": "DISP_VDD",
+  "layer": "B",
+  "pts": [
+   "J1.11",
+   [
+    4.6,
+    7.65
+   ],
+   [
+    5.35,
+    7.8
+   ],
+   [
+    5.4,
+    10.5
+   ],
+   "C16.2"
+  ],
+  "note": "raw back close-up 014159/014204 (J1 lanes): lane past C16 (decoupling) down to v11"
+ },
+ {
+  "net": "DISP_VDD",
+  "layer": "B",
+  "pts": [
+   "C16.2",
+   [
+    5.35,
+    11.6
+   ],
+   "v11"
+  ]
+ },
+ {
+  "net": "DISP_VDD",
+  "layer": "F",
+  "pts": [
+   "v11",
+   [
+    5.0,
+    11.8
+   ],
+   [
+    6.8,
+    9.9
+   ],
+   "R16.1"
+  ],
+  "note": "front close-up 014122: diagonal v11 -> R16.1"
  }
 ]

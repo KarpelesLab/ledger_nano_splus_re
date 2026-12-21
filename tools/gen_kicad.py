@@ -131,7 +131,8 @@ TPS = {"TP1": [23.357, 2.932], "TP2": [13.126, 2.964], "TP3": [10.644, 2.926], "
        "TP29": [35.375, 5.442], "TP30": [35.356, 7.968]}
 for ref, xy in TPS.items():
     part(ref, "TestPoint:TestPoint_Pad_D1.0mm", "TP", tuple(xy), 0, side="B", sym="Connector:TestPoint")
-part("FID1", "Fiducial:Fiducial_0.5mm_Mask1mm", "Fiducial", (1.17, 12.99), 0, sym="Mechanical:Fiducial")
+part("H2", PRJ + ":MountingHole_1.1mm_NPTH", "Hole", (1.08, 12.98), 0, sym="Mechanical:MountingHole",
+     note="Owner: hole (not a fiducial).")
 part("H1", PRJ + ":MountingHole_1.2mm_PTH", "Hole", (3.28, 1.51), 0, sym="Mechanical:MountingHole_Pad")
 
 # Through vias (all seen as gold rings on the back, corrected to the front frame).
@@ -158,6 +159,8 @@ VIAS = [(0.44, 0.762), (0.512, 9.786), (0.524, 11.798), (0.838, 7.678), (1.06, 1
         # via-in-pad / pad-adjacent vias at back test pads
         (8.07, 10.58), (11.03, 10.54), (12.58, 12.52), (15.72, 13.08), (20.78, 13.06), (23.34, 13.05), (4.03, 11.12)]
 
+# v4 is the centre of hole H2 (owner), not a via; kept in VIAS so via numbers stay stable
+NOT_VIAS = {(1.06, 12.959)}
 NETS = {}            # filled from tools/nets.json
 _ncf = os.path.join(ROOT, "tools", "no_connect.json")
 NO_CONNECT = set(json.load(open(_ncf))["nc"]) if os.path.exists(_ncf) else set()
@@ -365,6 +368,11 @@ def build_footprints():
     fp_rect(fp, pcbnew.F_CrtYd, -2.0, -6.2, 7.3, 6.2, 0.05)
     add_model(fp, vrml("USB_C_MidMount", [(0.0, 7.0, -4.47, 4.47, -1.6, 1.6, "metal"),
                                           (-1.0, 0.0, -4.6, 4.6, 0.0, 1.0, "black")]))
+    fps.append(fp)
+
+    fp = new_fp("MountingHole_1.1mm_NPTH", "Non-plated hole, 1.1 mm (measured on the photos).", attr=0)
+    h = pcbnew.PAD(fp); h.SetAttribute(pcbnew.PAD_ATTRIB_NPTH); h.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
+    h.SetLayerSet(h.UnplatedHoleMask()); h.SetSize(V(1.1, 1.1)); h.SetDrillSize(V(1.1, 1.1)); fp.Add(h)
     fps.append(fp)
 
     fp = new_fp("MountingHole_1.2mm_PTH", "Plated mounting hole, 1.2 mm drill, 1.6 mm ring (measured).", attr=0)
@@ -628,7 +636,7 @@ def build_pcb(sym_uuids, with_copper=True):
         if p["ref"] in MODEL_SUB:
             fp.Models()[0].m_Filename = "${KICAD10_3DMODEL_DIR}/" + MODEL_SUB[p["ref"]]
         fp.Reference().SetLayer(pcbnew.F_Fab if p["side"] == "F" else pcbnew.B_Fab)
-        if p["ref"].startswith("TP") or p["ref"] in ("FID1", "H1"):
+        if p["ref"].startswith("TP") or p["ref"] in ("H1", "H2"):
             for it in list(fp.GraphicalItems()):
                 if it.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
                     fp.Remove(it)
@@ -641,6 +649,8 @@ def build_pcb(sym_uuids, with_copper=True):
             if n not in nets:
                 ni = pcbnew.NETINFO_ITEM(board, n); board.Add(ni); nets[n] = ni
     for x, y in VIAS:
+        if (x, y) in NOT_VIAS:
+            continue
         v = pcbnew.PCB_VIA(board)
         v.SetPosition(V(OX + x, OY + y)); v.SetWidth(mm(0.5)); v.SetDrill(mm(0.25))
         v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
