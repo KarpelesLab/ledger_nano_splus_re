@@ -2276,7 +2276,7 @@
   "note": "stub (gaps.py): 0.01 mm segmentation gap between Polygon and Pad 2 of R1, continuous copper on the photo"
  },
  {
-  "net": "MCU_VDD",
+  "net": "+3V0",
   "layer": "F",
   "w": 0.1,
   "pts": [
@@ -2544,5 +2544,117 @@
    ]
   ],
   "note": "back: v26 sits in the +3V0 copper on the back"
+ },
+ {
+  "net": "GND",
+  "layer": "F",
+  "pts": [
+   "U2.33",
+   "v52"
+  ],
+  "note": "thermal via in the MCU exposed pad (GND)"
+ },
+ {
+  "net": "GND",
+  "layer": "F",
+  "pts": [
+   "U2.33",
+   "v53"
+  ],
+  "note": "thermal via in the MCU exposed pad (GND)"
+ },
+ {
+  "net": "GND",
+  "layer": "F",
+  "pts": [
+   "U2.33",
+   "v54"
+  ],
+  "note": "thermal via in the MCU exposed pad (GND)"
+ },
+ {
+  "net": "GND",
+  "layer": "F",
+  "pts": [
+   "U2.33",
+   "v55"
+  ],
+  "note": "thermal via in the MCU exposed pad (GND)"
+ },
+ {
+  "net": "GND",
+  "layer": "F",
+  "pts": [
+   "U2.33",
+   "v57"
+  ],
+  "note": "thermal via in the MCU exposed pad (GND)"
+ },
+ {
+  "net": "GND",
+  "layer": "F",
+  "pts": [
+   "U2.33",
+   "v58"
+  ],
+  "note": "thermal via in the MCU exposed pad (GND)"
+ },
+ {
+  "net": "GND",
+  "layer": "F",
+  "pts": [
+   "U2.33",
+   "v106"
+  ],
+  "note": "thermal via in the MCU exposed pad (GND)"
+ },
+ {
+  "net": "GND",
+  "layer": "F",
+  "pts": [
+   "U2.33",
+   "v107"
+  ],
+  "note": "thermal via in the MCU exposed pad (GND)"
+ },
+ {
+  "net": "GND",
+  "layer": "F",
+  "pts": [
+   "U2.33",
+   "v108"
+  ],
+  "note": "thermal via in the MCU exposed pad (GND)"
+ },
+ {
+  "net": "GND",
+  "layer": "F",
+  "pts": [
+   "U4.25",
+   "v109"
+  ],
+  "note": "thermal via in the STUSB4500 exposed pad (GND)"
+ },
+ {
+  "net": "+3V0",
+  "layer": "F",
+  "pts": [
+   "C7.2",
+   "v47",
+   [
+    16.6,
+    5.05
+   ],
+   [
+    16.95,
+    4.62
+   ],
+   [
+    20.6,
+    4.62
+   ],
+   "R2.1"
+  ],
+  "note": "front 160 px/mm: lane from C7.2 (MCU VDD decoupling) up through v47, then along y=4.6 under the U2 label into R2.1 (+3V0 rail)"
  }
 ]

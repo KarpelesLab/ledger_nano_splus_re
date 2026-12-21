@@ -12,7 +12,7 @@ tools/islands_review.json:
                                                 hand nets); accepted islands are exported as copper
      "pour":   ["F:...", ...],                  ground pours (net GND, not exported as polygons:
                                                 KiCad's GND zone stands in for them)
-     "exclude": ["C12.2", ...]}                 pads that leak into a pour in the segmentation
+     "exclude": ["C12.2", "B:v17", ...]}        pads that leak into a pour in the segmentation ("S:x" = only on side S)
 
 Build merges, in order: tools/nets_manual.json, hand traces (tools/traces.json via
 traces_to_tracks.py), accepted islands, pours; vias join the two sides. Writes tools/copper.json,
@@ -149,7 +149,7 @@ def cmd_build():
     polys = []
     for s, (lab, st, islands, _) in res.items():
         for key, ts in islands.items():
-            nodes = [n for n in key.split(":", 1)[1].split() if n not in excl]
+            nodes = [n for n in key.split(":", 1)[1].split() if n not in excl and "%s:%s" % (s, n) not in excl]
             if key in rv.get("pour", []):
                 for n in nodes:
                     u(n, "GND")

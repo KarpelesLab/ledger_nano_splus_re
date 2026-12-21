@@ -103,7 +103,7 @@ NETS = {
     "SE_D4": "Display SCLK: J1 pin 4 -> v9 -> front -> v19 -> v22 -> SE ball D4; test pad TP13.",
     "SE_C1": "Display CS#: J1 pin 8 -> v11 -> R7 (pull-up) -> SE ball C1.",
     "SE_D2": "Display RES#: J1 pin 6 -> v10 -> R16 (pull-up) -> v16 -> TP12 -> SE ball D2.",
-    "MCU_VDD": "MCU VDD (pin 1) with C7.", "NRST": "MCU reset (pin 4) with C3, to back test pad TP28 through via v46 (confirmed by the owner).",
+    "NRST": "MCU reset (pin 4) with C3, to back test pad TP28 through via v46 (confirmed by the owner).",
     "SE_D2": "Display RES#: J1 pin 6 -> v10 -> R16 (pull-up) -> v16 -> TP12 -> SE ball D2.",
     "U4_SDA": "STUSB4500 SDA (pin 8) to back test pad TP5 via v88 (front path partly hidden: to confirm).",
     "U4_SCL": "STUSB4500 SCL (pin 7) to back test pad TP4 via v91 (front path partly hidden: to confirm).",

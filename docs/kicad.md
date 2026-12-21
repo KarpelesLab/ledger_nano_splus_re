@@ -90,6 +90,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 - **Display power**: panel VCC = U3 boost output (R8.1) → v3 → J1.12; J1.3 and J1.11 (VDD) tied.
 
 - **SE ↔ MCU**: I/O (A4/PA9/TP7), CLK (D5/PA8/TP6), RST (D3/PA10, R3). SE VCC (B1 → v26 → C2.1; on the front R7.2 → C2.1 → C1.1 → R4.2/R1.2 is one rail, so SE VCC = +3V0). See `secure_element.md` §3.2.
+- **MCU VDD is +3V0**: C7.2 → v47 → front lane along y≈4.6 under the U2 label → R2.1 (the +3V0 rail).
 - **+3V0 rail**: U5 (AD30) pin 5 → C21/C20/R2 → MCU VDDA (pin 5), C9/C1, R1/R4/R7 pull-ups, SE B1.
 - **MCU**: VDD (C7), VDDIO2 (C5), NRST (C3, TP28), BOOT0 to the exposed pad (GND), SWCLK PA14 → v62, SWDIO PA13 → v64,
   **USB D+ PA12 → v70 → TP29 → v103 → USB-C pad 11, D− PA11 → v71 → TP30 → v104 → pad 8, v104 → v105 → pad 13** (the two D− contacts of the receptacle are tied by a clean back lane, raw 014226).
@@ -156,7 +157,12 @@ J2.12 (ESD D3) mirrors J2.9 (no copper): role unknown (SBU?).
 `tools/gaps.py <drc report>` lists each `unconnected_items` pair of a KiCad DRC run with the nearest points of the
 two items, so each gap can be checked on a crop. `--stubs 0.25` appends a 0.1 mm stub for every same-layer gap up to
 0.25 mm between an island polygon or track and its pad (segmentation slivers; the island already touches the pad on
-the photo). What is left after that is the inner-layer connectivity: SE balls C2–C5 (via v24/v119/v113/v38) and the
+the photo). Vias: each via's two sides are checked separately (`exclude` entries in `tools/islands_review.json` may be
+side-specific, e.g. `B:v17` = v17 has a clearance ring on the back but is bonded to the front pour). Thermal vias in
+the U2/U4 exposed pads are GND. Still without a net: v36, v40 (under the C9 label / back pour ring), v100
+(dead-end next to D2, probably the inner leg of the second D+ contact).
+
+What is left after that is the inner-layer connectivity: SE balls C2–C5 (via v24/v119/v113/v38) and the
 VBUS distribution from the USB-C back pins B2/B3.
 
 ## Adding the traces
