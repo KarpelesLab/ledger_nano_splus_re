@@ -1749,7 +1749,7 @@
   "note": "raw back 014204: lane from v37 down past the TP8 label to v38/TP8 (medium)"
  },
  {
-  "net": "U3_P6",
+  "net": "VBUS",
   "layer": "F",
   "pts": [
    "D6.2",
@@ -2212,7 +2212,7 @@
   "note": "stub (gaps.py): 0.01 mm segmentation gap between Pad 1 of D6 and Polygon, continuous copper on the photo"
  },
  {
-  "net": "U3_P6",
+  "net": "VBUS",
   "layer": "F",
   "w": 0.1,
   "pts": [
@@ -2228,7 +2228,7 @@
   "note": "stub (gaps.py): 0.01 mm segmentation gap between Polygon and Pad 6 of U3, continuous copper on the photo"
  },
  {
-  "net": "U3_P6",
+  "net": "VBUS",
   "layer": "F",
   "w": 0.1,
   "pts": [
@@ -2656,5 +2656,15 @@
    "R2.1"
   ],
   "note": "front 160 px/mm: lane from C7.2 (MCU VDD decoupling) up through v47, then along y=4.6 under the U2 label into R2.1 (+3V0 rail)"
+ },
+ {
+  "net": "VBUS",
+  "layer": "F",
+  "w": 0.25,
+  "pts": [
+   "C10.1",
+   "L1.2"
+  ],
+  "note": "raw front 014122 (300 px/mm): C10.1 right side opens onto L1.2 (VBUS) - U3 pin 6 is VIN with input cap C10; D6 anode and v15 (teardrop on D6.2) on the same copper"
  }
 ]

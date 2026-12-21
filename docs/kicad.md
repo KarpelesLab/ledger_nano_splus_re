@@ -97,7 +97,9 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 - **USB-C / STUSB4500L**: VBUS (back pins B2/B3, then an inner layer: U5.1/U5.3, L1.2, R13, R15 are VBUS by function), shell GND, CC1+CC1DB tied (→ v95), CC2+CC2DB tied,
   VSYS/VREG_2V7/VDD + C19, DISCH → R13, VBUS_EN_SNK → TP19, I²C SDA → TP5 and SCL → TP4 (likely), VBUS_VS_DISCH → R15,
   ESD diodes D2/D3/D5 on pads 10/12/17 with common cathodes.
-- **U3 regulator**: pin 1 → L1.1 (and TP3), pin 3 → R10/R8, pin 5 → D6/C12, pin 6 → C10/D6.2 (→ v15).
+- **U3 regulator (display boost)**: pin 1 = SW → L1.1 (and TP3, v23, v28); pin 2 GND; pin 3 = FB → R10/R8 divider;
+  pin 5 → D6 cathode and C12; **pin 6 = VIN = VBUS** (C10.1 opens onto L1.2 on the front; D6 anode and v15 on the
+  same copper), so D6 is the VIN → VOUT bypass diode.
 - **Display VDD source**: J1.3/J1.11/C16.2 have no other copper on the outer layers, and R16.1 (front, solder-mask
   window all round) sits exactly over C16.2 (back). An **inferred via-in-pad v120** joins them (and the inner supply
   plane); R16 is then the RES# pull-up to VDD.
