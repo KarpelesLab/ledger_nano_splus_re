@@ -80,19 +80,36 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 - **Test pads**: TP1 (R2 pull-up), TP2 (SW2), TP3, TP4, TP5, TP6, TP7, TP9 (C13), TP12 (SE D2, R16), TP13 (SE D4),
   TP14 (J1.1), TP15, TP16 (U5 EN), TP17/TP26 (GND), TP19, TP20, TP21 (D4), TP22 (C14), TP23 (R11), TP28 (NRST), TP29 (VBUS).
 
-**Key finding: the MCU does not drive the display.** On the Nano S the OLED is on the MCU's PA0–PA7. Here MCU pins
-6–16 (PA0–PA7, PB0–PB2), 2–3 (PF0/PF1) and 25–30, 32 (PA15, PB3–PB8) have **no copper leaving them**: they sit
-in their solder-mask window next to a plain ground pour (raw close-up 014132). The display connector J1's traces head
-for the SE's test pads instead (SE D4 → v22/v19/TP13 → v9 next to J1; SE D2 → TP12 → R16). So on the S+ the
-**secure element drives the display directly**, as Ledger describes for its newer devices.
+**Buttons:** left SW2 → v34 → TP2 → back → v33 → R4 (pull-up) → **SE ball A3**; right SW1 → v89 → back lane along
+the top edge → TP1 → v59 → R2 (pull-up), continuing toward the SE. **The SE reads the buttons directly.**
 
-**Still unresolved** (pads without a net). The fine traces between J1 and the SE balls, and the second button, need a
-meter or better close-ups; the USB-C pads and MCU pins listed are most likely not connected:
+**The MCU does not drive the display.** On the Nano S the OLED is on the MCU's PA0–PA7. Here MCU pins 6–16
+(PA0–PA7, PB0–PB2), 2–3 (PF0/PF1) and 25–30, 32 (PA15, PB3–PB8) have **no copper leaving them** on the top layer
+(raw close-up 014132). The display connector J1 (Hirose BM20, same pinout as the Nano X) goes to the SE side:
+J1.1 (MOSI) → TP14 → v32 → v37; SE D2 → TP12, SE D4 → TP13 → v19 → v9 next to J1. As on the Nano X, the **SE
+drives the display's SPI directly**.
+
+**Why the rest can't be read off the photos: the board looks like 4 layers.** Several facts only fit inner layers:
+
+- 29 vias have no copper leaving them on either outer layer (v3 v10 v15 v17 v34 v36 v40 v47 v50 v51 v72 v75 v77
+  v79 v94 v98 v99 v100 v109 v118, plus the U2/U4 thermal vias), and some test pads (TP10, TP8, TP11) sit on a
+  via with nothing else around them.
+- The SE needs about 9 signal balls (3 MCU link + 4 display SPI + 2 buttons), but only A3, A4, C1, D2–D5 escape
+  on the top layer; the inner balls C2–C5 have no trace and no via under them on the back.
+- The 0.8 mm board would allow a 4-layer stackup; the GND pours on both outer layers and the paired vias also
+  suggest it.
+
+So the remaining display SPI lines, the right button's last leg to the SE, and the C2–C5 balls most likely run on
+inner layers. **They need a continuity meter** (or an X-ray): beep SE balls C2–C5 / D2 / D4 against J1 pins
+1/4/5/6/8 and TP1. Same for the MCU pins below, which look unconnected but could drop to an inner layer through
+their QFN pad.
+
+**Pads without a net:**
 
 | Ref | Pads |
 |---|---|
 | C16 | 1 2 |
-| J1 | 4 5 6 7 8 9 10 12 13 14 15 16 |
+| J1 | 3 4 5 6 7 8 9 10 12 13 14 15 16 |
 | J2 | 1 2 3 4 5 6 7 9 14 15 16 18 19 20 |
 | L1 | 2 |
 | Q1 | 2 3 |
@@ -102,7 +119,6 @@ meter or better close-ups; the USB-C pads and MCU pins listed are most likely no
 | R16 | 1 |
 | R3 | 1 |
 | R8 | 1 |
-| SW1 | 1 3 |
 | TP18 | 1 |
 | TP24 | 1 |
 | TP25 | 1 |
