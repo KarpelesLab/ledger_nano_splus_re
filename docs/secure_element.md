@@ -232,27 +232,26 @@ TOP VIEW, A1 top-left
             1      2      3      4      5      6
    A      GND    GND    sig    sig    GND    GND
    B      VCC    GND    GND    GND    GND    GND
-   C      VCC2?  ?      ?      ?      ?      GND
-   D      GND    ?      ?      ?      ?      GND
+   C      C1?    sig    sig    sig    sig    GND
+   D      GND    sig    sig    sig    sig    GND
 ```
+
+**GND confirmed on the chip (user, 2026-12):** looking at the bump side, all GND balls are joined by the
+redistribution layer. Named from below (letters mirrored), they are row 6 A–D, row 5 C–D, rows 4 and 3 C,
+row 2 C–D, row 1 A and D. From below, A↔D and B↔C swap, so in this doc's top-view naming that is
+**A1, A2, A5, A6, B2–B6, C6, D6, D1**. This is exactly the set inferred earlier from the photos.
 
 | Ball | Net | Confidence | Evidence |
 |---|---|---|---|
-| A1 | GND | [inferred] | RDL link to A2 (chip side) |
-| A2 | GND | [inferred] | RDL link to B2 and A1; matching PCB link A2–B2 |
-| A3 | signal → R1/R4 area | [inferred] | PCB trace leaves footprint downward toward R1/R4; own RDL feed from die edge pad |
-| A4 | signal → R1/R4 area | [inferred] | same as A3 |
-| A5 | GND | [inferred] | RDL link to B5 |
-| A6 | GND | [inferred] | RDL link to B6 |
-| B1 | **VCC** | **[measured]** (2026-11) | Confirmed by measurement. A closer look at 171355 agrees: B1 has its own short PCB trace to the via next to decoupling cap C2, with **no** copper link to B2, and no RDL link to B2 on the chip side. (The earlier reading that the PCB bus covered B1 was wrong.) |
-| B2–B6 | GND | [seen]/[inferred] | Chip RDL bus joins B2…B6, and a matching PCB trace bus joins B2…B6 |
-| C6 | GND | [inferred] | RDL links B6–C6–D6 |
-| D6 | GND | [inferred] | RDL link to C6; PCB link C6–D6 |
-| D1 | **GND** | **[measured]** (2026-11) | Confirmed by measurement. This supports reading the wide RDL trace from D1 to the row-B GND bus (via the vertical trace between columns 2 and 3) as a real connection. |
-| C1 | **not GND** (likely `VCC2`) | **[measured]** not GND | Measured not GND. So the apparent C1–D1 "RDL link" in 171107 is **not** copper; it was probably underfill or flux bridging the two balls. C1 has its own feed from a die edge pad on the left side. It is the ball next to decoupling caps C1/C2. **[TBD]** check whether it is shorted to B1 and measure its voltage under power. |
-| C2–C5, D2–D5 | signals / supply | [TBD] | Each has its own RDL trace to a die edge pad |
+| A1, A2, A5, A6, B2–B6, C6, D6 | **GND** | **[seen]** | Joined to the GND bus on the chip (bump-side inspection), matches the RDL/PCB reading from the photos |
+| D1 | **GND** | **[measured]** + [seen] | Continuity measurement, and joined to the GND bus on the chip |
+| B1 | **VCC** | **[measured]** (2026-11) | B1 has its own short PCB trace to the via next to decoupling cap C2, no link to B2 on the PCB or the chip. |
+| C1 | **not GND** | **[measured]** not GND | The apparent C1–D1 bridge in 171107 is not copper (underfill/flux). Fed through R7 on the board (see §3.2). `VCC2` or a GPIO **[TBD]**. |
+| A3, A4 | signal | [inferred] | To R4 / R1 (series resistors toward the MCU), see §3.2 |
+| C2–C5, D2–D5 | signal | [inferred] | Each has its own RDL trace to a die edge pad |
 
-**Count:** 1 VCC (B1, measured), 12 GND (D1 measured; A1, A2, A5, A6, B2–B6, C6, D6 inferred), C1 (measured not GND), and **10 balls** (A3, A4, C2–C5, D2–D5) with their own RDL trace to a die edge pad.
+**Count:** 12 GND (all confirmed), B1 VCC (measured), C1 (not GND), and **10 signal balls** (A3, A4, C2–C5,
+D2–D5).
 
 ### 3.1 Pin budget vs. the platform block diagram
 
@@ -265,7 +264,7 @@ The ISO7816 UARTs, SWP, SPI and I²C presumably come out on those GPIOs.
 
 | Block diagram | Balls | Status |
 |---|---|---|
-| `GND1`, `GND2` | A1, A2, A5, A6, B2–B6, C6, D6, D1 (12) | D1 measured, rest inferred |
+| `GND1`, `GND2` | A1, A2, A5, A6, B2–B6, C6, D6, D1 (12) | all confirmed (chip-side bus + D1 measured) |
 | `VCC1` | B1 | measured VCC |
 | `VCC2` | **C1** (hypothesis) | measured not GND; sits next to the decoupling caps |
 | `10 GPIOs` | A3, A4, C2–C5, D2–D5 | each has its own die-pad RDL trace |

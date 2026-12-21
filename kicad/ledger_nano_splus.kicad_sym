@@ -11,7 +11,7 @@
 		(property "Value" "ST33K1M5_WLCSP24" (at 0 -19.05 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "ledger_nano_splus:ST_WLCSP-24_4x6_P0.4mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "ST33K1M5 secure MCU (maskset K460), WLCSP-24. B1=VCC and D1=GND measured; other GND balls inferred from the RDL/PCB. Signal balls unnamed (see docs/secure_element.md)." (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "ST33K1M5 secure MCU (maskset K460), WLCSP-24. B1=VCC and D1=GND measured; all 12 GND balls confirmed joined on the chip RDL. Signal balls unnamed (see docs/secure_element.md)." (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(symbol "ST33K1M5_WLCSP24_0_1" (rectangle (start -6.35 17.78) (end 6.35 -17.78) (stroke (width 0.254) (type default)) (fill (type background))))
 		(symbol "ST33K1M5_WLCSP24_1_1"
 			(pin bidirectional line (at -8.89 15.24 0) (length 2.54) (name "A3" (effects (font (size 1.27 1.27)))) (number "A3" (effects (font (size 1.27 1.27)))))

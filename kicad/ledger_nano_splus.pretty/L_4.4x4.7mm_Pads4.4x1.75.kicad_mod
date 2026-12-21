@@ -7,7 +7,7 @@
 	(property "Reference" "REF**"
 		(at 0 0 0)
 		(layer "F.SilkS")
-		(uuid "acbee2e2-5e9c-4089-9236-252b9e8d010c")
+		(uuid "bef0be94-1607-46c6-b92a-4c8cf2dbf5b3")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -17,7 +17,7 @@
 	(property "Value" "L_4.4x4.7mm_Pads4.4x1.75"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "bb482b03-1003-4ba7-a307-f4155310e2ca")
+		(uuid "1fb4b5e6-a6cd-4cc1-a658-8d0148db5e4f")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -28,7 +28,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "649d14c2-74a9-43f0-b362-f7e7c26e1d30")
+		(uuid "4c23b081-673e-4572-99f5-d41ed4c5dc1d")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39,7 +39,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "7cb3ca5a-7c89-4f8a-975f-75416946afbb")
+		(uuid "bbb6b333-d46f-497d-b8f0-0902e9cb4b88")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -56,7 +56,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "a714c80e-807b-4120-a928-4a4994488839")
+		(uuid "7f4496fd-a4fe-4c31-bf60-d8f5560d0e14")
 	)
 	(fp_line
 		(start -2.5 2.6)
@@ -66,7 +66,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "9e7c998c-fe12-4e07-85ef-7f90576d6d03")
+		(uuid "8abd0340-5939-4dcc-afb8-16289d9c31bb")
 	)
 	(fp_line
 		(start 2.5 -2.6)
@@ -76,7 +76,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "87825780-104b-4664-b8ea-2cf96dbbcc38")
+		(uuid "00876c6d-f0fc-460c-901e-3515899c6f83")
 	)
 	(fp_line
 		(start 2.5 2.6)
@@ -86,7 +86,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "a021e21f-6c0f-4434-b93e-606923c966ea")
+		(uuid "a84c1fbd-e507-47b2-bc1e-8635044773e4")
 	)
 	(fp_line
 		(start -2.2 -2.2)
@@ -96,7 +96,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "3c53c9ff-0fa6-4a73-92b7-3d0d7a6d1466")
+		(uuid "3f1e16cf-4295-4722-9b5c-7766a98495c4")
 	)
 	(fp_line
 		(start -2.2 2.2)
@@ -106,7 +106,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "0876e9d6-f927-4635-a740-3701b3c384b2")
+		(uuid "ee747799-2b2e-464d-a429-76820ea737ed")
 	)
 	(fp_line
 		(start 2.2 -2.2)
@@ -116,7 +116,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "1db66de4-f1fa-4f4e-b797-666ec8d7d2fe")
+		(uuid "33bf0646-c415-4dfc-97a9-1f195ad41562")
 	)
 	(fp_line
 		(start 2.2 2.2)
@@ -126,7 +126,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "dc3c70e9-6c41-4932-b7c7-aefe0ec2807c")
+		(uuid "82d24251-e53d-491c-9b3f-75b56043a402")
 	)
 	(pad "1" smd roundrect
 		(at 0 -1.49)
@@ -134,7 +134,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "19749ad0-5434-4682-9631-59e7efe17641")
+		(uuid "dcd76756-ec4c-4acd-9e7f-03317ee427da")
 	)
 	(pad "2" smd roundrect
 		(at 0 1.49)
@@ -142,7 +142,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "3a9300a9-69ce-4ce8-8a1b-e3542a3a4576")
+		(uuid "87084f3f-7f50-4d1e-acd8-6df08315bec3")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/ledger_nano_splus.3dshapes/L_4.4x4.4.wrl"

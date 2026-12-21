@@ -389,8 +389,8 @@ def build_symbols():
     right = [(b, SE_FUNC[b][0], "passive" if SE_FUNC[b][0] == "GND" and b != "D1" else SE_FUNC[b][1]) for b in pwr]
     syms = [
         sym_text("ST33K1M5_WLCSP24", left, right, w=12.7,
-                 descr="ST33K1M5 secure MCU (maskset K460), WLCSP-24. B1=VCC and D1=GND measured; other GND balls "
-                       "inferred from the RDL/PCB. Signal balls unnamed (see docs/secure_element.md).",
+                 descr="ST33K1M5 secure MCU (maskset K460), WLCSP-24. B1=VCC and D1=GND measured; all 12 GND balls "
+                       "confirmed joined on the chip RDL. Signal balls unnamed (see docs/secure_element.md).",
                  fp=PRJ + ":ST_WLCSP-24_4x6_P0.4mm"),
         sym_text("SOT23-6_Generic", [("1", "P1", "passive"), ("2", "P2", "passive"), ("3", "P3", "passive")],
                  [("6", "P6", "passive"), ("5", "P5", "passive"), ("4", "P4", "passive")],
