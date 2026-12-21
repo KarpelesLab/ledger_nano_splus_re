@@ -71,7 +71,8 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 
 - **SWD / programming test pads (back)**: TP18 = +3V0, TP24 = SWCLK (PA14 → v62), TP25 = SWDIO (PA13 → v64 → v68 → v117),
   TP26 = GND, TP28 = NRST. Read from the back lane bundle at 300–420 px/mm.
-- **USB-C CC**: CC1 (U4.1/U4.2) → v95 → back → **TP20**; CC2 (U4.4/U4.5) → v98 → back → **TP30** (medium).
+- **USB-C CC**: CC1 (U4.1/U4.2) → v95 → back → **TP20**; CC2 (U4.4/U4.5) → v98 (back side not resolved). USB test pads: **TP29 = D−** (→ v103), **TP30 = D+** (→ v104, medium).
+  J2 back pin B6 ← v102 ← TP15/D1/C17 (lane clear).
 - **VBUS** also reaches L1.2 (front lane under the SW2 label → v44), U5 EN (TP16) and R13 (DISCH resistor, via v85 → v81).
 - **Q1**: pin 3 ← v72 ← v76 ← R14.1.
 
