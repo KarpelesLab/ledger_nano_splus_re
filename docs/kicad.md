@@ -60,14 +60,60 @@ Custom ones in `kicad/ledger_nano_splus.pretty`, all measured on the bare board:
 
 ## Traces entered so far
 
-Read by hand off gridded crops (`GRID=1 tools/crop.py`, with the copper-island overlay `ISLDIR=…`) and
-recorded in `tools/traces.json` as waypoint polylines (endpoints are pad names or via numbers);
-`tools/traces_to_tracks.py` turns them into `tools/tracks.json`, `tools/nets.json` and
-`tools/via_nets.json`. Silkscreen comes from the photos (`tools/extract_silk.py` → `tools/silk.json`).
+Sources, in order of trust: owner measurements; the raw 300 px/mm close-ups (`pics/20261222_01*.JPG`, warped into
+the board frame); `pics/20261015_171512.JPG` (SE footprint before rework); the stitched photos. Recorded in
+`tools/traces.json` (hand-read polylines, each with a note), `tools/nets_manual.json` (checked nets) and
+`tools/islands_review.json` (copper islands from the photo segmentation that were reviewed and accepted, plus
+ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `tools/via_nets.json` and
+`tools/copper.json` (accepted copper islands become net polygons on the board).
 
-Done: SE area (D2→TP12, B1→C2 via v26, C1→R7, A3→R4, A4→R1) and its back test pads (TP7, TP8, TP10,
-TP11, TP13), MCU NRST to TP28 (C3→v46→TP28, owner-confirmed), R3→v48, v45→v50 the long back trace from v20, and around U4: DISCH→R13, VBUS_EN_SNK→TP19, TP17→v86, likely SDA→TP5 and SCL→TP4.
-Not yet: MCU pins, U4/USB-C, U3/U5 power, J1 display connector, buttons.
+**Traced** (see the viewer for each net):
+
+- **SE ↔ MCU**: I/O (A4/PA9/TP7), CLK (D5/PA8/TP6), RST (D3/PA10, R3). SE VCC (B1, C2, +3V0). See `secure_element.md` §3.2.
+- **+3V0 rail**: U5 (AD30) pin 5 → C21/C20/R2 → MCU VDDA (pin 5), C9/C1, R1/R4/R7 pull-ups, SE B1.
+- **MCU**: VDD (C7), VDDIO2 (C5), NRST (C3, TP28), BOOT0 to the exposed pad (GND), SWCLK PA14 → v62, SWDIO PA13 → v64,
+  **USB D+ PA12 → v70 → back pair → v104 → USB-C pad 8, D− PA11 → v71 → v103 → pad 11** (medium).
+- **USB-C / STUSB4500L**: VBUS (back pins B2/B3, pad 13 via v105, TP29), shell GND, CC1+CC1DB tied (→ v95), CC2+CC2DB tied,
+  VSYS/VREG_2V7/VDD + C19, DISCH → R13, VBUS_EN_SNK → TP19, I²C SDA → TP5 and SCL → TP4 (likely), VBUS_VS_DISCH → R15,
+  ESD diodes D2/D3/D5 on pads 10/12/17 with common cathodes.
+- **U3 regulator**: pin 1 → L1.1 (and TP3), pin 3 → R10/R8, pin 5 → D6/C12, pin 6 → C10/D6.2/C14 (→ TP22 side).
+- **Test pads**: TP1 (R2 pull-up), TP2 (SW2), TP3, TP4, TP5, TP6, TP7, TP9 (C13), TP12 (SE D2, R16), TP13 (SE D4),
+  TP14 (J1.1), TP15, TP16 (U5 EN), TP17/TP26 (GND), TP19, TP20, TP21 (D4), TP22 (C14), TP23 (R11), TP28 (NRST), TP29 (VBUS).
+
+**Key finding: the MCU does not drive the display.** On the Nano S the OLED is on the MCU's PA0–PA7. Here MCU pins
+6–16 (PA0–PA7, PB0–PB2), 2–3 (PF0/PF1) and 25–30, 32 (PA15, PB3–PB8) have **no copper leaving them**: they sit
+in their solder-mask window next to a plain ground pour (raw close-up 014132). The display connector J1's traces head
+for the SE's test pads instead (SE D4 → v22/v19/TP13 → v9 next to J1; SE D2 → TP12 → R16). So on the S+ the
+**secure element drives the display directly**, as Ledger describes for its newer devices.
+
+**Still unresolved** (pads without a net). The fine traces between J1 and the SE balls, and the second button, need a
+meter or better close-ups; the USB-C pads and MCU pins listed are most likely not connected:
+
+| Ref | Pads |
+|---|---|
+| C16 | 1 2 |
+| J1 | 4 5 6 7 8 9 10 12 13 14 15 16 |
+| J2 | 1 2 3 4 5 6 7 9 14 15 16 18 19 20 |
+| L1 | 2 |
+| Q1 | 2 3 |
+| R12 | 2 |
+| R14 | 2 |
+| R15 | 1 |
+| R16 | 1 |
+| R3 | 1 |
+| R8 | 1 |
+| SW1 | 1 3 |
+| TP18 | 1 |
+| TP24 | 1 |
+| TP25 | 1 |
+| TP27 | 1 |
+| TP30 | 1 |
+| U1 | C2 C3 C4 C5 |
+| U2 | 2 3 6 7 8 9 10 11 12 13 14 15 16 25 26 27 28 29 30 32 |
+| U3 | 4 |
+| U4 | 11 14 15 17 21 |
+| U5 | 1 4 |
+
 
 ## Adding the traces
 
