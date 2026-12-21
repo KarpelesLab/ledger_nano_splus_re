@@ -150,7 +150,10 @@ their QFN pad.
 All 12 used display connector pins are traced on the outer layers. Only the inner-layer leg (dead-end vias v24, v38,
 v113, v119 → SE balls C2–C5) is inferred; beeping TP11, TP8, TP10 and TP1 against C2–C5 would confirm it.
 
-**USB-C pad roles by symmetry.** The receptacle's 20 front pads mirror as i ↔ 21−i: GND 2/19 and 5/16 and
+**USB-C back pins (traced, raw 014226):** B2 ← TP21 (CC2), B3 ← TP29 (D+), B4 ← TP30 (D−), B6 ← v102 (VBUS_IN: D1,
+C17, TP15). This replaces the earlier guess that B2/B3 were VBUS and that CC2 was front pad 4.
+
+**(Superseded for CC2) USB-C pad roles by symmetry.** The receptacle's 20 front pads mirror as i ↔ 21−i: GND 2/19 and 5/16 and
 D− 8/13 are all traced (8 → v104, 13 → v105, joined by a back lane). So the second D+ contact is **J2.10** (with
 ESD diode D2), paired with J2.11, and **CC2 is J2.4**, paired with CC1 on J2.17. Both are entered as **inferred**: J2.4
 is hidden under the receptacle and J2.10's link to D+ is not on an outer layer (v100 is a dead-end via next to D2).
