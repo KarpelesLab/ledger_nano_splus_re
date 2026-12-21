@@ -30,7 +30,36 @@ def to_px(x, y):
     return int(round((x - OX) * PX + O)), int(round((y - OY) * PX + O))
 
 
-def copper_mask(img_path, lo=0.15, hi=0.4, scale=1.0):
+def copper_mask(img_path, bh_thr=26, scale=1.0):
+    if scale != 1.0:
+        return copper_mask_ridge(img_path, scale=scale)
+    """Copper = lighter-green areas, split by the narrow dark isolation gaps.
+
+    Gaps are found with a black-hat filter on the green channel (narrow dark ridges, < ~0.2 mm),
+    bare laminate (wide dark areas) by a local-brightness threshold."""
+    im = cv2.imread(img_path)
+    hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV)
+    G = im[..., 1].astype(np.float32)
+    bh = cv2.morphologyEx(G, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25)))
+    n = (G - cv2.GaussianBlur(G, (0, 0), 40))
+    green = (hsv[..., 0] > 35) & (hsv[..., 0] < 90) & (hsv[..., 1] > 60)
+    vals = n[green]
+    lo, hi = np.percentile(vals, 1), np.percentile(vals, 99)
+    t, _ = cv2.threshold(np.clip((vals - lo) / (hi - lo) * 255, 0, 255).astype(np.uint8), 0, 255,
+                         cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    thr = lo + t / 255 * (hi - lo)
+    # normalise the black-hat by local contrast so blurry / low-contrast photo areas still show gaps
+    sd = np.sqrt(np.maximum(cv2.GaussianBlur(G * G, (0, 0), 40) - cv2.GaussianBlur(G, (0, 0), 40) ** 2, 1))
+    bh = bh / sd * 12
+    gap = (bh > bh_thr).astype(np.uint8)
+    gap = cv2.morphologyEx(gap, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    cu = ((n > thr) & green & (gap == 0)).astype(np.uint8)
+    cu = cv2.morphologyEx(cu, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    silk = ((hsv[..., 1] < 60) & (hsv[..., 2] > 150)).astype(np.uint8)
+    return im, cu, silk
+
+
+def copper_mask_ridge(img_path, lo=0.15, hi=0.4, scale=1.0):
     """Copper islands = everything that is not an isolation gap.
 
     Gaps (the dark lines between copper areas, ~0.1 mm) are found two ways: a Sato dark-ridge filter at
