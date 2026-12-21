@@ -687,15 +687,6 @@
   "note": "front photo"
  },
  {
-  "net": "TP20_NET",
-  "layer": "B",
-  "pts": [
-   "TP20.1",
-   "v101"
-  ],
-  "note": "back photo"
- },
- {
   "net": "N_C17_1",
   "layer": "B",
   "pts": [
@@ -1594,5 +1585,43 @@
    "D1.1"
   ],
   "note": "medium, front"
+ },
+ {
+  "net": "CC1",
+  "layer": "B",
+  "pts": [
+   "v95",
+   [
+    33.6,
+    8.55
+   ],
+   [
+    34.3,
+    9.4
+   ],
+   [
+    34.75,
+    10.3
+   ],
+   "TP20.1"
+  ],
+  "note": "raw back 014226: clear lane v95 -> TP20"
+ },
+ {
+  "net": "CC2",
+  "layer": "F",
+  "pts": [
+   "U4.5",
+   [
+    32.6,
+    6.85
+   ],
+   [
+    33.0,
+    7.0
+   ],
+   "v98"
+  ],
+  "note": "raw front 014141, medium"
  }
 ]

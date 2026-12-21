@@ -69,6 +69,12 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 
 **Traced** (see the viewer for each net):
 
+- **SWD / programming test pads (back)**: TP18 = +3V0, TP24 = SWCLK (PA14 → v62), TP25 = SWDIO (PA13 → v64 → v68 → v117),
+  TP26 = GND, TP28 = NRST. Read from the back lane bundle at 300–420 px/mm.
+- **USB-C CC**: CC1 (U4.1/U4.2) → v95 → back → **TP20**; CC2 (U4.4/U4.5) → v98 (medium).
+- **VBUS** also reaches L1.2 (front lane under the SW2 label → v44), U5 EN (TP16) and R13 (DISCH resistor, via v85 → v81).
+- **Q1**: pin 3 ← v72 ← v76 ← R14.1.
+
 - **Display (J1, Hirose BM20)**, by planar lane order on the back: J1.4 → v10 → R16 (pull-up) → **SE D2**/TP12; J1.6 → v11 →
   R7 (pull-up) → **SE C1**; J1.8 → TP23 → R11 to GND (IREF-like); J1.10 → v7/TP9 → C13 to GND (VCOMH-like); J1.1 → TP14 →
   v32 → v37 → TP8 → v38 → inner layer; J1.12 → v3 → boost output; J1.11 → C16 (VDD). SE D4 → TP13 → v19 → v9 toward J1.
