@@ -74,7 +74,7 @@
   "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
-  "net": "TP11",
+  "net": "SE_C2_TP11",
   "layer": "B",
   "pts": [
    "v24",
@@ -90,7 +90,7 @@
   ]
  },
  {
-  "net": "TP10",
+  "net": "SE_C4_TP10",
   "layer": "B",
   "pts": [
    "TP10.1",
