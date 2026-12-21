@@ -78,7 +78,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 
 - **Display (J1, Hirose BM20)** — every J1 lane read on the back, nested so they cannot cross; all functions match the
   Nano X pinout: **1 MOSI** → TP14 → v32 → v37 → v38/TP8 → inner layer → SE; **2 GND**; **3 VDD** → TP11/v24;
-  **4 SCLK** → v9 → v19 → **SE D4** (TP13); **5 D/C#** → not visible (only unread J1 pin); **6 RES#** → v10 → R16 pull-up →
+  **4 SCLK** → v9 → v19 → **SE D4** (TP13); **5 D/C#** → its lane rises between pin 3's and pin 7's lanes and ends at the C14 corner; at 420 px/mm the two lanes reaching C14.2 and the C14.2/C14.1 gap can't be told apart, so pin 5's end is **ambiguous** (C14.2 area vs. C14.1/v14). By elimination D/C# should reach SE ball C2 on an inner layer; **6 RES#** → v10 → R16 pull-up →
   **SE D2** (TP12); **7 GND** (C14.2/TP22/v17 area); **8 CS#** → v11 → R7 pull-up → **SE C1**; **9 VCOMH** → v14 → C14 to
   GND (also TP9/C13); **10 IREF** → TP23 → R11 to GND; **11 VDD** → C16; **12 VCC** → v3 → boost output.
 - **Display power**: panel VCC = U3 boost output (R8.1) → v3 → J1.12; J1.3 and J1.11 (VDD) tied.
