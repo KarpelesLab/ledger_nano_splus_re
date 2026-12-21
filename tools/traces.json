@@ -74,7 +74,7 @@
   "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
-  "net": "SE_C2_TP11",
+  "net": "DISP_VDD",
   "layer": "B",
   "pts": [
    "v24",
@@ -82,7 +82,7 @@
   ]
  },
  {
-  "net": "TP8",
+  "net": "DISP_MOSI",
   "layer": "B",
   "pts": [
    "TP8.1",
@@ -584,20 +584,16 @@
   "pts": [
    "J1.1",
    [
-    4.0,
-    5.3
+    4.5,
+    5.4
    ],
    [
-    5.3,
-    3.8
-   ],
-   [
-    6.9,
-    3.8
+    5.8,
+    3.4
    ],
    [
     7.4,
-    3.3
+    3.35
    ],
    "TP14.1"
   ],
@@ -861,16 +857,20 @@
   "pts": [
    "TP14.1",
    [
-    8.7,
-    3.4
+    8.8,
+    3.25
    ],
    [
-    11.5,
+    10.7,
+    4.9
+   ],
+   [
+    11.3,
+    5.5
+   ],
+   [
+    11.75,
     6.4
-   ],
-   [
-    11.9,
-    7.1
    ],
    "v32"
   ],
@@ -995,19 +995,19 @@
    "TP14.1",
    [
     8.8,
-    3.3
+    3.25
    ],
    [
-    10.6,
-    4.8
+    10.7,
+    4.9
    ],
    [
-    11.5,
-    5.6
+    11.3,
+    5.5
    ],
    [
-    11.9,
-    6.8
+    11.75,
+    6.4
    ],
    "v32"
   ],
@@ -1154,48 +1154,6 @@
    "v119"
   ],
   "note": "raw back 014210/014204: TP1 lane down-left to a mask-covered via; nothing on the front -> inner layer to the SE"
- },
- {
-  "net": "N_C14_2",
-  "layer": "B",
-  "pts": [
-   "J1.5",
-   [
-    4.45,
-    6.35
-   ],
-   [
-    4.9,
-    5.75
-   ],
-   [
-    5.6,
-    5.25
-   ],
-   "C14.2"
-  ],
-  "note": "medium, raw back 014159 (flux smears over the lanes)"
- },
- {
-  "net": "U3_P6",
-  "layer": "B",
-  "pts": [
-   "J1.9",
-   [
-    4.5,
-    7.15
-   ],
-   [
-    5.2,
-    6.85
-   ],
-   [
-    5.6,
-    6.95
-   ],
-   "v14"
-  ],
-  "note": "medium, raw back 014159"
  },
  {
   "net": "SWDIO",
@@ -1696,5 +1654,106 @@
    "TP23.1"
   ],
   "note": "J1 left-column lanes nest in pin order (raw back 014159): 4->v9, 6->v10, 8->v11, 10->TP23"
+ },
+ {
+  "net": "DISP_VDD",
+  "layer": "B",
+  "pts": [
+   "J1.3",
+   [
+    4.7,
+    5.9
+   ],
+   [
+    5.95,
+    4.0
+   ],
+   [
+    6.3,
+    3.85
+   ],
+   [
+    9.0,
+    3.85
+   ],
+   [
+    10.2,
+    5.0
+   ],
+   [
+    10.6,
+    5.9
+   ],
+   "TP11.1"
+  ],
+  "note": "raw back 014204 segmented: nested right-column lanes: J1.3 lane under the TP22 label into TP11 (Nano X pin 3 = VDD)"
+ },
+ {
+  "net": "GND",
+  "layer": "B",
+  "pts": [
+   "J1.7",
+   [
+    5.0,
+    6.2
+   ],
+   [
+    5.9,
+    5.5
+   ],
+   "C14.2"
+  ],
+  "note": "raw back 014204 segmented: nested right-column lanes: J1.7 into the C14.2/TP22/v17 ground area"
+ },
+ {
+  "net": "DISP_VCOMH",
+  "layer": "B",
+  "pts": [
+   "J1.9",
+   [
+    4.6,
+    7.1
+   ],
+   [
+    5.3,
+    7.1
+   ],
+   "v14"
+  ],
+  "note": "raw back 014204 segmented: nested right-column lanes: J1.9 -> v14 -> C14.1 (C14 = VCOMH cap to GND)"
+ },
+ {
+  "net": "DISP_VCOMH",
+  "layer": "B",
+  "pts": [
+   "v14",
+   "C14.1"
+  ]
+ },
+ {
+  "net": "DISP_MOSI",
+  "layer": "B",
+  "pts": [
+   "v37",
+   [
+    13.75,
+    9.3
+   ],
+   [
+    14.0,
+    9.8
+   ],
+   "v38"
+  ],
+  "note": "raw back 014204: lane from v37 down past the TP8 label to v38/TP8 (medium)"
+ },
+ {
+  "net": "U3_P6",
+  "layer": "F",
+  "pts": [
+   "D6.2",
+   "v15"
+  ],
+  "note": "front island D6.2-v15"
  }
 ]
