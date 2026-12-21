@@ -14,7 +14,7 @@
    ],
    "v112"
   ],
-  "note": "front: ball D2 left to the via in TP12"
+  "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
   "net": "SE_D2",
@@ -53,7 +53,8 @@
     9.85
    ],
    "R7.1"
-  ]
+  ],
+  "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
   "net": "SE_A3",
@@ -69,7 +70,8 @@
     11.1
    ],
    "R4.1"
-  ]
+  ],
+  "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
   "net": "TP11",
@@ -257,7 +259,8 @@
     11.6
    ],
    "R1.1"
-  ]
+  ],
+  "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
   "net": "SE_IO",
@@ -273,7 +276,8 @@
     12.5
    ],
    "v114"
-  ]
+  ],
+  "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
   "net": "SE_IO",
@@ -313,7 +317,8 @@
   "pts": [
    "v67",
    "U2.19"
-  ]
+  ],
+  "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
   "net": "SE_CLK",
@@ -342,7 +347,7 @@
    ],
    "v115"
   ],
-  "note": "medium: D5 vs neighbouring ball partly hidden by rework smear"
+  "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
   "net": "SE_CLK",
@@ -382,7 +387,8 @@
   "pts": [
    "v66",
    "U2.18"
-  ]
+  ],
+  "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
   "net": "SE_RST",
@@ -398,7 +404,8 @@
     12.3
    ],
    "v20"
-  ]
+  ],
+  "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
   "net": "SE_RST",
@@ -450,7 +457,8 @@
   "pts": [
    "v65",
    "U2.20"
-  ]
+  ],
+  "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
   "net": "SE_RST",
@@ -466,7 +474,8 @@
     10.65
    ],
    "v48"
-  ]
+  ],
+  "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
   "net": "SE_D4",
@@ -478,7 +487,8 @@
     11.65
    ],
    "v22"
-  ]
+  ],
+  "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
   "net": "SE_D4",

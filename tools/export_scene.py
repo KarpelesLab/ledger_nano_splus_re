@@ -92,7 +92,7 @@ NETS = {
     "SE_VCC": "Secure element supply: U1 ball B1 (measured VCC) up through via v26 to decoupling C2 (confirmed by the owner).",
     "SE_A3": "Secure element ball A3 to series resistor R4, toward the MCU.",
     "SE_IO": "ISO 7816 I/O: SE ball A4 -> R1.1 (R1 = pull-up) -> v114/TP7 -> back -> v67 -> MCU PA9 (USART1_TX, U2 pin 19).",
-    "SE_CLK": "SE clock: MCU PA8 (USART1_CK, U2 pin 18) -> v66 -> back -> TP6/v115 -> front along the bottom edge -> SE ball D5 (D5 medium confidence).",
+    "SE_CLK": "SE clock: MCU PA8 (USART1_CK, U2 pin 18) -> v66 -> back -> TP6/v115 -> front along the bottom edge -> SE ball D5 (checked on the pre-rework close-up).",
     "SE_RST": "SE reset: MCU PA10 (U2 pin 20) -> v65 -> back -> v48 (R3 on it) -> v20 -> SE ball D3.",
     "SE_D4": "SE ball D4 -> v22 -> back -> v19 -> test pad TP13.",
     "SE_C1": "Secure element ball C1 (not GND) to R7.",

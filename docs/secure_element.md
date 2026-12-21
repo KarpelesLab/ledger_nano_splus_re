@@ -282,7 +282,7 @@ USART1 in smartcard mode, three lines.
 | Signal | SE ball | Path | MCU pin | Test pad | Confidence |
 |---|---|---|---|---|---|
 | **I/O** | **A4** | A4 → R1.1 → via v114 → back → via v67 → U2 | **PA9** (USART1_TX, pin 19) | **TP7** | high |
-| **CLK** | **D5** | D5 → front trace along the bottom edge → via v115 (in TP6) → back → via v66 → U2 | **PA8** (USART1_CK, pin 18) | **TP6** | medium (ball partly hidden by rework smear) |
+| **CLK** | **D5** | D5 → front trace along the bottom edge → via v115 (in TP6) → back → via v66 → U2 | **PA8** (USART1_CK, pin 18) | **TP6** | high |
 | **RST** | **D3** | D3 → via v20 → back → via v48 → via v65 → U2 | **PA10** (pin 20) | — (R3.2 on v48) | high |
 
 Other balls:
@@ -294,12 +294,15 @@ Other balls:
 | A3 | R4.1. R4.2 and R1.2 share one copper area (so R1 and R4 are pull-ups/downs to a common rail, probably SE VCC **[TBD]**) | high |
 | D2 | via in TP12 | high |
 | D4 | via v22 → back → v19 → TP13 | high |
-| C2–C5 | not traced yet | — |
+| C2–C5 | no trace leaves them on the pre-rework close-up: apparently not connected on this board | medium |
 
-So of the 10 "GPIO" balls from the block diagram, 3 are the MCU link (A4, D5, D3), and A3, D2, D4 go to
-pull-ups or test pads only.
+So of the 10 "GPIO" balls from the block diagram, 3 are the MCU link (A4, D5, D3), A3, D2, D4 go to
+pull-ups or test pads only, and C2–C5 appear unused.
 
-Rework note: the removal photos show solder smears bridging D3–C3, C5–B5 and D4/D5 on the bare footprint;
+The ball-side traces were checked on `pics/20261015_171512.JPG`, a close-up of the footprint taken before
+the rework smear (D3, D5, A3, A4, D2, D4, B1, C1 all clearly visible).
+
+Rework note: the later removal photos show solder smears bridging D3–C3, C5–B5 and D4/D5 on the bare footprint;
 they are damage, not board connections.
 
 ## 4. Other observations
