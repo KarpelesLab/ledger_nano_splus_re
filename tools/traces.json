@@ -1238,5 +1238,47 @@
    "R16.1"
   ],
   "note": "front close-up 014122: diagonal v11 -> R16.1"
+ },
+ {
+  "net": "SE_D2",
+  "layer": "F",
+  "pts": [
+   "v10",
+   [
+    5.2,
+    9.15
+   ],
+   "R16.2"
+  ],
+  "note": "raw front 014122: v10 -> R16.2 (R16 = pull-up to the display VDD)"
+ },
+ {
+  "net": "SE_D2",
+  "layer": "B",
+  "pts": [
+   "J1.5",
+   [
+    3.45,
+    6.3
+   ],
+   [
+    3.3,
+    6.6
+   ],
+   [
+    3.3,
+    8.6
+   ],
+   [
+    3.6,
+    8.85
+   ],
+   [
+    4.3,
+    8.95
+   ],
+   "v10"
+  ],
+  "note": "medium: right-column frame lane on raw back 014159 -> v10; J1.5 = D/C# on the Nano X pinout"
  }
 ]
