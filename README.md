@@ -4,6 +4,7 @@ Hardware reverse-engineering notes for the Ledger Nano S+. The current focus is 
 secure element, which the Nano S+, Flex and Stax all share.
 
 **Interactive 3D board viewer: https://karpeleslab.github.io/ledger_nano_splus_re/**
+· **[Microscope pictures](https://static.magicaltux.net/microscope/2026/0261028-200719/index.html#x=1498.0&y=1024.0&z=0.3289)**
 
 ## Contents
 
@@ -38,6 +39,7 @@ secure element, which the Nano S+, Flex and Stax all share.
 
 ## External references
 
+- [Microscope pictures](https://static.magicaltux.net/microscope/2026/0261028-200719/index.html#x=1498.0&y=1024.0&z=0.3289) (zoomable mosaic, 2026-10-28).
 - [ST33K1M5C and ST33K1M5T B01 – Security Target for composition](https://sec-certs.org/cc/9238e8b74c987b68/target.pdf)
   (SMD_ST33K1M5_ST_21_001 Rev B01.1, [certificate record](https://sec-certs.org/cc/9238e8b74c987b68/)).
   This is the chip's own CC document (EAL6+): CPU, memories, interfaces, pins, life cycle and security mechanisms.

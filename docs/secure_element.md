@@ -160,6 +160,8 @@ custom-marked WLCSP.
 
 ### 1.1 Die marking (metal layer, `pics/die_marking_K460A.png`)
 
+More microscope pictures (zoomable mosaic): <https://static.magicaltux.net/microscope/2026/0261028-200719/index.html#x=1498.0&y=1024.0&z=0.3289>
+
 ```
  K460A
  (C) STW  ■
