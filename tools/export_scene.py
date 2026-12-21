@@ -110,6 +110,8 @@ NETS = {
     "USB_DP": "USB D+: MCU PA12 (pin 22) -> v70 -> back pair -> v104 -> USB-C pad 8 (medium).",
     "USB_DM": "USB D-: MCU PA11 (pin 21) -> v71 -> back pair -> v103 -> USB-C pad 11 (medium).",
     "VBUS": "USB VBUS: USB-C back pins B2/B3 and pad 13 (via v105), test pad TP29.",
+    "VCC_PANEL": "Display panel supply: U3 boost output (R8.1, top of the feedback divider) -> v3 -> J1 pin 12 (VCC on the Nano X pinout).",
+    "DISP_VDD": "Display logic VDD: J1 pins 3 and 11 tied (VDD on the Nano X pinout).",
     "BTN_RIGHT": "Right button SW1 -> v89 -> back lane along the top edge -> TP1 -> v59 -> R2 (pull-up to +3V0); continues toward the SE.",
     "BTN_LEFT": "Left button SW2 -> v34 -> TP2 -> back -> v33 -> R4 (pull-up to +3V0) -> SE ball A3: the SE reads the button directly.",
     "SW2_SIG": "Left button SW2 to test pad TP2 (MCU side not traced yet).",
@@ -119,6 +121,7 @@ NETS = {
 
 
 mm = pcbnew.ToMM
+NC = json.load(open(os.path.join(ROOT, "tools", "no_connect.json")))
 
 
 def P(v):
@@ -258,6 +261,11 @@ def main():
                     "shape": "circle" if shape == pcbnew.PAD_SHAPE_CIRCLE else "oval" if shape == pcbnew.PAD_SHAPE_OVAL else "rect"}
             if pad.HasHole():
                 item["both"] = True
+            key = "%s.%s" % (ref, pad.GetNumber())
+            if key in NC["nc"]:
+                item["nc"] = "no copper leaves this pad: probably not connected"
+            elif key in NC["hidden"]:
+                item["nc"] = "connection not visible on the outer layers (inner layer?): check with a meter"
             name = pin_names.get(ref, {}).get(pad.GetNumber())
             if name:
                 item["pin"] = name

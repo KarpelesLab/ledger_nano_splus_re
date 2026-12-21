@@ -159,6 +159,8 @@ VIAS = [(0.44, 0.762), (0.512, 9.786), (0.524, 11.798), (0.838, 7.678), (1.06, 1
         (8.07, 10.58), (11.03, 10.54), (12.58, 12.52), (15.72, 13.08), (20.78, 13.06), (23.34, 13.05), (4.03, 11.12)]
 
 NETS = {}            # filled from tools/nets.json
+_ncf = os.path.join(ROOT, "tools", "no_connect.json")
+NO_CONNECT = set(json.load(open(_ncf))["nc"]) if os.path.exists(_ncf) else set()
 NETS_FILE = os.path.join(ROOT, "tools", "nets.json")
 COPPER_FILE = os.path.join(ROOT, "tools", "copper.json")
 TRACKS_FILE = os.path.join(ROOT, "tools", "tracks.json")
@@ -621,6 +623,8 @@ def build_pcb(sym_uuids, with_copper=True):
             n = pinnet.get((p["ref"], pd.GetNumber()))
             if n:
                 pd.SetNet(nets[n])
+            elif "%s.%s" % (p["ref"], pd.GetNumber()) in NO_CONNECT:
+                pd.SetPinType("no_connect")
         if p["ref"] in MODEL_SUB:
             fp.Models()[0].m_Filename = "${KICAD10_3DMODEL_DIR}/" + MODEL_SUB[p["ref"]]
         fp.Reference().SetLayer(pcbnew.F_Fab if p["side"] == "F" else pcbnew.B_Fab)

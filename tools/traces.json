@@ -1040,5 +1040,70 @@
    "TP1.1"
   ],
   "note": "raw back 014214"
+ },
+ {
+  "net": "VCC_PANEL",
+  "layer": "F",
+  "pts": [
+   "R8.1",
+   [
+    0.95,
+    6.2
+   ],
+   [
+    0.9,
+    7.3
+   ],
+   "v3"
+  ],
+  "note": "front close-up: R8.1 (top of the U3 feedback divider = boost output) -> v3"
+ },
+ {
+  "net": "VCC_PANEL",
+  "layer": "B",
+  "pts": [
+   "v3",
+   [
+    1.15,
+    7.5
+   ],
+   "J1.12"
+  ],
+  "note": "back island J1.12-v3; J1.12 = panel VCC on the Nano X pinout"
+ },
+ {
+  "net": "DISP_VDD",
+  "layer": "B",
+  "pts": [
+   "J1.3",
+   "J1.11"
+  ],
+  "note": "back island J1.3-J1.11 (both VDD on the Nano X pinout)"
+ },
+ {
+  "net": "N_C18_1",
+  "layer": "F",
+  "pts": [
+   "Q1.2",
+   "v77"
+  ],
+  "note": "front island Q1.2-v77; v77 on the C18.1/U4.19/U4.20 island"
+ },
+ {
+  "net": "Q1_P3",
+  "layer": "F",
+  "pts": [
+   "Q1.3",
+   "v72"
+  ],
+  "note": "front island Q1-v72/v75"
+ },
+ {
+  "net": "Q1_P3",
+  "layer": "F",
+  "pts": [
+   "Q1.3",
+   "v75"
+  ]
  }
 ]

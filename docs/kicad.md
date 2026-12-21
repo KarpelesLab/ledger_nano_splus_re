@@ -69,6 +69,8 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 
 **Traced** (see the viewer for each net):
 
+- **Display power**: panel VCC = U3 boost output (R8.1) → v3 → J1.12; J1.3 and J1.11 (VDD) tied.
+
 - **SE ↔ MCU**: I/O (A4/PA9/TP7), CLK (D5/PA8/TP6), RST (D3/PA10, R3). SE VCC (B1, C2, +3V0). See `secure_element.md` §3.2.
 - **+3V0 rail**: U5 (AD30) pin 5 → C21/C20/R2 → MCU VDDA (pin 5), C9/C1, R1/R4/R7 pull-ups, SE B1.
 - **MCU**: VDD (C7), VDDIO2 (C5), NRST (C3, TP28), BOOT0 to the exposed pad (GND), SWCLK PA14 → v62, SWDIO PA13 → v64,
@@ -104,32 +106,16 @@ inner layers. **They need a continuity meter** (or an X-ray): beep SE balls C2�
 1/4/5/6/8 and TP1. Same for the MCU pins below, which look unconnected but could drop to an inner layer through
 their QFN pad.
 
-**Pads without a net:**
+**Every pad is now classified** (`tools/no_connect.json`, also shown on hover in the viewer):
 
-| Ref | Pads |
-|---|---|
-| C16 | 1 2 |
-| J1 | 3 4 5 6 7 8 9 10 12 13 14 15 16 |
-| J2 | 1 2 3 4 5 6 7 9 14 15 16 18 19 20 |
-| L1 | 2 |
-| Q1 | 2 3 |
-| R12 | 2 |
-| R14 | 2 |
-| R15 | 1 |
-| R16 | 1 |
-| R3 | 1 |
-| R8 | 1 |
-| TP18 | 1 |
-| TP24 | 1 |
-| TP25 | 1 |
-| TP27 | 1 |
-| TP30 | 1 |
-| U1 | C2 C3 C4 C5 |
-| U2 | 2 3 6 7 8 9 10 11 12 13 14 15 16 25 26 27 28 29 30 32 |
-| U3 | 4 |
-| U4 | 11 14 15 17 21 |
-| U5 | 1 4 |
+- **On a net** (traced or read from copper islands): all other pads.
+- **No copper leaves the pad on either outer layer, probably not connected** (marked no-connect in KiCad):
+  J2.1, J2.3, J2.4, J2.6, J2.7, J2.9, J2.14, J2.15, J2.18, J2.20, U2.2, U2.3, U2.6, U2.7, U2.8, U2.9, U2.10, U2.11, U2.12, U2.13, U2.14, U2.15, U2.16, U2.25, U2.26, U2.27, U2.28, U2.29, U2.30, U2.32, U4.11, U4.14, U4.15, U4.17, U3.4, U5.4, J1.13, J1.14, J1.15, J1.16, R12.2, R14.2.
+- **Connection not visible: inner layer or hidden under a part, check with a meter**:
+  U1.C2, U1.C3, U1.C4, U1.C5, J1.4, J1.5, J1.6, J1.7, J1.8, J1.9, J1.10, U5.1, L1.2, R15.1, R16.1, C16.1, C16.2, TP18.1, TP24.1, TP25.1, TP27.1, TP30.1, J2.2, J2.5, J2.16, J2.19, R3.1, U4.21.
 
+The display connector pins J1.4–J1.10 (SCLK, D/C#, RES#, GND, CS#, VCOMH, IREF on the Nano X pinout) and SE balls
+C2–C5 are in the last group; beeping them against each other would finish the display SPI.
 
 ## Adding the traces
 

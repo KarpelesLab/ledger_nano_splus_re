@@ -194,7 +194,7 @@ for (const p of S.pads) {
     // KiCad pad angles turn counter-clockwise in its y-down view, so the same way here with y up
     m.rotation.z = p.rot * Math.PI / 180 + (p.shape === 'oval' && p.h > p.w ? Math.PI / 2 : 0);
     groups.pads.add(m);
-    register(m, { kind: 'pad', net: p.net, ref: p.ref, num: p.num, pin: p.pin, testpad: p.testpad, side });
+    register(m, { kind: 'pad', net: p.net, ref: p.ref, num: p.num, pin: p.pin, testpad: p.testpad, nc: p.nc, side });
   }
 }
 
@@ -326,7 +326,7 @@ function describe(u) {
   }
   if (u.kind === 'pad') {
     const head = `${u.ref} pad ${u.num}${u.pin ? ' · ' + u.pin : ''}`;
-    const tp = u.testpad ? `<p>${esc(u.testpad)}</p>` : '';
+    const tp = (u.testpad ? `<p>${esc(u.testpad)}</p>` : '') + (u.nc ? `<p><i>${esc(u.nc)}</i></p>` : '');
     if (!u.net) return `<b>${esc(head)}</b> <span class="meta">not connected · ${u.side}</span>` + tp;
     return `<b>${esc(u.net)}</b> <span class="meta">${esc(head)} · ${u.side}</span>` + tp + netHtml(u.net);
   }
