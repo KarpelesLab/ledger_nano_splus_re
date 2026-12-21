@@ -77,7 +77,7 @@ PARTS = {
 for i in range(1, 6):
     PARTS.setdefault("D%d" % i, dict(title="Diode (marked P)", package="SOD-523",
                                      notes="Next to the USB-C receptacle: probably ESD protection."))
-TESTPADS = {"TP29": "USB D+ (PA12)", "TP30": "USB D- (PA11, medium)", "TP20": "CC1 (STUSB4500 pins 1/2, via v95)", "TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
+TESTPADS = {"TP21": "CC2 (via v96)", "TP29": "USB D+ (PA12)", "TP30": "USB D- (PA11, medium)", "TP20": "CC1 (STUSB4500 pins 1/2, via v95)", "TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
             "TP28": "MCU NRST (pin 4), on C3 (confirmed by the owner)"}
 
 # SE ball names (top view, A1 = silk-dot corner), from docs/secure_element.md
@@ -110,7 +110,7 @@ NETS = {
     "USB_DP": "USB D+: MCU PA12 -> v70 -> back -> TP29 -> v103 -> USB-C pad 11.",
     "USB_DM": "USB D-: MCU PA11 -> v71 -> back -> TP30 -> v104 -> USB-C pad 8 (medium).",
     "CC1": "USB-C CC1: STUSB4500 pins 1/2 -> v95 -> back -> TP20 -> v101 -> front -> ESD diode D5 -> USB-C pad 17.",
-    "CC2": "USB-C CC2 contact (pad 12) with ESD diode D3; its link to STUSB4500 pins 4/5 is not visible.",
+    "CC2": "USB-C CC2: STUSB4500 pins 4/5 -> v96 -> ESD diode D4 and back test pad TP21.",
     "VBUS": "USB VBUS: USB-C back pins B2/B3 and pad 13 (via v105), test pad TP29.",
     "VCC_PANEL": "Display panel supply: U3 boost output (R8.1, top of the feedback divider) -> v3 -> J1 pin 12 (VCC on the Nano X pinout).",
     "DISP_VDD": "Display logic VDD: J1 pins 3 and 11 tied (VDD on the Nano X pinout).",

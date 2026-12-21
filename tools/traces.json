@@ -661,7 +661,7 @@
   "note": "back photo"
  },
  {
-  "net": "TP21_NET",
+  "net": "CC2",
   "layer": "B",
   "pts": [
    "TP21.1",
@@ -674,7 +674,7 @@
   "note": "back photo"
  },
  {
-  "net": "TP21_NET",
+  "net": "CC2",
   "layer": "F",
   "pts": [
    "v96",
@@ -719,7 +719,7 @@
   "note": "front photo"
  },
  {
-  "net": "CC2",
+  "net": "J2_12",
   "layer": "F",
   "pts": [
    "D3.1",
@@ -1738,5 +1738,26 @@
    "D5.1"
   ],
   "note": "raw front 014146: v101 -> D5.1 (-> J2.17)"
+ },
+ {
+  "net": "CC2",
+  "layer": "F",
+  "pts": [
+   "U4.5",
+   [
+    32.6,
+    6.8
+   ],
+   [
+    33.05,
+    6.4
+   ],
+   [
+    33.1,
+    5.0
+   ],
+   "v96"
+  ],
+  "note": "raw front 014141: U4.4/5 lane up between isolation gaps to v96"
  }
 ]

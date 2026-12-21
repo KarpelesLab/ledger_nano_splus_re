@@ -71,8 +71,8 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 
 - **SWD / programming test pads (back)**: TP18 = +3V0, TP24 = SWCLK (PA14 → v62), TP25 = SWDIO (PA13 → v64 → v68 → v117),
   TP26 = GND, TP28 = NRST. Read from the back lane bundle at 300–420 px/mm.
-- **USB-C CC**: **CC1** (U4.1/U4.2) → v95 → back → **TP20** → v101 → front → ESD **D5** → **J2.17**. **CC2** = J2.12 with ESD
-  **D3**; its link to U4.4/U4.5 is not visible (joined by function, inferred). v94 and v98 are GND stitching vias
+- **USB-C CC**: **CC1** (U4.1/U4.2) → v95 → back → **TP20** → v101 → front → ESD **D5** → **J2.17**. **CC2** (U4.4/U4.5) → front lane → v96 → ESD **D4** and back → **TP21**.
+  J2.12 carries ESD D3 (function not identified). v94 and v98 are GND stitching vias
   (no isolation ring in the back pour), so the ESD diodes' common side (D2/D3/D5 pin 2, C17.2) is GND. USB test pads: **TP29 = D+** (PA12 → v70 → v103 → pad 11), **TP30 = D−** (PA11 → v71 → v104 → pad 8, medium).
   J2 back pin B6 ← v102 ← TP15/D1/C17 (lane clear).
 - **VBUS** also reaches L1.2 (front lane under the SW2 label → v44), U5 EN (TP16) and R13 (DISCH resistor, via v85 → v81).
