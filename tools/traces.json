@@ -719,7 +719,7 @@
   "note": "front photo"
  },
  {
-  "net": "J2_12",
+  "net": "CC2",
   "layer": "F",
   "pts": [
    "D3.1",
@@ -732,7 +732,7 @@
   "note": "raw close-up 014146, medium"
  },
  {
-  "net": "J2_17",
+  "net": "CC1",
   "layer": "F",
   "pts": [
    "D5.1",
@@ -743,15 +743,6 @@
    "J2.17"
   ],
   "note": "raw close-up 014146, medium"
- },
- {
-  "net": "ESD_COMMON",
-  "layer": "F",
-  "pts": [
-   "D3.2",
-   "D5.2"
-  ],
-  "note": "hi-res islands: C17.2 D3.2 D5.2 v94 (ESD cathodes)"
  },
  {
   "net": "USB_DP",
@@ -1324,23 +1315,6 @@
   "note": "back lane: STUSB4500 DISCH resistor R13 to VBUS"
  },
  {
-  "net": "U4_VSYS_VDD",
-  "layer": "B",
-  "pts": [
-   "v90",
-   [
-    31.95,
-    10.6
-   ],
-   [
-    32.35,
-    9.8
-   ],
-   "v94"
-  ],
-  "note": "medium, back lane"
- },
- {
   "net": "N_C17_1",
   "layer": "F",
   "pts": [
@@ -1373,23 +1347,6 @@
    "TP20.1"
   ],
   "note": "raw back 014226: clear lane v95 -> TP20"
- },
- {
-  "net": "CC2",
-  "layer": "F",
-  "pts": [
-   "U4.5",
-   [
-    32.6,
-    6.85
-   ],
-   [
-    33.0,
-    7.0
-   ],
-   "v98"
-  ],
-  "note": "raw front 014141, medium"
  },
  {
   "net": "N_C17_1",
@@ -1755,5 +1712,31 @@
    "v15"
   ],
   "note": "front island D6.2-v15"
+ },
+ {
+  "net": "CC1",
+  "layer": "B",
+  "pts": [
+   "TP20.1",
+   [
+    35.35,
+    9.8
+   ],
+   "v101"
+  ],
+  "note": "raw back 014226"
+ },
+ {
+  "net": "CC1",
+  "layer": "F",
+  "pts": [
+   "v101",
+   [
+    35.7,
+    9.5
+   ],
+   "D5.1"
+  ],
+  "note": "raw front 014146: v101 -> D5.1 (-> J2.17)"
  }
 ]

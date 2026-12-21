@@ -109,6 +109,8 @@ NETS = {
     "U4_VBUS_EN_SNK": "STUSB4500 VBUS_EN_SNK (pin 16) to back test pad TP19 via v80.",
     "USB_DP": "USB D+: MCU PA12 -> v70 -> back -> TP29 -> v103 -> USB-C pad 11.",
     "USB_DM": "USB D-: MCU PA11 -> v71 -> back -> TP30 -> v104 -> USB-C pad 8 (medium).",
+    "CC1": "USB-C CC1: STUSB4500 pins 1/2 -> v95 -> back -> TP20 -> v101 -> front -> ESD diode D5 -> USB-C pad 17.",
+    "CC2": "USB-C CC2 contact (pad 12) with ESD diode D3; its link to STUSB4500 pins 4/5 is not visible.",
     "VBUS": "USB VBUS: USB-C back pins B2/B3 and pad 13 (via v105), test pad TP29.",
     "VCC_PANEL": "Display panel supply: U3 boost output (R8.1, top of the feedback divider) -> v3 -> J1 pin 12 (VCC on the Nano X pinout).",
     "DISP_VDD": "Display logic VDD: J1 pins 3 and 11 tied (VDD on the Nano X pinout).",
