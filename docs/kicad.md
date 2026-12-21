@@ -132,7 +132,7 @@ their QFN pad.
 
 - **On a net** (traced or read from copper islands): all other pads.
 - **No copper leaves the pad on either outer layer, probably not connected** (marked no-connect in KiCad):
-  J2.1, J2.3, J2.4, J2.6, J2.7, J2.9, J2.14, J2.15, J2.18, J2.20, U2.2, U2.3, U2.6, U2.7, U2.8, U2.9, U2.10, U2.11, U2.12, U2.13, U2.14, U2.15, U2.16, U2.25, U2.26, U2.27, U2.28, U2.29, U2.30, U2.32, U4.3, U4.11, U4.14, U4.15, U4.17, U3.4, U5.4, J1.13, J1.14, J1.15, J1.16, R12.2, R14.2.
+  J2.1, J2.3, J2.6, J2.7, J2.9, J2.14, J2.15, J2.18, J2.20, U2.2, U2.3, U2.6, U2.7, U2.8, U2.9, U2.10, U2.11, U2.12, U2.13, U2.14, U2.15, U2.16, U2.25, U2.26, U2.27, U2.28, U2.29, U2.30, U2.32, U4.3, U4.11, U4.14, U4.15, U4.17, U3.4, U5.4, J1.13, J1.14, J1.15, J1.16, R12.2, R14.2.
 - **Inner layer** (the board has more than two layers): SE inner balls C2–C5 escape on an inner layer. Exactly four
   signals reach it through vias whose outer copper is only a dead-end stub, so by elimination they map one-to-one:
   **C2 → display D/C# (J1.5 → TP11 → v24), C3 → right button (v119/TP1), C4 → TP10 (v113), C5 → display MOSI
@@ -144,6 +144,12 @@ their QFN pad.
 
 All 12 used display connector pins are traced on the outer layers. Only the inner-layer leg (dead-end vias v24, v38,
 v113, v119 → SE balls C2–C5) is inferred; beeping TP11, TP8, TP10 and TP1 against C2–C5 would confirm it.
+
+**USB-C pad roles by symmetry.** The receptacle's 20 front pads mirror as i ↔ 21−i: GND 2/19 and 5/16 and
+D− 8/13 are all traced (8 → v104, 13 → v105, joined by a back lane). So the second D+ contact is **J2.10** (with
+ESD diode D2), paired with J2.11, and **CC2 is J2.4**, paired with CC1 on J2.17. Both are entered as **inferred**: J2.4
+is hidden under the receptacle and J2.10's link to D+ is not on an outer layer (v100 is a dead-end via next to D2).
+J2.12 (ESD D3) mirrors J2.9 (no copper): role unknown (SBU?).
 
 ## Closing the gaps
 

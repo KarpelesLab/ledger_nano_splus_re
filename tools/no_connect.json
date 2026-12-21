@@ -3,7 +3,6 @@
  "nc": [
   "J2.1",
   "J2.3",
-  "J2.4",
   "J2.6",
   "J2.7",
   "J2.9",
@@ -53,5 +52,10 @@
   "U1.C3": "right button (v119, TP1) - inferred",
   "U1.C4": "TP10 (v113) - inferred",
   "U1.C2": "display D/C# (J1.5 -> TP11 -> v24) - inferred"
+ },
+ "inferred_usb": {
+  "_doc": "USB-C pad roles inferred from the receptacle symmetry: the 20 front pads mirror as i <-> 21-i (GND 2/19 and 5/16, D- 8/13 traced). So D+ = 10/11 and CC2 = 4 (CC1 = 17 traced). The links themselves are on an inner layer / under the connector.",
+  "J2.10": "D+ (second contact, ESD D2) - inferred",
+  "J2.4": "CC2 (hidden under the receptacle) - inferred"
  }
 }

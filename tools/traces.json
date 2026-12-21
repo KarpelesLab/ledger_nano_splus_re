@@ -702,13 +702,13 @@
   "note": "back photo"
  },
  {
-  "net": "J2_10",
+  "net": "USB_DP",
   "layer": "F",
   "pts": [
    "D2.1",
    "J2.10"
   ],
-  "note": "front photo"
+  "note": "front photo; J2.10 = second D+ contact by the receptacle pad symmetry (inferred)"
  },
  {
   "net": "USB_DM",
