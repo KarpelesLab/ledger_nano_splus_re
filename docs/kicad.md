@@ -66,7 +66,7 @@ recorded in `tools/traces.json` as waypoint polylines (endpoints are pad names o
 `tools/via_nets.json`. Silkscreen comes from the photos (`tools/extract_silk.py` → `tools/silk.json`).
 
 Done: SE area (D2→TP12, B1→C2 via v26, C1→R7, A3→R4, A4→R1) and its back test pads (TP7, TP8, TP10,
-TP11, TP13), the MCU VDD path (C7→v46→TP28), R3→v48, v45→v50 and the long back trace from v20.
+TP11, TP13), MCU NRST to TP28 (C3→v46→TP28, owner-confirmed), R3→v48, v45→v50 and the long back trace from v20.
 Not yet: MCU pins, U4/USB-C, U3/U5 power, J1 display connector, buttons.
 
 ## Adding the traces

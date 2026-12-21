@@ -74,7 +74,8 @@ PARTS = {
 for i in range(1, 6):
     PARTS.setdefault("D%d" % i, dict(title="Diode (marked P)", package="SOD-523",
                                      notes="Next to the USB-C receptacle: probably ESD protection."))
-TESTPADS = {"TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)"}
+TESTPADS = {"TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
+            "TP28": "MCU NRST (pin 4), on C3 (confirmed by the owner)"}
 
 # SE ball names (top view, A1 = silk-dot corner), from docs/secure_element.md
 SE = {b: "GND" for b in ("A1", "A2", "A5", "A6", "B2", "B3", "B4", "B5", "B6", "C6", "D6", "D1")}
@@ -87,12 +88,13 @@ LIB_SYMBOLS = {"U2": ("MCU_ST_STM32F0.kicad_sym", "STM32F042K_4-6_Ux"),
 
 NETS = {
     "GND": "Ground: the pours on both sides, the MCU exposed pad and BOOT0, the 12 SE ground balls.",
-    "SE_VCC": "Secure element supply: U1 ball B1 (measured VCC) with decoupling C2.",
+    "SE_VCC": "Secure element supply: U1 ball B1 (measured VCC) up through via v26 to decoupling C2 (confirmed by the owner).",
     "SE_A3": "Secure element ball A3 to series resistor R4, toward the MCU.",
     "SE_A4": "Secure element ball A4 to series resistor R1, toward the MCU.",
     "SE_C1": "Secure element ball C1 (not GND) to R7.",
     "SE_D2": "Secure element ball D2 to back test pad TP12.",
-    "MCU_VDD": "MCU VDD (pin 1) with C7.", "NRST": "MCU reset (pin 4) with C3.", "VDDIO2": "MCU VDDIO2 (pin 17) with C5.",
+    "MCU_VDD": "MCU VDD (pin 1) with C7.", "NRST": "MCU reset (pin 4) with C3, to back test pad TP28 through via v46 (confirmed by the owner).",
+    "SE_D2": "Secure element ball D2 to back test pad TP12 (via in the pad).", "VDDIO2": "MCU VDDIO2 (pin 17) with C5.",
     "SW2_SIG": "Left button SW2 to test pad TP2 (MCU side not traced yet).",
     "U3_P1": "U3 pin 1 to the inductor L1 (switch node?).", "U3_P5": "U3 pin 5 with D6 and C12.",
     "U3_P3": "U3 pin 3 with R10.", "R11_P2": "R11 to back test pad TP23.",
