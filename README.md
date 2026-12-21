@@ -25,6 +25,8 @@ secure element, which the Nano S+, Flex and Stax all share.
   Orientation is established (A1 = silkscreen-dot corner). The ball map comes from
   photos, plus measurements: **B1 = VCC**, **D1 = GND**, **C1 ≠ GND**. The layout matches ST's block
   diagram exactly: 12 GND, B1 = VCC1, C1 = VCC2 (hypothesis), and A3, A4, C2–C5, D2–D5 = the 10 GPIOs.
+  **SE ↔ MCU link traced** (same as the Nano S, USART1 smartcard mode): ball A4 = I/O (MCU PA9, test pad TP7),
+  D5 = CLK (PA8, TP6), D3 = RST (PA10). See `docs/secure_element.md` §3.2.
 
 - **Main board:** reconstructed in KiCad from photos: outline, all 82 parts placed (±0.05 mm), 120 vias,
   photo underlays. Main chips: STM32F042K6 (MCU, as on the Nano S), STUSB4500L (USB-C sink controller),
