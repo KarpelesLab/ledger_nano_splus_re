@@ -28,13 +28,14 @@ secure element, which the Nano S+, Flex and Stax all share.
   **SE ↔ MCU link traced** (same as the Nano S, USART1 smartcard mode): ball A4 = I/O (MCU PA9, test pad TP7),
   D5 = CLK (PA8, TP6), D3 = RST (PA10). See `docs/secure_element.md` §3.2.
   The **SE also reads both buttons and drives the display (Hirose BM20, same as the Nano X) directly**; the MCU's
-  old display GPIOs are unconnected. The board appears to be 4-layer, so the last display/SPI legs need a meter
-  (see `docs/kicad.md`).
+  old display GPIOs are unconnected. Display SPI: SCLK = D4, CS# = C1, RES# = D2 (traced), MOSI and D/C# reach
+  dead-end vias next to the SE (v38, v24) and drop to an inner layer of the 4-layer board, so C5 = MOSI and
+  C2 = D/C# are inferred by elimination (see `docs/kicad.md`).
 
 - **Main board:** reconstructed in KiCad from photos: outline, all 82 parts placed (±0.05 mm), 120 vias,
   photo underlays. Main chips: STM32F042K6 (MCU, as on the Nano S), STUSB4500L (USB-C sink controller),
-  ST33K1M5 (SE), AD30 LDO, an unidentified SOT-23-6 `LTAEB` regulator with its inductor. Nets are only
-  partly entered. See [docs/kicad.md](docs/kicad.md).
+  ST33K1M5 (SE), AD30 LDO, an unidentified SOT-23-6 `LTAEB` regulator with its inductor. All outer-layer
+  traces are entered; only the inner-layer legs to SE balls C2–C5 are inferred. See [docs/kicad.md](docs/kicad.md).
 
 ![3D render](docs/img/render_iso.png)
 

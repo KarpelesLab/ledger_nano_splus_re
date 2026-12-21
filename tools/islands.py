@@ -88,6 +88,38 @@ def cmd_list(args):
             print("%8d  %s" % (area, key))
 
 
+def clip_polys(polys, clr=0.1):
+    """Cut tracks of other nets (plus clearance) out of the island polygons: the segmentation can leak
+    an island along a neighbouring lane that is already entered as a hand track."""
+    tracks = json.load(open(os.path.join(ROOT, "tools/tracks.json")))
+    R = 100.0                                   # px/mm of the clipping raster
+    out = []
+    for p in polys:
+        pts = np.array(p["pts"], np.float64)
+        x0, y0 = pts.min(0) - 0.5
+        W, H = (pts.max(0) - pts.min(0) + 1.0) * R
+        m = np.zeros((int(H) + 1, int(W) + 1), np.uint8)
+        cv2.fillPoly(m, [np.round((pts - (x0, y0)) * R).astype(np.int32)], 1)
+        before = m.sum()
+        for t in tracks:
+            if t["layer"] != p["layer"] or t["net"] == p["net"]:
+                continue
+            tp = np.round((np.array(t["pts"]) - (x0, y0)) * R).astype(np.int32)
+            cv2.polylines(m, [tp], False, 0, max(1, int(round((t["w"] + 2 * clr) * R))))
+        if m.sum() == before:
+            out.append(p)
+            continue
+        cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        for c in cs:
+            if cv2.contourArea(c) < 0.01 * R * R:
+                continue
+            c = cv2.approxPolyDP(c, 0.6, True)[:, 0, :]
+            if len(c) >= 3:
+                out.append({"layer": p["layer"], "net": p["net"],
+                            "pts": [[round(float(px) / R + x0, 3), round(float(py) / R + y0, 3)] for px, py in c]})
+    return out
+
+
 def cmd_build():
     import subprocess
     rv = json.load(open(os.path.join(ROOT, "tools/islands_review.json")))
@@ -165,6 +197,7 @@ def cmd_build():
                 via_nets[m] = gname[r]
     for p in polys:
         p["net"] = gname[f(p.pop("node"))]
+    polys = clip_polys(polys)
     json.dump({k: sorted(v) for k, v in sorted(nets.items())}, open(os.path.join(ROOT, "tools/nets.json"), "w"), indent=1)
     json.dump(via_nets, open(os.path.join(ROOT, "tools/via_nets.json"), "w"), indent=0)
     json.dump({"polys": [p for p in polys if p["net"] != "GND"], "vias": []}, open(os.path.join(ROOT, "tools/copper.json"), "w"))

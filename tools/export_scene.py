@@ -78,7 +78,9 @@ for i in range(1, 6):
     PARTS.setdefault("D%d" % i, dict(title="Diode (marked P)", package="SOD-523",
                                      notes="Next to the USB-C receptacle: probably ESD protection."))
 TESTPADS = {"TP21": "CC2 (via v96)", "TP29": "USB D+ (PA12)", "TP30": "USB D- (PA11, medium)", "TP20": "CC1 (STUSB4500 pins 1/2, via v95)", "TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
-            "TP28": "MCU NRST (pin 4), on C3 (confirmed by the owner)"}
+            "TP28": "MCU NRST (pin 4), on C3 (confirmed by the owner)",
+            "TP11": "Display D/C# (J1.5), via v24 to the inner layer (-> SE C2, inferred)", "TP22": "Display VCOMH (J1.9, C14)",
+            "TP14": "Display MOSI (J1.1)", "TP9": "C13 (via v7)"}
 
 # SE ball names (top view, A1 = silk-dot corner), from docs/secure_element.md
 SE = {b: "GND" for b in ("A1", "A2", "A5", "A6", "B2", "B3", "B4", "B5", "B6", "C6", "D6", "D1")}
@@ -113,8 +115,10 @@ NETS = {
     "CC2": "USB-C CC2: STUSB4500 pins 4/5 -> v96 -> ESD diode D4 and back test pad TP21.",
     "VBUS": "USB VBUS: USB-C back pins B2/B3 and pad 13 (via v105), test pad TP29.",
     "VCC_PANEL": "Display panel supply: U3 boost output (R8.1, top of the feedback divider) -> v3 -> J1 pin 12 (VCC on the Nano X pinout).",
-    "DISP_VDD": "Display logic VDD: J1 pins 3 and 11 tied (VDD on the Nano X pinout).",
-    "SE_C2_TP11": "SE ball C2 -> inner layer -> v24 -> test pad TP11 (pairing inferred).",
+    "DISP_VDD": "Display logic VDD: J1 pins 3 and 11 tied by a back lane on the inner side of the connector; C16 decoupling, R16 (RES# pull-up).",
+    "DISP_DC": "Display D/C#: J1 pin 5 -> back lane along y=3.85 -> TP11 -> v24 -> inner layer -> SE ball C2 (ball pairing inferred).",
+    "DISP_VCOMH": "Display VCOMH: J1 pin 9 -> C14 top pad (VCOMH capacitor, other pad to the ground pour) -> test pad TP22.",
+    "TP9_C13": "Test pad TP9 -> v7 -> front capacitor C13 (other pad GND): function not identified.",
     "SE_C4_TP10": "SE ball C4 -> inner layer -> v113 -> test pad TP10 (pairing inferred).",
     "DISP_MOSI": "Display MOSI: J1 pin 1 -> TP14 -> v32 -> v37 -> TP8 -> v38 -> inner layer -> SE ball C5 (ball pairing inferred).",
     "SWDIO": "SWD data: MCU PA13 -> v64 -> back -> v68 -> v117 -> test pad TP25.",

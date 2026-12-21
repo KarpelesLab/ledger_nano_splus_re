@@ -78,11 +78,15 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 - **VBUS** also reaches L1.2 (front lane under the SW2 label → v44), U5 EN (TP16) and R13 (DISCH resistor, via v85 → v81).
 - **Q1**: pin 3 ← v72 ← v76 ← R14.1.
 
-- **Display (J1, Hirose BM20)** — every J1 lane read on the back, nested so they cannot cross; all functions match the
-  Nano X pinout: **1 MOSI** → TP14 → v32 → v37 → v38/TP8 → inner layer → SE; **2 GND**; **3 VDD** → TP11/v24;
-  **4 SCLK** → v9 → v19 → **SE D4** (TP13); **5 D/C#** → its lane rises between pin 3's and pin 7's lanes and ends at the C14 corner; at 420 px/mm the two lanes reaching C14.2 and the C14.2/C14.1 gap can't be told apart, so pin 5's end is **ambiguous** (C14.2 area vs. C14.1/v14). By elimination D/C# should reach SE ball C2 on an inner layer; **6 RES#** → v10 → R16 pull-up →
-  **SE D2** (TP12); **7 GND** (C14.2/TP22/v17 area); **8 CS#** → v11 → R7 pull-up → **SE C1**; **9 VCOMH** → v14 → C14 to
-  GND (also TP9/C13); **10 IREF** → TP23 → R11 to GND; **11 VDD** → C16; **12 VCC** → v3 → boost output.
+- **Display (J1, Hirose BM20)** — every J1 lane read on the back (raw close-ups 014159/014204, 400–550 px/mm,
+  binarized); the lanes are nested so they cannot cross, and all functions match the Nano X pinout:
+  **1 MOSI** → TP14 → v32 → v37 → v38/TP8 → inner layer → SE; **2 GND**; **3 VDD** → back lane on the *inner* side of the
+  odd-pin column → **J1.11**; **4 SCLK** → v9 → v19 → **SE D4** (TP13); **5 D/C#** → lane rising at x≈4.5 (inside MOSI) →
+  along y=3.85 → **TP11 → v24** → inner layer (→ SE C2 by elimination); **6 RES#** → v10 → R16 pull-up → **SE D2** (TP12);
+  **7 GND** → lane at x≈4.97 → under the C14 "+" → along y=4.18 into the ground polygon at v17 (it does not touch C14);
+  **8 CS#** → v11 → R7 pull-up → **SE C1**; **9 VCOMH** → lane at x≈5.24 → **C14 top pad → TP22** (C14 = VCOMH capacitor;
+  its bottom pad opens into the ground pour that holds v14); **10 IREF** → TP23 → R11 to GND; **11 VDD** → C16;
+  **12 VCC** → v3 → boost output.
 - **Display power**: panel VCC = U3 boost output (R8.1) → v3 → J1.12; J1.3 and J1.11 (VDD) tied.
 
 - **SE ↔ MCU**: I/O (A4/PA9/TP7), CLK (D5/PA8/TP6), RST (D3/PA10, R3). SE VCC (B1, C2, +3V0). See `secure_element.md` §3.2.
@@ -92,9 +96,9 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 - **USB-C / STUSB4500L**: VBUS (back pins B2/B3, pad 13 via v105, TP29), shell GND, CC1+CC1DB tied (→ v95), CC2+CC2DB tied,
   VSYS/VREG_2V7/VDD + C19, DISCH → R13, VBUS_EN_SNK → TP19, I²C SDA → TP5 and SCL → TP4 (likely), VBUS_VS_DISCH → R15,
   ESD diodes D2/D3/D5 on pads 10/12/17 with common cathodes.
-- **U3 regulator**: pin 1 → L1.1 (and TP3), pin 3 → R10/R8, pin 5 → D6/C12, pin 6 → C10/D6.2/C14 (→ TP22 side).
-- **Test pads**: TP1 (R2 pull-up), TP2 (SW2), TP3, TP4, TP5, TP6, TP7, TP9 (C13), TP12 (SE D2, R16), TP13 (SE D4),
-  TP14 (J1.1), TP15, TP16 (U5 EN), TP17/TP26 (GND), TP19, TP20, TP21 (D4), TP22 (C14), TP23 (R11), TP28 (NRST), TP29 (VBUS).
+- **U3 regulator**: pin 1 → L1.1 (and TP3), pin 3 → R10/R8, pin 5 → D6/C12, pin 6 → C10/D6.2 (→ v15).
+- **Test pads**: TP1 (R2 pull-up), TP2 (SW2), TP3, TP4, TP5, TP6, TP7, TP9 (C13, via v7), TP12 (SE D2, R16), TP13 (SE D4),
+  TP11 (D/C#), TP14 (MOSI), TP15, TP16 (U5 EN), TP17/TP26 (GND), TP19, TP20, TP21 (D4), TP22 (VCOMH, C14), TP23 (R11), TP28 (NRST), TP29 (VBUS).
 
 **Buttons:** left SW2 → v34 → TP2 → back → v33 → R4 (pull-up) → **SE ball A3**; right SW1 → v89 → back lane along
 the top edge → TP1 → v59 → R2 (pull-up), continuing toward the SE. **The SE reads the buttons directly.**
@@ -124,17 +128,18 @@ their QFN pad.
 
 - **On a net** (traced or read from copper islands): all other pads.
 - **No copper leaves the pad on either outer layer, probably not connected** (marked no-connect in KiCad):
-  J2.1, J2.3, J2.4, J2.6, J2.7, J2.9, J2.14, J2.15, J2.18, J2.20, U2.2, U2.3, U2.6, U2.7, U2.8, U2.9, U2.10, U2.11, U2.12, U2.13, U2.14, U2.15, U2.16, U2.25, U2.26, U2.27, U2.28, U2.29, U2.30, U2.32, U4.11, U4.14, U4.15, U4.17, U3.4, U5.4, J1.13, J1.14, J1.15, J1.16, R12.2, R14.2.
+  J2.1, J2.3, J2.4, J2.6, J2.7, J2.9, J2.14, J2.15, J2.18, J2.20, U2.2, U2.3, U2.6, U2.7, U2.8, U2.9, U2.10, U2.11, U2.12, U2.13, U2.14, U2.15, U2.16, U2.25, U2.26, U2.27, U2.28, U2.29, U2.30, U2.32, U4.3, U4.11, U4.14, U4.15, U4.17, U3.4, U5.4, J1.13, J1.14, J1.15, J1.16, R12.2, R14.2.
 - **Inner layer** (the board has more than two layers): SE inner balls C2–C5 escape on an inner layer. Exactly four
   signals reach it through vias whose outer copper is only a dead-end stub, so by elimination they map one-to-one:
-  **C3 → right button (v119/TP1), C4 → TP10 (v113), C5 → display MOSI (TP8/v38/J1.1)**; C2 is left (D/C# by elimination). TP11/v24 turned out to be display VDD. The pairing
+  **C2 → display D/C# (J1.5 → TP11 → v24), C3 → right button (v119/TP1), C4 → TP10 (v113), C5 → display MOSI
+  (TP8/v38/J1.1)**. (TP11 was briefly read as VDD; at 500 px/mm the lane clearly enters pad 5, and pin 3 is tied to
+  pin 11 on the inner side of the connector.) The pairing
   follows the only non-crossing order of the escape directions; it is **inferred** — confirm with a meter (beep TP11,
   TP1, TP10, TP8 against C2–C5).
-  J1.5 → C14.2/TP22 and J1.9 → v14 (U3 pin 6 node) are traced (medium).
 - **Inferred by function** where the outer copper stops: VBUS on L1.2 (boost input), U5.1 (LDO input), R15.1 (VBUS sense); GND on TP18.
 
-The display connector pins J1.4–J1.10 (SCLK, D/C#, RES#, GND, CS#, VCOMH, IREF on the Nano X pinout) and SE balls
-C2–C5 are in the last group; beeping them against each other would finish the display SPI.
+All 12 used display connector pins are traced on the outer layers. Only the inner-layer leg (dead-end vias v24, v38,
+v113, v119 → SE balls C2–C5) is inferred; beeping TP11, TP8, TP10 and TP1 against C2–C5 would confirm it.
 
 ## Adding the traces
 

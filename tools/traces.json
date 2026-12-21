@@ -74,7 +74,7 @@
   "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
-  "net": "DISP_VDD",
+  "net": "DISP_DC",
   "layer": "B",
   "pts": [
    "v24",
@@ -584,8 +584,8 @@
   "pts": [
    "J1.1",
    [
-    4.5,
-    5.4
+    3.97,
+    5.3
    ],
    [
     5.8,
@@ -597,7 +597,8 @@
    ],
    "TP14.1"
   ],
-  "note": "back photo"
+  "note": "back photo",
+  "w": 0.1
  },
  {
   "net": "BTN_RIGHT",
@@ -1005,7 +1006,7 @@
   "note": "raw back close-up 014159/014204 (J1 lanes): long diagonal TP14 -> v32, clear"
  },
  {
-  "net": "DISP_VCOMH",
+  "net": "TP9_C13",
   "layer": "B",
   "pts": [
    "TP9.1",
@@ -1613,20 +1614,28 @@
   "note": "J1 left-column lanes nest in pin order (raw back 014159): 4->v9, 6->v10, 8->v11, 10->TP23"
  },
  {
-  "net": "DISP_VDD",
+  "net": "DISP_DC",
   "layer": "B",
   "pts": [
-   "J1.3",
+   "J1.5",
    [
-    4.7,
-    5.9
+    4.25,
+    6.37
    ],
    [
-    5.95,
-    4.0
+    4.5,
+    6.12
    ],
    [
-    6.3,
+    4.5,
+    5.25
+   ],
+   [
+    5.55,
+    4.2
+   ],
+   [
+    5.85,
     3.85
    ],
    [
@@ -1643,7 +1652,8 @@
    ],
    "TP11.1"
   ],
-  "note": "raw back 014204 segmented: nested right-column lanes: J1.3 lane under the TP22 label into TP11 (Nano X pin 3 = VDD)"
+  "note": "raw back 014159 at 500 px/mm: the lane rising at x=4.5 enters pad 5 (not 3); it is the second nested lane (inside MOSI) and runs along y=3.85 into TP11 -> v24 (dead end: inner layer)",
+  "w": 0.1
  },
  {
   "net": "GND",
@@ -1651,16 +1661,36 @@
   "pts": [
    "J1.7",
    [
-    5.0,
+    4.3,
+    6.82
+   ],
+   [
+    4.97,
     6.2
    ],
    [
-    5.9,
-    5.5
+    4.97,
+    5.35
    ],
-   "C14.2"
+   [
+    5.4,
+    4.92
+   ],
+   [
+    5.62,
+    4.45
+   ],
+   [
+    5.85,
+    4.18
+   ],
+   [
+    7.0,
+    4.18
+   ]
   ],
-  "note": "raw back 014204 segmented: nested right-column lanes: J1.7 into the C14.2/TP22/v17 ground area"
+  "note": "raw back 014159/014204: pin 7 lane (x=4.88) rises under the C14 \"+\" silk and runs along y=4.15 into the ground polygon around v17; it does not touch C14",
+  "w": 0.1
  },
  {
   "net": "DISP_VCOMH",
@@ -1668,24 +1698,38 @@
   "pts": [
    "J1.9",
    [
-    4.6,
-    7.1
+    4.3,
+    7.17
    ],
    [
-    5.3,
-    7.1
+    4.75,
+    6.95
    ],
-   "v14"
+   [
+    5.24,
+    6.72
+   ],
+   [
+    5.24,
+    5.72
+   ],
+   [
+    5.7,
+    5.3
+   ],
+   "C14.2"
   ],
-  "note": "raw back 014204 segmented: nested right-column lanes: J1.9 -> v14 -> C14.1 (C14 = VCOMH cap to GND)"
+  "note": "raw back 014159 at 550 px/mm: pin 9 lane (x=5.24) enters the C14 top pad from the left; that pad has a neck to TP22 (VCOMH cap)",
+  "w": 0.1
  },
  {
-  "net": "DISP_VCOMH",
+  "net": "GND",
   "layer": "B",
   "pts": [
    "v14",
    "C14.1"
-  ]
+  ],
+  "note": "raw back: C14 bottom pad opens into the pour that holds v14 (no clearance ring); v15 sits in a ring and is not part of it"
  },
  {
   "net": "DISP_MOSI",
@@ -1759,5 +1803,31 @@
    "v96"
   ],
   "note": "raw front 014141: U4.4/5 lane up between isolation gaps to v96"
+ },
+ {
+  "net": "DISP_VDD",
+  "layer": "B",
+  "w": 0.1,
+  "pts": [
+   "J1.3",
+   [
+    3.5,
+    5.97
+   ],
+   [
+    3.42,
+    6.05
+   ],
+   [
+    3.42,
+    7.5
+   ],
+   [
+    3.5,
+    7.57
+   ],
+   "J1.11"
+  ],
+  "note": "raw back 014159 (binarized): lane on the inner side of the odd-pin column ties pin 3 to pin 11 (both VDD)"
  }
 ]
