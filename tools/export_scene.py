@@ -33,7 +33,7 @@ PARTS = {
     "U1": dict(title="ST33K1M5 secure element", package="WLCSP-24 (4 x 6 balls, 0.4 mm), ~1.8 x 2.6 mm",
                notes="STMicroelectronics ST33K1M5 (maskset K460, die marked K460A): dual Cortex-M35P in lockstep, "
                      "up to 1.5 MB flash, EAL6+ platform. Runs Ledger's OS. B1 = VCC (measured); 12 GND balls joined "
-                     "on the chip; C1 not GND (fed through R7); A3/A4 go to R4/R1 toward the MCU. Same chip on the "
+                     "on the chip; C1 not GND (fed through R7); MCU link (same as the Nano S, USART1 smartcard mode): A4 = I/O (PA9, R1 pull-up, TP7), D5 = CLK (PA8, TP6), D3 = RST (PA10, R3). Same chip on the "
                      "Nano S+, Flex and Stax.",
                marking="!L!\nKC7A6\n102", mark_box=[1.5, 1.2, 180]),
     "U2": dict(title="STM32F042K6", package="UFQFPN32, 5 x 5 mm",
@@ -67,8 +67,9 @@ PARTS = {
     "C3": dict(title="Capacitor", package="0402", notes="On the MCU NRST pin."),
     "C5": dict(title="Capacitor", package="0402", notes="MCU VDDIO2 decoupling (pin 17)."),
     "C7": dict(title="Capacitor", package="0402", notes="MCU VDD decoupling (pin 1)."),
-    "R1": dict(title="Resistor", package="0402", notes="In series with SE ball A4, toward the MCU."),
-    "R4": dict(title="Resistor", package="0402", notes="In series with SE ball A3, toward the MCU."),
+    "R1": dict(title="Resistor", package="0402", notes="Pull-up on the SE I/O line (ball A4)."),
+    "R4": dict(title="Resistor", package="0402", notes="Pull-up on SE ball A3."),
+    "R3": dict(title="Resistor", package="0402", notes="On the SE reset line (R3.2 at via v48): pull resistor or RC on RST."),
     "R7": dict(title="Resistor", package="0402", notes="Feeds SE ball C1 (VCC2 or a pulled-up GPIO)."),
 }
 for i in range(1, 6):
@@ -90,7 +91,10 @@ NETS = {
     "GND": "Ground: the pours on both sides, the MCU exposed pad and BOOT0, the 12 SE ground balls.",
     "SE_VCC": "Secure element supply: U1 ball B1 (measured VCC) up through via v26 to decoupling C2 (confirmed by the owner).",
     "SE_A3": "Secure element ball A3 to series resistor R4, toward the MCU.",
-    "SE_A4": "Secure element ball A4 to series resistor R1, toward the MCU.",
+    "SE_IO": "ISO 7816 I/O: SE ball A4 -> R1.1 (R1 = pull-up) -> v114/TP7 -> back -> v67 -> MCU PA9 (USART1_TX, U2 pin 19).",
+    "SE_CLK": "SE clock: MCU PA8 (USART1_CK, U2 pin 18) -> v66 -> back -> TP6/v115 -> front along the bottom edge -> SE ball D5 (D5 medium confidence).",
+    "SE_RST": "SE reset: MCU PA10 (U2 pin 20) -> v65 -> back -> v48 (R3 on it) -> v20 -> SE ball D3.",
+    "SE_D4": "SE ball D4 -> v22 -> back -> v19 -> test pad TP13.",
     "SE_C1": "Secure element ball C1 (not GND) to R7.",
     "SE_D2": "Secure element ball D2 to back test pad TP12.",
     "MCU_VDD": "MCU VDD (pin 1) with C7.", "NRST": "MCU reset (pin 4) with C3, to back test pad TP28 through via v46 (confirmed by the owner).",

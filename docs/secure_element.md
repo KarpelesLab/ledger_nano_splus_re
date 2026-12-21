@@ -274,26 +274,33 @@ The ISO7816 UARTs, SWP, SPI and I²C presumably come out on those GPIOs.
 - **[TBD]** To settle C1: check for a short between C1 and B1 (if shorted, it is a second `VCC1` ball, and `VCC2` is elsewhere or internal). Then measure C1's voltage under power and compare it with B1. `VCC2` may be a separate IO/SWP-domain supply.
 - Reset and clock would be GPIO functions or internal (the chip has its own clock and reset managers).
 
-### 3.2 Board connections traced so far (KiCad reconstruction, photos only)
+### 3.2 Board connections (traced from the photos, KiCad model in `kicad/`)
 
-From the stitched bare-board photos (`docs/img/stitched_front_bare.jpg`, `stitched_back.jpg`), with the
-chip footprint placed in the KiCad model (`kicad/`, see `docs/kicad.md`). Part references below are the
-Nano S+ silkscreen. Here **U1** is the SE, **U2** the STM32F042K6 and **U4** the STUSB4500L.
+Here **U1** is the SE, **U2** the STM32F042K6 MCU. The **SE ↔ MCU link is the same as on the Nano S**:
+USART1 in smartcard mode, three lines.
+
+| Signal | SE ball | Path | MCU pin | Test pad | Confidence |
+|---|---|---|---|---|---|
+| **I/O** | **A4** | A4 → R1.1 → via v114 → back → via v67 → U2 | **PA9** (USART1_TX, pin 19) | **TP7** | high |
+| **CLK** | **D5** | D5 → front trace along the bottom edge → via v115 (in TP6) → back → via v66 → U2 | **PA8** (USART1_CK, pin 18) | **TP6** | medium (ball partly hidden by rework smear) |
+| **RST** | **D3** | D3 → via v20 → back → via v48 → via v65 → U2 | **PA10** (pin 20) | — (R3.2 on v48) | high |
+
+Other balls:
 
 | Ball | Goes to | Confidence |
 |---|---|---|
-| B1 (VCC, measured) | C2.1 (decoupling) and the via just above the chip at (10.05, 9.71) mm | high |
-| A3 | R4.1 (0402, series). R4.2 leads on toward the MCU **[TBD]** | high |
-| A4 | R1.1 (0402, series). R1.2 leads on toward the MCU **[TBD]** | high |
-| C1 (not GND, measured) | R7.1 (0402). So C1 is fed or pulled through R7, which fits a supply/reset pin fed via a resistor **[TBD]** what is on R7.2 | high |
-| D2 | the via in back test pad **TP12** | high |
-| D4 | via at (8.54, 11.67) mm, continues on the back **[TBD]** | medium |
-| D1 (GND, measured) | front ground pour | high |
-| D3, D5, D6, C2–C5 | traces leave towards the left part of the board (test pads TP9–TP13, TP22/23 area) **[TBD]** | — |
+| B1 (VCC, measured) | via v26 → C2.1 (decoupling), owner-confirmed | confirmed |
+| C1 (not GND, measured) | R7.1 | high |
+| A3 | R4.1. R4.2 and R1.2 share one copper area (so R1 and R4 are pull-ups/downs to a common rail, probably SE VCC **[TBD]**) | high |
+| D2 | via in TP12 | high |
+| D4 | via v22 → back → v19 → TP13 | high |
+| C2–C5 | not traced yet | — |
 
-Board coordinates are in mm from the top-left corner of the board, front view, USB-C on the right.
-Note: the removal photos show solder smears bridging D3–C3, C5–B5 and D4/D5 on the bare footprint; they
-are rework damage, not board connections.
+So of the 10 "GPIO" balls from the block diagram, 3 are the MCU link (A4, D5, D3), and A3, D2, D4 go to
+pull-ups or test pads only.
+
+Rework note: the removal photos show solder smears bridging D3–C3, C5–B5 and D4/D5 on the bare footprint;
+they are damage, not board connections.
 
 ## 4. Other observations
 
