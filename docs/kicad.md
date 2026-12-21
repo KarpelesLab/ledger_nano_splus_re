@@ -58,6 +58,17 @@ Custom ones in `kicad/ledger_nano_splus.pretty`, all measured on the bare board:
 | `tools/overlay_check.py` | Dump pad/via geometry to draw the overlay check images. |
 | `tools/align/` | One-off photo registration and stitching scripts. |
 
+## Traces entered so far
+
+Read by hand off gridded crops (`GRID=1 tools/crop.py`, with the copper-island overlay `ISLDIR=…`) and
+recorded in `tools/traces.json` as waypoint polylines (endpoints are pad names or via numbers);
+`tools/traces_to_tracks.py` turns them into `tools/tracks.json`, `tools/nets.json` and
+`tools/via_nets.json`. Silkscreen comes from the photos (`tools/extract_silk.py` → `tools/silk.json`).
+
+Done: SE area (D2→TP12, B1→C2 via v26, C1→R7, A3→R4, A4→R1) and its back test pads (TP7, TP8, TP10,
+TP11, TP13), the MCU VDD path (C7→v46→TP28), R3→v48, v45→v50 and the long back trace from v20.
+Not yet: MCU pins, U4/USB-C, U3/U5 power, J1 display connector, buttons.
+
 ## Adding the traces
 
 Automatic extraction from the photos was tried and is not reliable enough to enter as copper
