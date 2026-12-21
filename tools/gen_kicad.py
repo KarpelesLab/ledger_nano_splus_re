@@ -117,7 +117,9 @@ for ref, fp, xy, rot in [
         ("C18", C0603, (28.775, 10.92), 0), ("C19", C0603, (30.84, 11.73), 90), ("C17", C0603, (32.845, 10.53), 0)]:
     part(ref, fp, "C?" if ref[0] == "C" else "R?", xy, rot, sym="Device:C" if ref[0] == "C" else "Device:R")
 # back-side passives (corrected back coordinates)
-for ref, fp, xy, rot in [("C14", C0603, (6.64, 5.96), 90), ("C15", C0603, (6.66, 11.26), 90),
+# C14/C15 (0603 on the back): pads measured on the raw back close-ups at 1.2 mm pitch, 0.78 x 0.95 mm
+PAD_PITCH = {"C14": (0.6, (0.78, 0.95)), "C15": (0.6, (0.78, 0.95))}
+for ref, fp, xy, rot in [("C14", C0603, (6.56, 6.05), 90), ("C15", C0603, (6.60, 11.30), 90),
                          ("C16", C0402, (5.57, 11.03), 90)]:
     part(ref, fp, "C?", xy, rot, side="B", sym="Device:C")
 
@@ -159,7 +161,9 @@ VIAS = [(0.44, 0.762), (0.512, 9.786), (0.524, 11.798), (0.838, 7.678), (1.06, 1
         # via-in-pad / pad-adjacent vias at back test pads
         (8.07, 10.58), (11.03, 10.54), (12.58, 12.52), (15.72, 13.08), (20.78, 13.06), (23.34, 13.05), (4.03, 11.12),
         # mask-covered via, no copper on the front: the right-button lane drops to an inner layer here
-        (13.95, 4.75)]
+        (13.95, 4.75),
+        # v120: inferred via-in-pad joining R16.1 (front) and C16.2 (back), hidden under the solder
+        (5.53, 10.42)]
 
 # v4 is the centre of hole H2 (owner), not a via; kept in VIAS so via numbers stay stable
 NOT_VIAS = {(1.06, 12.959)}
@@ -621,6 +625,11 @@ def build_pcb(sym_uuids, with_copper=True):
 
     for p in P:
         fp = load_fp(p["fp"])
+        if p["ref"] in PAD_PITCH:                # measured land pattern differs from the library one
+            half, size = PAD_PITCH[p["ref"]]
+            for pd in fp.Pads():
+                sx = -1 if pd.GetPosition().x < 0 else 1
+                pd.SetPosition(V(sx * half, 0)); pd.SetSize(V(*size))
         fp.SetReference(p["ref"]); fp.SetValue(p["val"])
         fp.SetPath(pcbnew.KIID_PATH("/" + sym_uuids[p["ref"]]))
         fp.SetSheetname("Root"); fp.SetSheetfile(PRJ + ".kicad_sch")

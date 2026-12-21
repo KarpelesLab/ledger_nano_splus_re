@@ -77,7 +77,7 @@ PARTS = {
 for i in range(1, 6):
     PARTS.setdefault("D%d" % i, dict(title="Diode (marked P)", package="SOD-523",
                                      notes="Next to the USB-C receptacle: probably ESD protection."))
-TESTPADS = {"TP21": "CC2 (via v96)", "TP29": "USB D+ (PA12)", "TP30": "USB D- (PA11, medium)", "TP20": "CC1 (STUSB4500 pins 1/2, via v95)", "TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
+TESTPADS = {"TP21": "CC2 (via v96)", "TP29": "USB D+ (PA12)", "TP30": "USB D- (PA11; both D- contacts, pads 8 and 13)", "TP20": "CC1 (STUSB4500 pins 1/2, via v95)", "TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
             "TP28": "MCU NRST (pin 4), on C3 (confirmed by the owner)",
             "TP11": "Display D/C# (J1.5), via v24 to the inner layer (-> SE C2, inferred)", "TP22": "Display VCOMH (J1.9, C14)",
             "TP14": "Display MOSI (J1.1)", "TP9": "C13 (via v7)"}
@@ -110,12 +110,12 @@ NETS = {
     "U4_DISCH": "STUSB4500 DISCH (pin 9) to the discharge resistor R13.",
     "U4_VBUS_EN_SNK": "STUSB4500 VBUS_EN_SNK (pin 16) to back test pad TP19 via v80.",
     "USB_DP": "USB D+: MCU PA12 -> v70 -> back -> TP29 -> v103 -> USB-C pad 11.",
-    "USB_DM": "USB D-: MCU PA11 -> v71 -> back -> TP30 -> v104 -> USB-C pad 8 (medium).",
+    "USB_DM": "USB D-: MCU PA11 -> v71 -> back -> TP30 -> v104 -> USB-C pad 8, and v104 -> back lane -> v105 -> pad 13 (second D- contact).",
     "CC1": "USB-C CC1: STUSB4500 pins 1/2 -> v95 -> back -> TP20 -> v101 -> front -> ESD diode D5 -> USB-C pad 17.",
     "CC2": "USB-C CC2: STUSB4500 pins 4/5 -> v96 -> ESD diode D4 and back test pad TP21.",
-    "VBUS": "USB VBUS: USB-C back pins B2/B3 and pad 13 (via v105), test pad TP29.",
+    "VBUS": "USB VBUS: USB-C back pins B2/B3, then an inner layer to the LDO (U5.1/U5.3, TP16), the boost inductor L1.2, R13 and R15.",
     "VCC_PANEL": "Display panel supply: U3 boost output (R8.1, top of the feedback divider) -> v3 -> J1 pin 12 (VCC on the Nano X pinout).",
-    "DISP_VDD": "Display logic VDD: J1 pins 3 and 11 tied by a back lane on the inner side of the connector; C16 decoupling, R16 (RES# pull-up).",
+    "DISP_VDD": "Display logic VDD: J1 pins 3 and 11 tied by a back lane on the inner side of the connector; C16 decoupling; inferred via-in-pad v120 to R16.1 (RES# pull-up) and the inner supply.",
     "DISP_DC": "Display D/C#: J1 pin 5 -> back lane along y=3.85 -> TP11 -> v24 -> inner layer -> SE ball C2 (ball pairing inferred).",
     "DISP_VCOMH": "Display VCOMH: J1 pin 9 -> C14 top pad (VCOMH capacitor, other pad to the ground pour) -> test pad TP22.",
     "TP9_C13": "Test pad TP9 -> v7 -> front capacitor C13 (other pad GND): function not identified.",

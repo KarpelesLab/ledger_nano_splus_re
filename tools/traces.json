@@ -711,13 +711,13 @@
   "note": "front photo"
  },
  {
-  "net": "VBUS",
+  "net": "USB_DM",
   "layer": "F",
   "pts": [
    "J2.13",
    "v105"
   ],
-  "note": "front photo"
+  "note": "front photo; the back lane v104 -> v105 (raw 014226, unambiguous) makes this the second D- contact (USB-C A7/B7 tied), not VBUS"
  },
  {
   "net": "J2_12",
@@ -1829,5 +1829,720 @@
    "J1.11"
   ],
   "note": "raw back 014159 (binarized): lane on the inner side of the odd-pin column ties pin 3 to pin 11 (both VDD)"
+ },
+ {
+  "net": "+3V0",
+  "layer": "F",
+  "pts": [
+   "R2.1",
+   "v60",
+   "C21.1",
+   "U5.5"
+  ],
+  "note": "front 200 px/mm: one lane R2.1 -> v60 -> C21.1 -> U5.5 (LDO out)",
+  "w": 0.25
+ },
+ {
+  "net": "+3V0",
+  "layer": "F",
+  "pts": [
+   "U5.5",
+   [
+    24.95,
+    5.35
+   ],
+   "C20.1"
+  ],
+  "note": "front: U5.5 copper runs down under the silk bar to C20.1 (LDO output cap)"
+ },
+ {
+  "net": "+3V0",
+  "layer": "F",
+  "pts": [
+   "U2.5",
+   [
+    16.95,
+    8.6
+   ],
+   "C9.2",
+   "v45"
+  ],
+  "note": "front: U2.5 (VDDA) lane to C9.2 and the v45 lobe below it"
+ },
+ {
+  "net": "+3V0",
+  "layer": "F",
+  "pts": [
+   "R7.2",
+   [
+    9.6,
+    8.75
+   ],
+   [
+    9.8,
+    9.1
+   ],
+   "C2.1"
+  ],
+  "note": "raw front 014128 at 450 px/mm: lane from R7.2 down to the left side of C2.1 (SE VCC decoupling)"
+ },
+ {
+  "net": "+3V0",
+  "layer": "F",
+  "pts": [
+   "C2.1",
+   "C1.1"
+  ],
+  "note": "raw front 014128: copper bridges C2.1 and C1.1 between the pads"
+ },
+ {
+  "net": "+3V0",
+  "layer": "F",
+  "pts": [
+   "C1.1",
+   [
+    11.8,
+    9.3
+   ],
+   [
+    13.3,
+    9.3
+   ],
+   [
+    13.42,
+    9.45
+   ],
+   [
+    13.42,
+    10.6
+   ],
+   "R4.2"
+  ],
+  "note": "front: lane from C1.1 right along y=9.3, then down the right side of R4.2/R1.2 (pull-up rail)"
+ },
+ {
+  "net": "Q1_P3",
+  "layer": "F",
+  "pts": [
+   "v76",
+   "R14.1"
+  ],
+  "note": "front: v76 drops straight onto R14.1"
+ },
+ {
+  "net": "BTN_LEFT",
+  "layer": "F",
+  "pts": [
+   "v34",
+   "SW2.1"
+  ],
+  "note": "front: v34 lane to SW2.1"
+ },
+ {
+  "net": "BTN_LEFT",
+  "layer": "F",
+  "pts": [
+   "v34",
+   [
+    12.45,
+    2.2
+   ],
+   [
+    12.85,
+    2.95
+   ],
+   "SW2.3"
+  ],
+  "note": "front: the same island loops from v34 down to SW2.3"
+ },
+ {
+  "net": "BTN_LEFT",
+  "layer": "B",
+  "pts": [
+   "v34",
+   "TP2.1"
+  ],
+  "note": "back: v34 lane down to TP2"
+ },
+ {
+  "net": "SE_D2",
+  "layer": "F",
+  "pts": [
+   "R16.2",
+   "v16"
+  ],
+  "note": "front: R16.2 right side to v16"
+ },
+ {
+  "net": "SE_D2",
+  "layer": "B",
+  "pts": [
+   "v16",
+   "TP12.1"
+  ],
+  "note": "back: v16 lane to TP12"
+ },
+ {
+  "net": "U3_P1",
+  "layer": "F",
+  "pts": [
+   "U3.1",
+   [
+    4.75,
+    3.37
+   ],
+   [
+    5.15,
+    2.98
+   ],
+   [
+    6.6,
+    2.98
+   ],
+   "L1.1"
+  ],
+  "note": "front: U3 pin 1 (switch node) lane up to L1.1",
+  "w": 0.2
+ },
+ {
+  "net": "U3_P1",
+  "layer": "F",
+  "pts": [
+   "L1.1",
+   "v28"
+  ],
+  "note": "front: L1.1 lobe to v28"
+ },
+ {
+  "net": "U3_P1",
+  "layer": "F",
+  "pts": [
+   "L1.1",
+   "v23"
+  ],
+  "note": "front: L1.1 lobe to v23"
+ },
+ {
+  "net": "U4_VREG_1V2",
+  "layer": "F",
+  "pts": [
+   "C18.2",
+   "v86"
+  ],
+  "note": "front: C18.2 lobe to v86"
+ },
+ {
+  "net": "U4_VSYS_VDD",
+  "layer": "F",
+  "pts": [
+   "C19.2",
+   "v90"
+  ],
+  "note": "front: C19.2 to v90"
+ },
+ {
+  "net": "VBUS",
+  "layer": "F",
+  "pts": [
+   "U5.1",
+   [
+    27.86,
+    4.42
+   ]
+  ],
+  "note": "front: U5.1 (VIN) right side opens into the v81/U5.3 (EN) region"
+ },
+ {
+  "net": "DISP_VCOMH",
+  "layer": "B",
+  "pts": [
+   "C14.2",
+   "TP22.1"
+  ],
+  "note": "raw back 014204: neck from the C14 top pad to TP22",
+  "w": 0.12
+ },
+ {
+  "net": "USB_DM",
+  "layer": "B",
+  "pts": [
+   "v104",
+   [
+    37.3,
+    6.55
+   ],
+   [
+    37.3,
+    8.25
+   ],
+   [
+    37.0,
+    8.6
+   ],
+   "v105"
+  ],
+  "note": "raw back 014226 (420 px/mm): one clean lane v104 -> v105, tying the two D- contacts J2.8 and J2.13"
+ },
+ {
+  "net": "U3_P3",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    0.91,
+    4.02
+   ],
+   [
+    0.9,
+    4.03
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Polygon and Pad 2 of R8, continuous copper on the photo"
+ },
+ {
+  "net": "U3_P3",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    0.9,
+    3.94
+   ],
+   [
+    0.9,
+    3.95
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Pad 1 of R10 and Polygon, continuous copper on the photo"
+ },
+ {
+  "net": "U3_P3",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    1.37,
+    3.69
+   ],
+   [
+    1.36,
+    3.69
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Polygon and Pad 1 of R10, continuous copper on the photo"
+ },
+ {
+  "net": "U3_P3",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    1.94,
+    3.53
+   ],
+   [
+    1.94,
+    3.53
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Pad 3 of U3 and Polygon, continuous copper on the photo"
+ },
+ {
+  "net": "U3_P5",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    3.14,
+    9.12
+   ],
+   [
+    3.15,
+    9.17
+   ]
+  ],
+  "note": "stub (gaps.py): 0.05 mm segmentation gap between Polygon and Pad 2 of C12, continuous copper on the photo"
+ },
+ {
+  "net": "U3_P5",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    3.16,
+    8.59
+   ],
+   [
+    3.16,
+    8.59
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Polygon and Pad 1 of D6, continuous copper on the photo"
+ },
+ {
+  "net": "U3_P5",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    3.17,
+    6.92
+   ],
+   [
+    3.17,
+    6.92
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Pad 5 of U3 and Polygon, continuous copper on the photo"
+ },
+ {
+  "net": "U3_P5",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    3.1,
+    7.39
+   ],
+   [
+    3.1,
+    7.39
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Pad 1 of D6 and Polygon, continuous copper on the photo"
+ },
+ {
+  "net": "U3_P6",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    4.48,
+    6.28
+   ],
+   [
+    4.47,
+    6.28
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Polygon and Pad 6 of U3, continuous copper on the photo"
+ },
+ {
+  "net": "U3_P6",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    5.36,
+    6.31
+   ],
+   [
+    5.33,
+    6.3
+   ]
+  ],
+  "note": "stub (gaps.py): 0.03 mm segmentation gap between Pad 1 of C10 and Polygon, continuous copper on the photo"
+ },
+ {
+  "net": "+3V0",
+  "layer": "B",
+  "w": 0.1,
+  "pts": [
+   [
+    7.08,
+    10.85
+   ],
+   [
+    7.08,
+    10.84
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Pad 2 of C15 and Polygon, continuous copper on the photo"
+ },
+ {
+  "net": "+3V0",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    13.04,
+    11.31
+   ],
+   [
+    13.04,
+    11.32
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Polygon and Pad 2 of R1, continuous copper on the photo"
+ },
+ {
+  "net": "MCU_VDD",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    16.64,
+    6.46
+   ],
+   [
+    16.64,
+    6.46
+   ]
+  ],
+  "note": "stub (gaps.py): 0.00 mm segmentation gap between Polygon and Pad 2 of C7, continuous copper on the photo"
+ },
+ {
+  "net": "VBUS",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    29.94,
+    3.52
+   ],
+   [
+    29.94,
+    3.52
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Polygon and Pad 2 of R13, continuous copper on the photo"
+ },
+ {
+  "net": "N_C17_1",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    32.36,
+    10.99
+   ],
+   [
+    32.38,
+    11.02
+   ]
+  ],
+  "note": "stub (gaps.py): 0.03 mm segmentation gap between Pad 1 of C17 and Polygon, continuous copper on the photo"
+ },
+ {
+  "net": "N_C17_1",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    32.75,
+    12.1
+   ],
+   [
+    32.74,
+    12.09
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Pad 1 of D1 and Polygon, continuous copper on the photo"
+ },
+ {
+  "net": "N_R15_2",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    27.31,
+    8.72
+   ],
+   [
+    27.3,
+    8.72
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Polygon and Pad 2 of R15, continuous copper on the photo"
+ },
+ {
+  "net": "N_R15_2",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    27.86,
+    8.76
+   ],
+   [
+    27.86,
+    8.75
+   ]
+  ],
+  "note": "stub (gaps.py): 0.00 mm segmentation gap between Pad 18 of U4 and Polygon, continuous copper on the photo"
+ },
+ {
+  "net": "U4_VREG_1V2",
+  "layer": "B",
+  "w": 0.1,
+  "pts": [
+   [
+    29.15,
+    11.47
+   ],
+   [
+    29.14,
+    11.47
+   ]
+  ],
+  "note": "stub (gaps.py): 0.00 mm segmentation gap between Polygon and Track, continuous copper on the photo"
+ },
+ {
+  "net": "DISP_IREF",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    3.99,
+    11.54
+   ],
+   [
+    3.99,
+    11.53
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Pad 2 of R11 and Polygon, continuous copper on the photo"
+ },
+ {
+  "net": "NRST",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    16.45,
+    7.99
+   ],
+   [
+    16.66,
+    7.99
+   ]
+  ],
+  "note": "stub (gaps.py): 0.21 mm segmentation gap between Track and Polygon, continuous copper on the photo"
+ },
+ {
+  "net": "NRST",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    17.03,
+    8.04
+   ],
+   [
+    17.03,
+    8.04
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Polygon and Pad 4 of U2, continuous copper on the photo"
+ },
+ {
+  "net": "VDDIO2",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    22.29,
+    10.17
+   ],
+   [
+    22.3,
+    10.19
+   ]
+  ],
+  "note": "stub (gaps.py): 0.02 mm segmentation gap between Pad 17 of U2 and Polygon, continuous copper on the photo"
+ },
+ {
+  "net": "VDDIO2",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    22.66,
+    11.58
+   ],
+   [
+    22.53,
+    11.57
+   ]
+  ],
+  "note": "stub (gaps.py): 0.13 mm segmentation gap between Polygon and Polygon, continuous copper on the photo"
+ },
+ {
+  "net": "N_Q1_1",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    24.87,
+    12.86
+   ],
+   [
+    24.88,
+    12.86
+   ]
+  ],
+  "note": "stub (gaps.py): 0.01 mm segmentation gap between Polygon and Pad 1 of R12, continuous copper on the photo"
+ },
+ {
+  "net": "TP9_C13",
+  "layer": "F",
+  "w": 0.1,
+  "pts": [
+   [
+    3.08,
+    11.03
+   ],
+   [
+    3.08,
+    11.03
+   ]
+  ],
+  "note": "stub (gaps.py): 0.00 mm segmentation gap between Polygon and Pad 2 of C13, continuous copper on the photo"
+ },
+ {
+  "net": "DISP_VDD",
+  "layer": "F",
+  "pts": [
+   "R16.1",
+   "v120"
+  ],
+  "note": "INFERRED: R16.1 has no visible exit (solder-mask window) and sits right over C16.2 on the back; display VDD has no other source on the outer layers, so a via-in-pad (v120) joins them and the inner supply plane"
+ },
+ {
+  "net": "DISP_VDD",
+  "layer": "B",
+  "pts": [
+   "v120",
+   "C16.2"
+  ],
+  "note": "INFERRED via-in-pad v120 (see R16.1)"
+ },
+ {
+  "net": "+3V0",
+  "layer": "F",
+  "pts": [
+   [
+    13.42,
+    10.6
+   ],
+   [
+    13.42,
+    11.4
+   ],
+   "R1.2"
+  ],
+  "note": "front: the pull-up rail band continues down the right side of R4.2 to R1.2"
+ },
+ {
+  "net": "+3V0",
+  "layer": "B",
+  "pts": [
+   "v26",
+   [
+    9.83,
+    9.81
+   ]
+  ],
+  "note": "back: v26 sits in the +3V0 copper on the back"
  }
 ]
