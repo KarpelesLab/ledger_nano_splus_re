@@ -106,6 +106,8 @@ NETS = {
     "USB_DP": "USB D+: MCU PA12 (pin 22) -> v70 -> back pair -> v104 -> USB-C pad 8 (medium).",
     "USB_DM": "USB D-: MCU PA11 (pin 21) -> v71 -> back pair -> v103 -> USB-C pad 11 (medium).",
     "VBUS": "USB VBUS: USB-C back pins B2/B3 and pad 13 (via v105), test pad TP29.",
+    "BTN_RIGHT": "Right button SW1 -> v89 -> back lane along the top edge -> TP1 -> v59 -> R2 (pull-up to +3V0); continues toward the SE.",
+    "BTN_LEFT": "Left button SW2 -> v34 -> TP2 -> back -> v33 -> R4 (pull-up to +3V0) -> SE ball A3: the SE reads the button directly.",
     "SW2_SIG": "Left button SW2 to test pad TP2 (MCU side not traced yet).",
     "U3_P1": "U3 pin 1 to the inductor L1 (switch node?).", "U3_P5": "U3 pin 5 with D6 and C12.",
     "U3_P3": "U3 pin 3 with R10.", "R11_P2": "R11 to back test pad TP23.",
