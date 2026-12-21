@@ -69,8 +69,10 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 
 **Traced** (see the viewer for each net):
 
-- **Display (J1, Hirose BM20)**: SCLK J1.4 → v9 → **SE D4** (medium); CS# J1.8 ← **SE C1** via v11 (R7 pull-up, medium); MOSI J1.1 → TP14 → v32 → v37 → TP8 → v38 → inner layer; D/C# J1.5 → v10 → R16 (pull-up) → **SE D2**/TP12 (medium);
-  SE D4 → TP13 → v19 → v9 toward J1; IREF J1.10 → TP23 → R11; VCOMH J1.9 → TP9 → C13 (medium); VDD J1.3/J1.11 → C16 → v11 → R16.
+- **Display (J1, Hirose BM20)**, by planar lane order on the back: J1.4 → v10 → R16 (pull-up) → **SE D2**/TP12; J1.6 → v11 →
+  R7 (pull-up) → **SE C1**; J1.8 → TP23 → R11 to GND (IREF-like); J1.10 → v7/TP9 → C13 to GND (VCOMH-like); J1.1 → TP14 →
+  v32 → v37 → TP8 → v38 → inner layer; J1.12 → v3 → boost output; J1.11 → C16 (VDD). SE D4 → TP13 → v19 → v9 toward J1.
+  These are medium confidence: pin numbering follows the Nano X repo, so the function names may be mirrored.
 - **Display power**: panel VCC = U3 boost output (R8.1) → v3 → J1.12; J1.3 and J1.11 (VDD) tied.
 
 - **SE ↔ MCU**: I/O (A4/PA9/TP7), CLK (D5/PA8/TP6), RST (D3/PA10, R3). SE VCC (B1, C2, +3V0). See `secure_element.md` §3.2.
@@ -113,8 +115,8 @@ their QFN pad.
 - **On a net** (traced or read from copper islands): all other pads.
 - **No copper leaves the pad on either outer layer, probably not connected** (marked no-connect in KiCad):
   J2.1, J2.3, J2.4, J2.6, J2.7, J2.9, J2.14, J2.15, J2.18, J2.20, U2.2, U2.3, U2.6, U2.7, U2.8, U2.9, U2.10, U2.11, U2.12, U2.13, U2.14, U2.15, U2.16, U2.25, U2.26, U2.27, U2.28, U2.29, U2.30, U2.32, U4.11, U4.14, U4.15, U4.17, U3.4, U5.4, J1.13, J1.14, J1.15, J1.16, R12.2, R14.2.
-- **Inner layer only** (cannot be seen on any photo of the outer layers): SE balls C2–C5, display RES# (J1.6) and the last leg of
-  MOSI (v38). By elimination, MOSI and RES# go to two of C2–C5.
+- **Inner layer only**: SE balls C2–C5, J1.5, J1.9 and MOSI's last leg (v38: a through via with no copper on
+  either outer layer, so the board has inner layers).
 - **Inferred by function** where the outer copper stops: VBUS on L1.2 (boost input), U5.1 (LDO input), R15.1 (VBUS sense); GND on TP18.
 
 The display connector pins J1.4–J1.10 (SCLK, D/C#, RES#, GND, CS#, VCOMH, IREF on the Nano X pinout) and SE balls

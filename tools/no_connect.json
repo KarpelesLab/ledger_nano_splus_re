@@ -41,15 +41,15 @@
   "J1.14",
   "J1.15",
   "J1.16",
-  "R12.2",
-  "R14.2"
+  "R12.2"
  ],
  "hidden": [
+  "J1.5",
+  "J1.9",
   "U1.C2",
   "U1.C3",
   "U1.C4",
-  "U1.C5",
-  "J1.6"
+  "U1.C5"
  ],
  "_inner": "Inner-layer only: display MOSI (J1.1 -> TP14 -> v32 -> v37 -> TP8 -> v38 -> ?) and RES# (J1.6 -> ?) must reach SE inner balls C2-C5, which cannot escape on the outer layers at 0.4 mm pitch."
 }
