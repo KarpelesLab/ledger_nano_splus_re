@@ -1381,5 +1381,14 @@
    "v9"
   ],
   "note": "medium: J1.4 (SCLK on the Nano X pinout) lane -> v9 -> front -> v19 -> SE D4"
+ },
+ {
+  "net": "U4_VREG_1V2",
+  "layer": "F",
+  "pts": [
+   "U4.21",
+   "C18.2"
+  ],
+  "note": "front island U4.21-C18.2 (VREG_1V2 decoupling)"
  }
 ]

@@ -69,7 +69,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 
 **Traced** (see the viewer for each net):
 
-- **Display (J1, Hirose BM20)**: MOSI J1.1 → TP14 → v32 → v37; D/C# J1.5 → v10 → R16 (pull-up) → **SE D2**/TP12 (medium);
+- **Display (J1, Hirose BM20)**: SCLK J1.4 → v9 → **SE D4** (medium); CS# J1.8 ← **SE C1** via v11 (R7 pull-up, medium); MOSI J1.1 → TP14 → v32 → v37 → TP8 → v38 → inner layer; D/C# J1.5 → v10 → R16 (pull-up) → **SE D2**/TP12 (medium);
   SE D4 → TP13 → v19 → v9 toward J1; IREF J1.10 → TP23 → R11; VCOMH J1.9 → TP9 → C13 (medium); VDD J1.3/J1.11 → C16 → v11 → R16.
 - **Display power**: panel VCC = U3 boost output (R8.1) → v3 → J1.12; J1.3 and J1.11 (VDD) tied.
 
@@ -113,8 +113,9 @@ their QFN pad.
 - **On a net** (traced or read from copper islands): all other pads.
 - **No copper leaves the pad on either outer layer, probably not connected** (marked no-connect in KiCad):
   J2.1, J2.3, J2.4, J2.6, J2.7, J2.9, J2.14, J2.15, J2.18, J2.20, U2.2, U2.3, U2.6, U2.7, U2.8, U2.9, U2.10, U2.11, U2.12, U2.13, U2.14, U2.15, U2.16, U2.25, U2.26, U2.27, U2.28, U2.29, U2.30, U2.32, U4.11, U4.14, U4.15, U4.17, U3.4, U5.4, J1.13, J1.14, J1.15, J1.16, R12.2, R14.2.
-- **Still to resolve** (lane visible but its far end not yet read, or hidden under a part):
-  U1.C2, U1.C3, U1.C4, U1.C5, J1.4, J1.6, J1.8, U5.1, L1.2, R15.1, TP18.1, TP24.1, TP25.1, TP27.1, TP30.1, U4.21.
+- **Inner layer only** (cannot be seen on any photo of the outer layers): SE balls C2–C5, display RES# (J1.6) and the last leg of
+  MOSI (v38). By elimination, MOSI and RES# go to two of C2–C5.
+- **Inferred by function** where the outer copper stops: VBUS on L1.2 (boost input), U5.1 (LDO input), R15.1 (VBUS sense); GND on TP18.
 
 The display connector pins J1.4–J1.10 (SCLK, D/C#, RES#, GND, CS#, VCOMH, IREF on the Nano X pinout) and SE balls
 C2–C5 are in the last group; beeping them against each other would finish the display SPI.

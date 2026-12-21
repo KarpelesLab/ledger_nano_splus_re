@@ -1,5 +1,5 @@
 {
- "_doc": "Pads with no copper leaving them on either outer layer (checked on the stitched photos and the raw close-ups). 'nc' = most likely not connected. 'hidden' = a trace or pad needs a connection the photos do not show (probably an inner layer of a 4-layer board): check with a meter.",
+ "_doc": "Pads with no copper leaving them on either outer layer (checked on the stitched photos and the raw close-ups). 'nc' = most likely not connected. 'hidden' = a trace or pad needs a connection the photos do not show (probably an inner layer of a 4-layer board): check with a meter. VBUS on L1.2/U5.1/R15.1 and GND on TP18 are inferred by function (boost input, LDO input, VBUS sense) where the outer-layer copper stops.",
  "nc": [
   "J2.1",
   "J2.3",
@@ -49,12 +49,7 @@
   "U1.C3",
   "U1.C4",
   "U1.C5",
-  "J1.6",
-  "U5.1",
-  "L1.2",
-  "R15.1",
-  "TP18.1",
-  "U4.21"
+  "J1.6"
  ],
- "_inner": "MOSI's last leg (v38) and the SE's inner balls C2-C5 must use blind/inner-layer vias: 0.4 mm-pitch inner WLCSP balls cannot escape on the outer layers, and v38 has no outer copper on the front."
+ "_inner": "Inner-layer only: display MOSI (J1.1 -> TP14 -> v32 -> v37 -> TP8 -> v38 -> ?) and RES# (J1.6 -> ?) must reach SE inner balls C2-C5, which cannot escape on the outer layers at 0.4 mm pitch."
 }
