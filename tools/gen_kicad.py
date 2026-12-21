@@ -93,7 +93,7 @@ part("U5", "Package_TO_SOT_SMD:SOT-23-5", "LDO (AD30)", (25.64, 3.73), 180, sym=
 part("Q1", "Package_TO_SOT_SMD:SOT-23", "MOSFET?", (25.14, 10.78), 90, sym=PRJ + ":SOT23_Generic",
      note="SOT-23 transistor, pin 3 at top.")
 part("L1", PRJ + ":L_4.4x4.7mm_Pads4.4x1.75", "Inductor (marking N)", (8.75, 4.68), 0, sym="Device:L")
-part("J1", PRJ + ":B2B_2x8_P0.4mm", "Board-to-board 2x8 0.4mm (display)", (2.73, 6.97), 0, side="B",
+part("J1", PRJ + ":Hirose_BM20B0.8-16DS-0.4V", "Hirose BM20B(0.8)-16DS-0.4V(51)", (2.73, 6.97), 0, side="B",
      sym=PRJ + ":Conn_B2B_16")
 part("J2", PRJ + ":USB_C_MidMount_NanoSPlus", "USB-C mid-mount (HRS, H1C22A)", (39.0, 7.15), 0,
      sym=PRJ + ":USB_C_MidMount")
@@ -250,6 +250,28 @@ def add_model(fp, path):
 SE_ROWS = "ABCD"
 
 
+def model_bm20():
+    """Hirose BM20B(0.8)-16DS-0.4V receptacle, simplified model from the Hirose drawing dimensions, ported from
+    ledger_nano_x_pads/kicad/models3d.py (_btb). u runs along the connector (footprint y), v across it (x)."""
+    out = []
+    def box(u0, u1, v0, v1, z0, z1, col):
+        out.append((v0, v1, u0, u1, z0, z1, col))
+    box(-1.985, 1.985, -1.045, -.685, 0, .67, "black"); box(-1.985, 1.985, .685, 1.045, 0, .67, "black")
+    box(-1.895, 1.895, -.425, .425, 0, .67, "black"); box(-2.315, 2.315, -.685, .685, 0, .14, "black")
+    for s_ in (-1, 1):
+        lo, hi = sorted((s_ * 2.5, s_ * 2.835)); box(lo, hi, -1.095, 1.095, 0, .8, "black")
+        lo, hi = sorted((s_ * 1.985, s_ * 2.5)); box(lo, hi, -1.145, -.81, 0, .8, "black"); box(lo, hi, .81, 1.145, 0, .8, "black")
+        lo, hi = sorted((s_ * 2.315, s_ * 2.5)); box(lo, hi, -.81, .81, 0, .47, "black")
+        lo, hi = sorted((s_ * 2.565, s_ * 2.655)); box(lo, hi, -1.17, -1.095, 0, .1, "metal"); box(lo, hi, 1.095, 1.17, 0, .1, "metal")
+    for u in (-1.4, -1.0, -.6, -.2, .2, .6, 1.0, 1.4):
+        for s_ in (-1, 1):
+            v = lambda a, b: sorted((s_ * a, s_ * b))
+            box(u - .055, u + .055, *v(1.04, 1.17), 0, .08, "gold")
+            box(u - .055, u + .055, *v(.66, 1.06), .67, .69, "gold")
+            box(u - .055, u + .055, *v(.66, .69), .14, .69, "gold")
+    return vrml("Hirose_BM20B0.8-16DS", out)
+
+
 def build_footprints():
     if os.path.isdir(FPLIB):
         shutil.rmtree(FPLIB)
@@ -305,20 +327,23 @@ def build_footprints():
                                                  (-0.4, 0.4, -1.5, -1.0, 0.3, 0.8, "black")]))
     fps.append(fp)
 
-    # J1: back-side board-to-board receptacle, 2x8, 0.4 mm pitch, 4 hold-down pads
-    fp = new_fp("B2B_2x8_P0.4mm", "Back-side 16-pin board-to-board connector (display). Two columns of 8 pads "
-                                  "0.4x0.25 at x=+-1.07, pitch 0.4 mm; hold-downs 0.8x0.42 at (+-0.87, +-2.57). "
-                                  "Pin numbering arbitrary: odd = left column, top to bottom.")
+    # J1: Hirose BM20B(0.8)-16DS-0.4V(51) receptacle (display), same part as the Nano X display connector
+    # (../ledger_nano_x_pads/DISPLAY.md). Hirose recommended land pattern; pin numbers follow that repo's
+    # convention: odd = row A (x = -1.09), even = row B, position 1 at y = -1.4.
+    fp = new_fp("Hirose_BM20B0.8-16DS-0.4V",
+                "Hirose BM20B(0.8)-16DS-0.4V(51) board-to-board receptacle, 16 contacts, 0.4 mm pitch, 0.8 mm mated "
+                "height (display flex). Recommended layout: signal pads 0.42x0.23 at x=+-1.09, hold-downs 0.75x0.30 at "
+                "(+-0.925, +-2.61). Pins: odd = row A, even = row B, as in ledger_nano_x_pads/DISPLAY.md.")
     for i in range(8):
         y = -1.4 + 0.4 * i
-        smd(fp, str(2 * i + 1), -1.07, y, 0.4, 0.25)
-        smd(fp, str(2 * i + 2), 1.07, y, 0.4, 0.25)
-    for x in (-0.87, 0.87):
-        for y in (-2.57, 2.57):
-            smd(fp, "MP", x, y, 0.8, 0.42, pcbnew.PAD_SHAPE_RECT)
-    fp_rect(fp, pcbnew.F_Fab, -1.3, -2.3, 1.3, 2.3)
-    fp_rect(fp, pcbnew.F_CrtYd, -1.6, -3.0, 1.6, 3.0, 0.05)
-    add_model(fp, vrml("B2B_2x8", [(-1.2, 1.2, -2.3, 2.3, 0, 0.6, "black")]))
+        smd(fp, str(2 * i + 1), -1.09, y, 0.42, 0.23, pcbnew.PAD_SHAPE_RECT)
+        smd(fp, str(2 * i + 2), 1.09, y, 0.42, 0.23, pcbnew.PAD_SHAPE_RECT)
+    for x in (-0.925, 0.925):
+        for y in (-2.61, 2.61):
+            smd(fp, "MP", x, y, 0.75, 0.30, pcbnew.PAD_SHAPE_RECT)
+    fp_rect(fp, pcbnew.F_Fab, -1.15, -2.84, 1.15, 2.84)
+    fp_rect(fp, pcbnew.F_CrtYd, -1.6, -3.1, 1.6, 3.1, 0.05)
+    add_model(fp, model_bm20())
     fps.append(fp)
 
     # J2: USB-C mid-mount. Origin at (39.0, 7.15) on the board.
@@ -401,9 +426,11 @@ def build_symbols():
                  descr="SOT-23-5 regulator, marking AD30 (likely 3.0 V LDO).", fp="Package_TO_SOT_SMD:SOT-23-5"),
         sym_text("SOT23_Generic", [("1", "P1", "passive"), ("2", "P2", "passive")], [("3", "P3", "passive")],
                  ref="Q", descr="SOT-23 transistor, type unknown.", fp="Package_TO_SOT_SMD:SOT-23"),
-        sym_text("Conn_B2B_16", [(str(2 * i + 1), str(2 * i + 1), "passive") for i in range(8)],
-                 [(str(2 * i + 2), str(2 * i + 2), "passive") for i in range(8)] + [("MP", "MP", "passive")],
-                 ref="J", descr="16-pin 0.4 mm board-to-board connector (display).", fp=PRJ + ":B2B_2x8_P0.4mm"),
+        sym_text("Conn_B2B_16", [(str(n), nm, "passive") for n, nm in (("1", "MOSI"), ("3", "VDD"), ("5", "D/C#"),
+                 ("7", "GND"), ("9", "VCOMH"), ("11", "VDD"), ("13", "NC"), ("15", "NC"))],
+                 [(str(n), nm, "passive") for n, nm in (("2", "GND"), ("4", "SCLK"), ("6", "RES#"), ("8", "CS#"),
+                 ("10", "IREF"), ("12", "VCC"), ("14", "NC"), ("16", "NC"))] + [("MP", "MP", "passive")],
+                 ref="J", descr="Hirose BM20B(0.8)-16DS-0.4V(51), display. Pin names from the Nano X (ledger_nano_x_pads/DISPLAY.md), same part and pin-1/GND end found here; not verified on the S+.", fp=PRJ + ":Hirose_BM20B0.8-16DS-0.4V"),
         sym_text("USB_C_MidMount", [(str(i + 1), "T%d" % (i + 1), "passive") for i in range(20)] +
                  [("E1", "E1", "passive"), ("E2", "E2", "passive")],
                  [("B%d" % (i + 1), "B%d" % (i + 1), "passive") for i in range(6)] + [("SH", "SHIELD", "passive")],

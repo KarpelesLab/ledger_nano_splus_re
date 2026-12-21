@@ -30,7 +30,7 @@ Overlay check (red = KiCad pads, cyan = vias, magenta = outline):
 | U3 | `LTAEB` | SOT-23-6 | Unknown. Sits with L1 (power inductor), D6 and C10/C12/C13: probably the display boost or a buck converter **[TBD]**. |
 | Q1 | — | SOT-23 | Transistor/MOSFET, next to R12, C18 and U4. |
 | L1 | `N` | ~4.4 × 4.4 mm shielded | Power inductor for U3. |
-| J1 | — | 2×8, 0.4 mm board-to-board receptacle (back) | Display connector. Pin numbers in the model are arbitrary (odd = left column). |
+| J1 | — | Hirose BM20B(0.8)-16DS-0.4V(51) receptacle (back) | Display connector, the same part as on the Nano X. Footprint (Hirose land pattern), 3D model and pin names ported from [`ledger_nano_x_pads`](../../ledger_nano_x_pads/DISPLAY.md): 1 MOSI, 2 GND, 3 VDD, 4 SCLK, 5 D/C#, 6 RES#, 7 GND, 8 CS#, 9 VCOMH, 10 IREF, 11 VDD, 12 VCC, 13–16 NC. Pin 2 in the GND pour and pin 1 running toward the SE agree with it; the rest is not yet verified on the S+. |
 | J2 | `HRS`, `H1C22A` | USB-C mid-mount in a 9 mm slot | Hirose USB-C. 20 SMT pads on the front, 6 plated pins on the back, 4 oblong shell legs. Pad numbers are positional (contact mapping TBD). |
 | SW1, SW2 | — | Side-push tact switch | The two buttons. |
 | D1–D5 | `P` | SOD-523 | Probably ESD/TVS on the USB-C lines. |
@@ -42,7 +42,7 @@ Overlay check (red = KiCad pads, cyan = vias, magenta = outline):
 Stock KiCad footprints where they fit (UFQFPN-32, QFN-24, SOT-23(-5), SOD-123/523, 0402/0603, test pads).
 Custom ones in `kicad/ledger_nano_splus.pretty`, all measured on the bare board:
 `ST_WLCSP-24_4x6_P0.4mm`, `SOT-23-6_Wide2.77mm` (U3 pad rows 2.77 mm apart), `L_4.4x4.7mm_Pads4.4x1.75`,
-`SW_SideTact_NanoSPlus`, `B2B_2x8_P0.4mm`, `USB_C_MidMount_NanoSPlus`, `MountingHole_1.2mm_PTH`.
+`SW_SideTact_NanoSPlus`, `Hirose_BM20B0.8-16DS-0.4V` (from the Nano X repo), `USB_C_MidMount_NanoSPlus`, `MountingHole_1.2mm_PTH`.
 3D models for them are simple boxes (`kicad/ledger_nano_splus.3dshapes`).
 
 ## Tools

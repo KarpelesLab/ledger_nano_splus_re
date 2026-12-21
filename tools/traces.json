@@ -583,7 +583,7 @@
   "note": "back photo"
  },
  {
-  "net": "J1_1",
+  "net": "DISP_MOSI",
   "layer": "B",
   "pts": [
    "J1.1",
@@ -902,7 +902,7 @@
   "note": "raw close-up 014122: v9 teardrop trace to v19"
  },
  {
-  "net": "J1_11",
+  "net": "DISP_VDD",
   "layer": "B",
   "pts": [
    "J1.11",
@@ -965,7 +965,7 @@
   "note": "front island"
  },
  {
-  "net": "J1_1",
+  "net": "DISP_MOSI",
   "layer": "B",
   "pts": [
    "TP14.1",
@@ -986,7 +986,7 @@
   "note": "raw back 014204"
  },
  {
-  "net": "J1_1",
+  "net": "DISP_MOSI",
   "layer": "F",
   "pts": [
    "v32",

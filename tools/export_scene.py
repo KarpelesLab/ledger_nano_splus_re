@@ -54,8 +54,10 @@ PARTS = {
     "Q1": dict(title="Transistor", package="SOT-23", notes="Next to U4, R12 and C18. Type and role not known yet."),
     "L1": dict(title="Power inductor", package="about 4.4 x 4.4 mm, shielded",
                notes="Inductor of the U3 regulator (from U3 pin 1). Marked N.", marking="N", mark_box=[1.2, 1.2, 0]),
-    "J1": dict(title="Display connector", package="16-pin board-to-board receptacle, 0.4 mm pitch (back side)",
-               notes="Connects the display. Pin numbers in the model are positional (odd = left column)."),
+    "J1": dict(title="Display connector, Hirose BM20B(0.8)-16DS-0.4V(51)", package="16-contact board-to-board receptacle, 0.4 mm pitch (back side)",
+               notes="Same connector and display pinout as the Nano X (ledger_nano_x_pads/DISPLAY.md): SPI (MOSI, SCLK, CS#, D/C#) "
+                     "from the secure element, RES#, VDD, panel VCC, VCOMH/IREF. Pin names taken from the Nano X; pin 2 in the GND pour and "
+                     "pin 1 running toward the SE agree with it."),
     "J2": dict(title="USB-C receptacle (Hirose)", package="mid-mount in a 9 mm board slot",
                notes="Marked HRS / H1C22A. 20 SMT contacts on the front, 6 plated pins on the back, 4 shell legs. "
                      "Pad numbers are positional; the USB-C contact mapping is not traced yet."),
@@ -83,7 +85,9 @@ SE = {b: "GND" for b in ("A1", "A2", "A5", "A6", "B2", "B3", "B4", "B5", "B6", "
 SE.update({"B1": "VCC (VCC1)", "C1": "not GND (VCC2?)"})
 for b in ("A3", "A4", "C2", "C3", "C4", "C5", "D2", "D3", "D4", "D5"):
     SE[b] = b + " (signal)"
-PIN_NAMES = {"U1": SE}
+PIN_NAMES = {"U1": SE, "J1": {"1": "MOSI (SDIN)", "2": "GND", "3": "VDD 3.3 V", "4": "SCLK", "5": "D/C#", "6": "RES#",
+              "7": "GND", "8": "CS#", "9": "VCOMH", "10": "IREF", "11": "VDD 3.3 V", "12": "VCC (panel, high voltage)",
+              "13": "NC", "14": "NC", "15": "NC", "16": "NC", "MP": "hold-down (GND)"}}
 LIB_SYMBOLS = {"U2": ("MCU_ST_STM32F0.kicad_sym", "STM32F042K_4-6_Ux"),
                "U4": ("Interface_USB.kicad_sym", "STUSB4500QTR")}
 
