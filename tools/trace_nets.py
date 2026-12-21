@@ -30,30 +30,27 @@ def to_px(x, y):
     return int(round((x - OX) * PX + O)), int(round((y - OY) * PX + O))
 
 
-def copper_mask(img_path, bh_thr=26):
-    """Copper = lighter-green areas, split by the narrow dark isolation gaps.
+def copper_mask(img_path, lo=0.15, hi=0.4, scale=1.0):
+    """Copper islands = everything that is not an isolation gap.
 
-    Gaps are found with a black-hat filter on the green channel (narrow dark ridges, < ~0.2 mm),
-    bare laminate (wide dark areas) by a local-brightness threshold."""
+    Gaps (the dark lines between copper areas, ~0.1 mm) are found two ways: a Sato dark-ridge filter at
+    the gap's scale (sigma 4-8 px at 200 px/mm) with hysteresis, and pixels clearly darker than their
+    neighbourhood (which also catches bare laminate). Silkscreen and bare metal are never gaps.
+    `scale` = image px/mm / 200."""
+    from skimage.filters import sato, apply_hysteresis_threshold
     im = cv2.imread(img_path)
     hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV)
     G = im[..., 1].astype(np.float32)
-    bh = cv2.morphologyEx(G, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25)))
-    n = (G - cv2.GaussianBlur(G, (0, 0), 40))
-    green = (hsv[..., 0] > 35) & (hsv[..., 0] < 90) & (hsv[..., 1] > 60)
-    vals = n[green]
-    lo, hi = np.percentile(vals, 1), np.percentile(vals, 99)
-    t, _ = cv2.threshold(np.clip((vals - lo) / (hi - lo) * 255, 0, 255).astype(np.uint8), 0, 255,
-                         cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    thr = lo + t / 255 * (hi - lo)
-    # normalise the black-hat by local contrast so blurry / low-contrast photo areas still show gaps
-    sd = np.sqrt(np.maximum(cv2.GaussianBlur(G * G, (0, 0), 40) - cv2.GaussianBlur(G, (0, 0), 40) ** 2, 1))
-    bh = bh / sd * 12
-    gap = (bh > bh_thr).astype(np.uint8)
-    gap = cv2.morphologyEx(gap, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
-    cu = ((n > thr) & green & (gap == 0)).astype(np.uint8)
-    cu = cv2.morphologyEx(cu, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
-    silk = ((hsv[..., 1] < 60) & (hsv[..., 2] > 150)).astype(np.uint8)
+    r = sato(G / 255, sigmas=[4 * scale, 6 * scale, 8 * scale], black_ridges=True)
+    r /= np.percentile(r, 99.5)
+    d = G - cv2.GaussianBlur(G, (0, 0), 25 * scale)
+    k = int(round(5 * scale)) | 1
+    silk = cv2.dilate(((hsv[..., 1] < 70) & (hsv[..., 2] > 140)).astype(np.uint8), np.ones((k, k), np.uint8))
+    metal = ((hsv[..., 1] < 90) & (hsv[..., 2] > 120)) | ((hsv[..., 0] < 34) & (hsv[..., 1] > 80) & (hsv[..., 2] > 110))
+    gap = (apply_hysteresis_threshold(r, lo, hi) | (d < -12)) & (silk == 0) & (~metal)
+    kd = int(round(3 * scale)) | 1
+    gap = cv2.dilate(gap.astype(np.uint8), np.ones((kd, kd), np.uint8))
+    cu = cv2.morphologyEx((1 - gap).astype(np.uint8), cv2.MORPH_OPEN, np.ones((k, k), np.uint8))
     return im, cu, silk
 
 

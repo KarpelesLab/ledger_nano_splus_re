@@ -23,8 +23,12 @@ import numpy as np
 import cv2
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PX, O = 200.0, 220
-REACH = 17
+# Default: docs/img stitched photos (200 px/mm, origin 220). With HIRES=<dir>, use <dir>/m3_bare.jpg and
+# <dir>/m3_back.jpg: 300 px/mm sharpest-pixel mosaics built from the raw close-ups (origin 330).
+HIRES = os.environ.get("HIRES")
+SCALE = 1.5 if HIRES else 1.0
+PX, O = 200.0 * SCALE, 220 * SCALE
+REACH = int(17 * SCALE) | 1
 CACHE = os.path.join(ROOT, "tools", ".islands_cache.npz")
 
 
@@ -46,8 +50,9 @@ def nodes_and_masks():
                     nodes.append(("%s.%s" % (fp.GetReference(), pd.GetNumber()),
                                   np.array([P(o.CPoint(i)) for i in range(o.PointCount())], np.int32)))
         for i, (x, y) in enumerate(vias):
-            nodes.append(("v%d" % i, cv2.ellipse2Poly((int(x * PX + O), int(y * PX + O)), (48, 48), 0, 0, 360, 20).astype(np.int32)))
-        _, cu, _ = tn.copper_mask(os.path.join(ROOT, "docs/img", img))
+            nodes.append(("v%d" % i, cv2.ellipse2Poly((int(x * PX + O), int(y * PX + O)), (int(48 * SCALE), int(48 * SCALE)), 0, 0, 360, 20).astype(np.int32)))
+        path = os.path.join(HIRES, "m3_bare.jpg" if side == "F" else "m3_back.jpg") if HIRES else os.path.join(ROOT, "docs/img", img)
+        _, cu, _ = tn.copper_mask(path, scale=SCALE)
         nm = np.zeros(cu.shape, np.int32)
         for i, (_, p) in enumerate(nodes):
             cv2.fillPoly(nm, [p], i + 1)
@@ -132,7 +137,7 @@ def cmd_build():
                 m = (lab[y:y + h, x:x + w] == t).astype(np.uint8)
                 cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
                 for c in cs:
-                    if cv2.contourArea(c) < 200:
+                    if cv2.contourArea(c) < 200 * SCALE * SCALE:
                         continue
                     c = cv2.approxPolyDP(c, 1.5, True)[:, 0, :]
                     if len(c) >= 3:

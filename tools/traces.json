@@ -517,5 +517,60 @@
    ],
    "v22"
   ]
+ },
+ {
+  "net": "SWCLK",
+  "layer": "F",
+  "pts": [
+   "U2.24",
+   [
+    22.35,
+    6.3
+   ],
+   "v62"
+  ],
+  "note": "raw close-up 014137"
+ },
+ {
+  "net": "SWDIO",
+  "layer": "F",
+  "pts": [
+   "U2.23",
+   [
+    22.7,
+    6.95
+   ],
+   "v64"
+  ],
+  "note": "medium"
+ },
+ {
+  "net": "CC1",
+  "layer": "F",
+  "pts": [
+   "U4.1",
+   "U4.2"
+  ],
+  "note": "CC1 and CC1DB tied (dead-battery), to v95"
+ },
+ {
+  "net": "CC2",
+  "layer": "F",
+  "pts": [
+   "U4.4",
+   "U4.5"
+  ],
+  "note": "CC2 and CC2DB tied"
+ },
+ {
+  "net": "U4_VSYS_VDD",
+  "layer": "F",
+  "pts": [
+   "U4.22",
+   "U4.23",
+   "U4.24",
+   "C19.2"
+  ],
+  "note": "hi-res islands: VSYS/VREG_2V7/VDD with C19"
  }
 ]
