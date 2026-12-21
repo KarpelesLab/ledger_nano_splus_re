@@ -1297,5 +1297,89 @@
    "v11"
   ],
   "note": "raw front 014122: diagonal R7.1 -> v11"
+ },
+ {
+  "net": "SE_RST",
+  "layer": "B",
+  "pts": [
+   "TP27.1",
+   [
+    18.9,
+    12.3
+   ],
+   [
+    20.2,
+    11.0
+   ],
+   [
+    20.6,
+    10.73
+   ]
+  ],
+  "note": "medium, raw/stitched back: TP27 lane joins the RST lane"
+ },
+ {
+  "net": "Q1_P3",
+  "layer": "B",
+  "pts": [
+   "TP24.1",
+   [
+    25.8,
+    12.0
+   ],
+   "v72"
+  ],
+  "note": "medium, raw/stitched back"
+ },
+ {
+  "net": "TP25_NET",
+  "layer": "B",
+  "pts": [
+   "TP25.1",
+   "v117"
+  ],
+  "note": "via in pad"
+ },
+ {
+  "net": "TP25_NET",
+  "layer": "F",
+  "pts": [
+   "v117",
+   "v68"
+  ],
+  "note": "front island v117-v68"
+ },
+ {
+  "net": "SE_D4",
+  "layer": "B",
+  "pts": [
+   "J1.4",
+   [
+    2.2,
+    5.95
+   ],
+   [
+    2.5,
+    6.1
+   ],
+   [
+    3.05,
+    6.7
+   ],
+   [
+    3.05,
+    8.7
+   ],
+   [
+    3.6,
+    9.05
+   ],
+   [
+    4.3,
+    8.6
+   ],
+   "v9"
+  ],
+  "note": "medium: J1.4 (SCLK on the Nano X pinout) lane -> v9 -> front -> v19 -> SE D4"
  }
 ]
