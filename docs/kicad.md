@@ -14,7 +14,7 @@ or stop using the script and edit in KiCad.
 | Photos | Front (populated), back, and front with parts removed, stitched at 200 px/mm in one board frame (`docs/img/stitched_*.jpg`), embedded as locked underlays on **User.1** (front), **User.2** (back), **User.3** (front, bare). |
 | Parts | All 82 placed from measured pad centres (±0.05 mm): U1 SE, U2 MCU, U3, U4, U5, Q1, L1, D1–D6, 27 R/C, J1 (back), J2, SW1/SW2, TP1–TP30 (back), H1, FID1. |
 | Vias | 120 through vias (0.5/0.25 mm), every one seen on both sides. Back registered to front on the vias (68 matched, 0.03 mm RMS). Includes the via-in-pad holes in TP6/7/10/12/23/25/26 and the thermal vias under U2/U4. |
-| Nets | **Partial.** Only connections read with confidence off the photos are entered (`tools/nets.json`): the SE's VCC/A3/A4/C1/D2, MCU decoupling/NRST/BOOT0, SW2, part of U3. Everything else is unassigned. GND pour on both layers. No tracks yet. |
+| Nets | **Partial.** Only connections read with confidence off the photos are entered (`tools/nets_manual.json`, copied to `tools/nets.json`): the SE's VCC/A3/A4/C1/D2, MCU decoupling/NRST/BOOT0, SW2, part of U3. Everything else is unassigned. GND pour on both layers. No tracks yet. |
 
 Overlay check (red = KiCad pads, cyan = vias, magenta = outline):
 [front, bare](img/kicad_overlay_front_bare.jpg) · [back](img/kicad_overlay_back.jpg)
@@ -53,9 +53,29 @@ Custom ones in `kicad/ledger_nano_splus.pretty`, all measured on the bare board:
 | `tools/export_scene.py` | Export `kicad/scene.js` + `kicad/photo_*.jpg` for the 3D viewer `kicad/viewer3d.html` (same viewer as the Nano S). |
 | `tools/crop.py` | Annotated crop of either side for hand tracing: `crop.py out.jpg x0 y0 x1 y1 F|B [scale]` (board mm). Labels every pad and via. |
 | `tools/annotate.py` | Same, tiled over the whole board. |
-| `tools/trace_nets.py` | Automatic copper segmentation and net extraction → `tools/nets_auto.json`, `docs/img/trace_*.jpg`. **Not reliable** (≈70 % right: thin traces near the QFNs drop out, low-contrast areas merge into the pour). Use only as a hint. |
+| `tools/trace_nets.py` | Automatic copper segmentation and net extraction → `tools/nets_auto.json`, `docs/img/trace_*.jpg`. **Not reliable**; a hint only. |
+| `tools/strokes_to_tracks.py` | Hand-drawn trace layers → `tools/tracks.json` + `tools/nets.json` (see *Adding the traces*). |
 | `tools/overlay_check.py` | Dump pad/via geometry to draw the overlay check images. |
 | `tools/align/` | One-off photo registration and stitching scripts. |
+
+## Adding the traces
+
+Automatic extraction from the photos was tried and is not reliable enough to enter as copper
+(`tools/trace_nets.py`, kept only as a hint): at 0.4 mm pitch it either misses the pad-to-trace joints
+or leaks between neighbouring pads. Traces are added the same way as on the Nano S, by drawing them:
+
+1. Open `docs/img/stitched_front_bare.jpg` (front, bare) or `docs/img/stitched_back.jpg` (back, already
+   flipped to the front view) in GIMP. Both are 200 px/mm, board corner at pixel (220, 220).
+2. Add a transparent layer and paint each trace in pure red, about the copper's width, running into
+   the pads and vias it connects. Leave a gap where traces only pass near each other.
+3. Export just that layer, at the photo's size, as `pics/trace_front.png` / `pics/trace_back.png`
+   (keep the `.xcf` too).
+4. Run `tools/strokes_to_tracks.py` (writes `tools/tracks.json` and `tools/nets.json`), then
+   `tools/gen_kicad.py` and `tools/export_scene.py`.
+
+`tools/crop.py out.jpg x0 y0 x1 y1 F|B [scale]` gives a labelled crop (pad and via names) to check a
+region while drawing. With `GAPDIR=<dir>` containing `gap_F.png` / `gap_B.png` it also overlays the
+detected isolation gaps. Hand-checked nets that need no drawing go in `tools/nets_manual.json`.
 
 ## Next steps
 

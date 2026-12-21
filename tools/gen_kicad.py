@@ -161,6 +161,7 @@ VIAS = [(0.44, 0.762), (0.512, 9.786), (0.524, 11.798), (0.838, 7.678), (1.06, 1
 NETS = {}            # filled from tools/nets.json
 NETS_FILE = os.path.join(ROOT, "tools", "nets.json")
 COPPER_FILE = os.path.join(ROOT, "tools", "copper.json")
+TRACKS_FILE = os.path.join(ROOT, "tools", "tracks.json")
 
 
 # --------------------------------------------------------------------------
@@ -568,6 +569,10 @@ def build_pcb(sym_uuids, with_copper=True):
     for v in copper.get("vias", []):
         if v.get("net"):
             allnets.add(v["net"])
+    tracks = json.load(open(TRACKS_FILE)) if (with_copper and os.path.exists(TRACKS_FILE)) else []
+    for t in tracks:
+        if t.get("net"):
+            allnets.add(t["net"])
     for n in sorted(allnets):
         ni = pcbnew.NETINFO_ITEM(board, n)
         board.Add(ni)
@@ -605,6 +610,16 @@ def build_pcb(sym_uuids, with_copper=True):
         if n:
             v.SetNet(nets[n])
         board.Add(v)
+
+    # Tracks converted from the hand-drawn trace layers (tools/strokes_to_tracks.py)
+    for t in tracks:
+        for a, b in zip(t["pts"][:-1], t["pts"][1:]):
+            tr = pcbnew.PCB_TRACK(board)
+            tr.SetStart(V(OX + a[0], OY + a[1])); tr.SetEnd(V(OX + b[0], OY + b[1]))
+            tr.SetWidth(mm(t.get("w", 0.15))); tr.SetLayer(pcbnew.F_Cu if t["layer"] == "F" else pcbnew.B_Cu)
+            if t.get("net"):
+                tr.SetNet(nets[t["net"]])
+            board.Add(tr)
 
     # Copper traced from the photos: one filled polygon per copper island (non-GND nets)
     for c in copper.get("polys", []):

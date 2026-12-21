@@ -5,12 +5,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = sys.argv[1]; x0, y0, x1, y1 = map(float, sys.argv[2:6]); sides = sys.argv[6] if len(sys.argv) > 6 else "FB"
 sc = float(sys.argv[7]) if len(sys.argv) > 7 else 1.0
 b = pcbnew.LoadBoard(os.path.join(ROOT, "kicad/ledger_nano_splus.kicad_pcb"))
-vias = [t for t in b.GetTracks() if isinstance(t, pcbnew.PCB_VIA)]
+import re
+_src = open(os.path.join(ROOT, "tools/gen_kicad.py")).read()
+_blk = _src[_src.index("VIAS = ["):_src.index("NETS = {}")]
+VIAS = [tuple(map(float, m)) for m in re.findall(r"\(([\d.]+), ([\d.]+)\)", _blk)]   # same order as route_tracks.py
 tiles = []
 for side in sides:
     im = cv2.imread(os.path.join(ROOT, "docs/img", "stitched_front_bare.jpg" if side == "F" else "stitched_back.jpg"))
     X0, Y0, X1, Y1 = [int(v * 200 + 220) for v in (x0, y0, x1, y1)]
-    c = cv2.resize(im[Y0:Y1, X0:X1], None, fx=sc, fy=sc, interpolation=cv2.INTER_CUBIC)
+    c = im[Y0:Y1, X0:X1].copy()
+    gp = os.environ.get("GAPDIR")
+    if gp and os.path.exists(os.path.join(gp, "gap_%s.png" % side)):
+        g = cv2.imread(os.path.join(gp, "gap_%s.png" % side), 0)[Y0:Y1, X0:X1] > 0
+        c[g] = (c[g] * 0.25 + np.array([255, 0, 255]) * 0.75).astype(np.uint8)
+    c = cv2.resize(c, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA)
     P = lambda x, y: (int(((pcbnew.ToMM(x) - 100) * 200 + 220 - X0) * sc), int(((pcbnew.ToMM(y) - 100) * 200 + 220 - Y0) * sc))
     layer = pcbnew.F_Cu if side == "F" else pcbnew.B_Cu
     for fp in b.GetFootprints():
@@ -20,8 +28,8 @@ for side in sides:
             if not (0 <= x < c.shape[1] and 0 <= y < c.shape[0]): continue
             t = fp.GetReference() + "." + pd.GetNumber()
             cv2.putText(c, t, (x - 7 * len(t), y + 5), 0, 0.5, (0, 0, 0), 4); cv2.putText(c, t, (x - 7 * len(t), y + 5), 0, 0.5, (0, 255, 255), 1)
-    for i, v in enumerate(vias):
-        x, y = P(v.GetPosition().x, v.GetPosition().y)
+    for i, (vx, vy) in enumerate(VIAS):
+        x, y = P(pcbnew.FromMM(vx + 100), pcbnew.FromMM(vy + 100))
         if 0 <= x < c.shape[1] and 0 <= y < c.shape[0]:
             cv2.putText(c, "v%d" % i, (x + 10, y - 10), 0, 0.5, (0, 0, 0), 4); cv2.putText(c, "v%d" % i, (x + 10, y - 10), 0, 0.5, (255, 120, 255), 1)
     cv2.putText(c, side, (10, 30), 0, 1, (255, 255, 255), 2)
