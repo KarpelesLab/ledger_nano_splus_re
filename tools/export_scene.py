@@ -115,7 +115,7 @@ NETS = {
     "CC2": "USB-C CC2: STUSB4500 pins 4/5 -> v96 -> ESD diode D4 and back test pad TP21 -> diagonal back lane -> USB-C back pin B2.",
     "VBUS_IN": "USB-C VBUS at the connector: back pin B6 -> v102 -> TVS D1, C17, TP15 (v97) -> back lane -> v75 -> R15 (STUSB4500 VBUS_VS_DISCH sense) and Q1 source (pin 2), R12 (gate pull-up).",
     "Q1_GATE": "Gate of the PMOS VBUS switch Q1 (pin 1): R12 to VBUS_IN (off by default), R14 to STUSB4500 VBUS_EN_SNK (pulls the gate low once a contract is in place); front v72 -> back -> v76 -> R14.1.",
-    "VBUS": "VBUS as used on the board: LDO U5 (VIN/EN, TP16), boost U3 VIN/L1.2/C10/D6, STUSB4500 DISCH (R13) and VBUS_VS_DISCH (R15). Fed from VBUS_IN through the PMOS switch Q1 (drain, pin 3 - its copper is hidden, inferred).",
+    "VBUS": "VBUS as used on the board: LDO U5 (VIN/EN, TP16), boost U3 VIN/L1.2/C10/D6, STUSB4500 DISCH (R13) and VBUS_VS_DISCH (R15). Fed from VBUS_IN through the PMOS switch Q1: drain (pin 3) -> lane under the R15/R14 silk -> C20.2 (LDO input cap) -> U5.1.",
     "VCC_PANEL": "Display panel supply: U3 boost output (pin 5, D6 cathode, C12) and R8.1 (top of the feedback divider) -> v3 -> J1 pin 12 (VCC on the Nano X pinout). Pin 5 to R8.1 is inferred (hidden under U3).",
     "DISP_VDD": "Display logic VDD: J1 pins 3 and 11 tied by a back lane on the inner side of the connector; C16 decoupling; inferred via-in-pad v120 to R16.1 (RES# pull-up) and the inner supply.",
     "DISP_DC": "Display D/C#: J1 pin 5 -> back lane along y=3.85 -> TP11 -> v24 -> inner layer -> SE ball C2 (ball pairing inferred).",

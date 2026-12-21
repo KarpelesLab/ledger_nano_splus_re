@@ -78,8 +78,9 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 - **VBUS** also reaches L1.2 (front lane under the SW2 label → v44), U5 EN (TP16) and R13 (DISCH resistor, via v85 → v81).
 - **Q1 = PMOS VBUS load switch** (textbook STUSB4500 sink): source (pin 2) = **VBUS_IN** (R15.1 → v75 → Q1.2 on the
   front, v75 → back lane along y≈9.1 → v97/TP15/C17/D1 → v102 → USB-C back pin B6); gate (pin 1) ← v72 ← v76 ← R14 ←
-  VBUS_EN_SNK, R12 gate-to-source pull-up; drain (pin 3) = the board's VBUS (LDO, boost, R13), its copper hidden
-  (inferred).
+  VBUS_EN_SNK, R12 gate-to-source pull-up; drain (pin 3) = the board's VBUS: lane up under the R15/R14 silk, then
+  diagonally into **C20.2** (C20 = LDO input cap, C20.1 = GND) right under U5.1 (VIN); from there VBUS reaches U5.3 (EN),
+  v81 → R13, TP16 → v44 → L1.2 and the boost input.
 
 - **Display (J1, Hirose BM20)** — every J1 lane read on the back (raw close-ups 014159/014204, 400–550 px/mm,
   binarized); the lanes are nested so they cannot cross, and all functions match the Nano X pinout:

@@ -1820,19 +1820,6 @@
   "net": "+3V0",
   "layer": "F",
   "pts": [
-   "U5.5",
-   [
-    24.95,
-    5.35
-   ],
-   "C20.1"
-  ],
-  "note": "front: U5.5 copper runs down under the silk bar to C20.1 (LDO output cap)"
- },
- {
-  "net": "+3V0",
-  "layer": "F",
-  "pts": [
    "U2.5",
    [
     16.95,
@@ -2842,5 +2829,55 @@
    "R12.2"
   ],
   "note": "raw front 014137: narrow neck from Q1.2 down to R12.2 (medium) - R12 = gate-source pull-up of the PMOS switch"
+ },
+ {
+  "net": "VBUS",
+  "layer": "F",
+  "w": 0.25,
+  "pts": [
+   "Q1.3",
+   [
+    25.15,
+    8.9
+   ],
+   [
+    25.3,
+    7.45
+   ],
+   [
+    25.95,
+    6.65
+   ],
+   [
+    26.45,
+    6.55
+   ],
+   "C20.2"
+  ],
+  "note": "hi-res front (300 px/mm binarized): Q1 drain lane up under the R15/R14 silk, then the diagonal lane ending on the lower-left corner of C20.2; C20.2 is cut off from the GND pour on its right"
+ },
+ {
+  "net": "VBUS",
+  "layer": "F",
+  "w": 0.25,
+  "pts": [
+   "C20.2",
+   [
+    26.7,
+    5.2
+   ],
+   "U5.1"
+  ],
+  "note": "C20 = LDO input cap: C20.2 sits right under U5.1 (VIN); the joint is under the silk bar (medium)"
+ },
+ {
+  "net": "+3V0",
+  "layer": "F",
+  "w": 0.15,
+  "pts": [
+   "v47",
+   "v50"
+  ],
+  "note": "front (stitched 160 px/mm): v47 and v50 sit in the same copper band below the U2 label (C7.2 -> R2.1 rail)"
  }
 ]
