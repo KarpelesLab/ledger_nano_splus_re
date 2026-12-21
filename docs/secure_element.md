@@ -48,6 +48,8 @@ Dutch NSCIB scheme at **EAL6 augmented with ALC_FLR.1** and claiming conformance
 - CPU: **2 × Arm Cortex-M35P in lockstep**, 70 or 75 MHz, Thumb-2. Each has an Armv8-M MPU with up to 16 regions.
 - **LPU** (Library Protection Unit): isolates protected code such as a library from the rest. It may be reserved by ST for its own libraries.
 - Memory: **64 KB user RAM**, up to **1534 KB user Flash (NVM)**, ST ROM and System ROM, an OST ROM for test, and a Flash read cache.
+  - **Part-number convention:** the suffix gives the maximum Flash size, as on the older ST31H**320** (320 KB, Nano S). **ST33K1M5** = **1.5 MB** class, i.e. the 1534 KB maximum above. The NVM actually enabled on Ledger's part depends on its Admin configuration **[TBD]**.
+  - User note: on the ST33K this memory starts at **0x00800000** **[TBD]** confirm which region (Flash/NVM base) this address refers to.
 - Crypto:
   - AES-128/192/256 accelerator (ECB, CBC)
   - 3-key Triple-DES accelerator "EDES+" (ECB, CBC)
