@@ -84,7 +84,7 @@ part("U1", PRJ + ":ST_WLCSP-24_4x6_P0.4mm", "ST33K1M5 (K460)", (9.985, 11.38), 0
      note="Secure element. A1 = top-right ball (silk dot); marking upside-down in this view.")
 part("U2", "Package_DFN_QFN:UFQFPN-32-1EP_5x5mm_P0.5mm_EP3.5x3.5mm", "STM32F042K6U6", (19.907, 8.291), 0,
      sym="MCU_ST_STM32F0:STM32F042K6Ux", note="Main MCU. Marking F042K6 6Q23N 1693 CHN 821 A.")
-part("U3", PRJ + ":SOT-23-6_Wide2.77mm", "LTAEB (SOT-23-6)", (3.21, 4.98), 270, sym=PRJ + ":SOT23-6_Generic",
+part("U3", PRJ + ":SOT-23-6_Wide2.77mm", "LT3461 (LTAEB)", (3.21, 4.98), 270, sym=PRJ + ":SOT23-6_Generic",
      note="Marking LTAEB. Pin 1 top-right (silk dot, text upside down). Function TBD (L1/D6/C12 next to it: boost?).")
 part("U4", "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm", "STUSB4500L", (30.032, 7.634), 180,
      sym="Interface_USB:STUSB4500QTR", note="USB-C PD sink controller (marking 4500L, ST logo). Pin 1 bottom-right.")

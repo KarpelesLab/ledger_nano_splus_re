@@ -27,7 +27,7 @@ Overlay check (red = KiCad pads, cyan = vias, magenta = outline):
 | U2 | `F042K6 6Q23N 1693 CHN 821 A`, ST | UFQFPN-32 5×5 | **STM32F042K6U6**, same MCU as the Nano S. Pin 1 top-left. EP has 3×3 vias. |
 | U4 | `4500L`, ST | QFN-24 4×4 | **STUSB4500L** USB-C sink controller (assumed from the marking; the `L` variant lacks the NVM). Pin 1 bottom-right. |
 | U5 | `AD30` | SOT-23-5 | Same marking as the Nano S 3.0 V LDO. Pin 1 bottom-right. |
-| U3 | `LTAEB` | SOT-23-6 | Unknown. Sits with L1 (power inductor), D6 and C10/C12/C13: probably the display boost or a buck converter **[TBD]**. |
+| U3 | `LTAEB` | TSOT-23-6 | **Analog Devices (Linear) LT3461ES6** step-up converter with integrated Schottky ([datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/3461afa.pdf), marking LTAEB). Pins 1 SW, 2 GND, 3 FB, 4 SHDN, 5 VOUT, 6 VIN — matches the traced nets (SHDN tied to VIN, FB from R8/R10, VOUT = panel VCC). Display VCC boost. |
 | Q1 | — | SOT-23 | Transistor/MOSFET, next to R12, C18 and U4. |
 | L1 | `N` | ~4.4 × 4.4 mm shielded | Power inductor for U3. |
 | J1 | — | Hirose BM20B(0.8)-16DS-0.4V(51) receptacle (back) | Display connector, the same part as on the Nano X. Footprint (Hirose land pattern), 3D model and pin names ported from [`ledger_nano_x_pads`](../../ledger_nano_x_pads/DISPLAY.md): 1 MOSI, 2 GND, 3 VDD, 4 SCLK, 5 D/C#, 6 RES#, 7 GND, 8 CS#, 9 VCOMH, 10 IREF, 11 VDD, 12 VCC, 13–16 NC. Pin 2 in the GND pour and pin 1 running toward the SE agree with it; the rest is not yet verified on the S+. |

@@ -34,7 +34,7 @@ secure element, which the Nano S+, Flex and Stax all share.
 
 - **Main board:** reconstructed in KiCad from photos: outline, all 82 parts placed (±0.05 mm), 120 vias,
   photo underlays. Main chips: STM32F042K6 (MCU, as on the Nano S), STUSB4500L (USB-C sink controller),
-  ST33K1M5 (SE), AD30 LDO, an unidentified SOT-23-6 `LTAEB` regulator with its inductor. All outer-layer
+  ST33K1M5 (SE), AD30 LDO, an LT3461 boost converter (marking `LTAEB`) for the display's panel supply. All outer-layer
   traces are entered; SE balls C2–C5 are not wired; four signals continue on an inner layer through dead-end vias. See [docs/kicad.md](docs/kicad.md).
 
 ![3D render](docs/img/render_iso.png)

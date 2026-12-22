@@ -40,7 +40,7 @@ PARTS = {
                notes="Main (non-secure) MCU, as on the Nano S: USB, display, buttons. Marked F042K6 / 6Q23N 1693 / "
                      "CHN 821 A. BOOT0 (pin 31) is tied to the exposed pad (GND).",
                marking="F042K6\n6Q23N 1693\nCHN 821 A", mark_box=[3.9, 2.4, -90]),
-    "U3": dict(title="Regulator (marked LTAEB)", package="SOT-23-6",
+    "U3": dict(title="LT3461 boost converter (marked LTAEB): 1 SW, 2 GND, 3 FB, 4 SHDN, 5 VOUT, 6 VIN; display panel VCC", package="SOT-23-6",
                notes="Not identified yet. Pin 1 drives the power inductor L1; pin 5 goes to D6 and C12. Probably the "
                      "display supply (boost) or a buck converter.",
                marking="LTAEB", mark_box=[2.4, 0.8, 180]),
@@ -89,7 +89,7 @@ for b in ("C2", "C3", "C4", "C5"):
     SE[b] = b + " (not wired)"
 for b in ("A3", "A4", "D2", "D3", "D4", "D5"):
     SE[b] = b + " (signal)"
-PIN_NAMES = {"U1": SE, "J1": {"1": "MOSI (SDIN)", "2": "GND", "3": "VDD 3.3 V", "4": "SCLK", "5": "D/C#", "6": "RES#",
+PIN_NAMES = {"U3": {"1": "SW", "2": "GND", "3": "FB", "4": "SHDN", "5": "VOUT", "6": "VIN"}, "U1": SE, "J1": {"1": "MOSI (SDIN)", "2": "GND", "3": "VDD 3.3 V", "4": "SCLK", "5": "D/C#", "6": "RES#",
               "7": "GND", "8": "CS#", "9": "VCOMH", "10": "IREF", "11": "VDD 3.3 V", "12": "VCC (panel, high voltage)",
               "13": "NC", "14": "NC", "15": "NC", "16": "NC", "MP": "hold-down (GND)"}}
 LIB_SYMBOLS = {"U2": ("MCU_ST_STM32F0.kicad_sym", "STM32F042K_4-6_Ux"),
