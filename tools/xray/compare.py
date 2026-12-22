@@ -1,5 +1,6 @@
 import cv2,numpy as np,json,sys
-S='/tmp/claude-1000/-home-magicaltux-projects-ledger-nano-splus-re/c101ceec-bfac-46f1-a887-206d215ee325/scratchpad/'
+import os
+S=os.path.join(os.path.dirname(os.path.abspath(__file__)), '')  # put m3_bare.jpg / m3_back.jpg here
 P,O=300,330; ppm=30.0; W,H=int(44.75*ppm),int(14.23*ppm)
 T=np.array([[ppm/P,0,-O*ppm/P],[0,ppm/P,-O*ppm/P]],np.float32)
 def cu(f):
@@ -13,7 +14,7 @@ def cu(f):
 fm,fs=cu('m3_bare.jpg'); bm,bs=cu('m3_back.jpg')
 union=np.maximum(fm,bm)>0.5; unk=(fs>0.3)|(bs>0.3)
 for k in ('001','002'):
-    M=np.array(json.load(open(S+'xreg.json'))[k])
+    M=np.array(json.load(open(S+'xray_board_affine.json'))[k])
     A=np.array([[M[0,0],M[1,0],M[2,0]],[M[0,1],M[1,1],M[2,1]],[0,0,1]])
     x=cv2.imread('pics/202612220220940001_20261222%s.png'%k,0).astype(np.float32)
     xr=cv2.warpPerspective(x,A@np.diag([1/ppm,1/ppm,1]),(W,H),flags=cv2.INTER_LINEAR+cv2.WARP_INVERSE_MAP,borderValue=-1)
