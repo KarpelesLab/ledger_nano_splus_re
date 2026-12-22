@@ -80,7 +80,7 @@ for i in range(1, 6):
 TESTPADS = {"TP21": "CC2 (via v96)", "TP29": "USB D+ (PA12)", "TP30": "USB D- (PA11), to USB-C back pin B4", "TP20": "CC1 (STUSB4500 pins 1/2, via v95)", "TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
             "TP28": "MCU NRST (pin 4), on C3 (confirmed by the owner)",
             "TP11": "Display D/C# (J1.5), via v24 to an inner layer", "TP22": "Display VCOMH (J1.9, C14)",
-            "TP14": "Display MOSI (J1.1)", "TP9": "C13 (via v7)"}
+            "TP14": "Display MOSI (J1.1)", "TP9": "Display panel VCC (C13, via v7)"}
 
 # SE ball names (top view, A1 = silk-dot corner), from docs/secure_element.md
 SE = {b: "GND" for b in ("A1", "A2", "A5", "A6", "B2", "B3", "B4", "B5", "B6", "C6", "D6", "D1")}
@@ -124,7 +124,6 @@ NETS = {
     "DISP_VDD": "Display logic VDD: J1 pins 3 and 11 tied by a back lane on the inner side of the connector; C16 decoupling; inferred via-in-pad v120 to R16.1 (RES# pull-up) and the inner supply.",
     "DISP_DC": "Display D/C#: J1 pin 5 -> back lane along y=3.85 -> TP11 -> v24 -> inner layer (destination not visible; SE C2-C5 are not wired).",
     "DISP_VCOMH": "Display VCOMH: J1 pin 9 -> C14 top pad (VCOMH capacitor, other pad to the ground pour) -> test pad TP22.",
-    "TP9_C13": "Test pad TP9 -> v7 -> front capacitor C13 (other pad GND): function not identified.",
     "TP10": "Test pad TP10 -> v113 -> inner layer (destination not visible).",
     "DISP_MOSI": "Display MOSI: J1 pin 1 -> TP14 -> v32 -> v37 -> TP8 -> v38 -> inner layer (destination not visible).",
     "SWDIO": "SWD data: MCU PA13 -> v64 -> back -> v68 -> v117 -> test pad TP25.",
@@ -278,6 +277,8 @@ def main():
                     "shape": "circle" if shape == pcbnew.PAD_SHAPE_CIRCLE else "oval" if shape == pcbnew.PAD_SHAPE_OVAL else "rect"}
             if pad.HasHole():
                 item["both"] = True
+                d = pad.GetDrillSize()
+                item["drill"] = [round(mm(d.x), 3), round(mm(d.y), 3)]
             key = "%s.%s" % (ref, pad.GetNumber())
             if key in NC["nc"]:
                 item["nc"] = "no copper leaves this pad: probably not connected"

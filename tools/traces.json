@@ -606,12 +606,17 @@
   "pts": [
    "TP1.1",
    [
-    22.0,
-    2.2
+    22.85,
+    2.45
+   ],
+   [
+    21.5,
+    1.55
    ],
    "v59"
   ],
-  "note": "back photo"
+  "note": "raw back 014214 (300 px/mm, components): thin neck from TP1 upper-left to v59",
+  "w": 0.1
  },
  {
   "net": "BTN_RIGHT",
@@ -650,16 +655,44 @@
   "pts": [
    "TP16.1",
    [
-    24.4,
-    3.6
+    25.2,
+    2.97
    ],
    [
-    17.0,
-    3.6
+    24.07,
+    4.1
+   ],
+   [
+    22.3,
+    4.1
+   ],
+   [
+    22.1,
+    3.85
+   ],
+   [
+    22.1,
+    2.9
+   ],
+   [
+    21.65,
+    2.4
+   ],
+   [
+    17.3,
+    2.38
+   ],
+   [
+    16.85,
+    2.85
+   ],
+   [
+    16.85,
+    3.45
    ],
    "v44"
   ],
-  "note": "back photo"
+  "note": "raw back 014214/014210 (components): TP16 neck down-left, along y=4.1 under TP1, up x=22.1, left along y=2.38, down into v44"
  },
  {
   "net": "CC2",
@@ -910,19 +943,19 @@
    "v89",
    [
     30.0,
-    1.7
+    1.8
    ],
    [
-    24.4,
-    1.7
+    24.75,
+    1.78
    ],
    [
-    23.6,
-    2.5
+    23.75,
+    2.45
    ],
    "TP1.1"
   ],
-  "note": "raw back 014214"
+  "note": "raw back 014214: lane along y=1.8, under the TP16 silk, thin neck into TP1 upper-right"
  },
  {
   "net": "VCC_PANEL",
@@ -980,7 +1013,7 @@
   "note": "raw back close-up 014159/014204 (J1 lanes): long diagonal TP14 -> v32, clear"
  },
  {
-  "net": "TP9_C13",
+  "net": "VCC_PANEL",
   "layer": "B",
   "pts": [
    "TP9.1",
@@ -1100,26 +1133,19 @@
   "net": "BTN_RIGHT",
   "layer": "B",
   "pts": [
-   "TP1.1",
+   "v59",
    [
-    22.5,
-    2.1
-   ],
-   [
-    17.5,
-    2.0
-   ],
-   [
-    16.3,
-    2.9
+    17.15,
+    1.53
    ],
    [
     14.3,
-    4.5
+    4.45
    ],
    "v119"
   ],
-  "note": "raw back 014210/014204: TP1 lane down-left to a mask-covered via; nothing on the front -> inner layer to the SE"
+  "note": "raw back 014210 (200 px/mm binarized): v59 lane left along y=1.53 then diagonal down-left to v119 (does not start at TP1)",
+  "w": 0.15
  },
  {
   "net": "SWDIO",
@@ -2413,7 +2439,7 @@
   "note": "stub (gaps.py): 0.01 mm segmentation gap between Polygon and Pad 1 of R12, continuous copper on the photo"
  },
  {
-  "net": "TP9_C13",
+  "net": "VCC_PANEL",
   "layer": "F",
   "w": 0.1,
   "pts": [
@@ -2812,5 +2838,71 @@
    "v50"
   ],
   "note": "front (stitched 160 px/mm): v47 and v50 sit in the same copper band below the U2 label (C7.2 -> R2.1 rail)"
+ },
+ {
+  "net": "VCC_PANEL",
+  "layer": "F",
+  "w": 0.25,
+  "pts": [
+   "C12.2",
+   [
+    3.25,
+    10.2
+   ],
+   "C13.2"
+  ],
+  "note": "front (owner, photos): C12.2 and C13.2 joined - C13 is a second panel-VCC output cap, TP9 (via v7) its test pad"
+ },
+ {
+  "net": "GND",
+  "layer": "F",
+  "w": 0.25,
+  "pts": [
+   "U3.2",
+   [
+    3.21,
+    2.8
+   ]
+  ],
+  "note": "thermal-relief spoke (owner: U3 pin 2 has heat relief, not a solid flood)"
+ },
+ {
+  "net": "GND",
+  "layer": "F",
+  "w": 0.25,
+  "pts": [
+   "U3.2",
+   [
+    3.21,
+    4.4
+   ]
+  ],
+  "note": "thermal-relief spoke"
+ },
+ {
+  "net": "VBUS",
+  "layer": "F",
+  "w": 0.15,
+  "pts": [
+   "U3.4",
+   [
+    2.1,
+    5.3
+   ],
+   [
+    2.35,
+    4.92
+   ],
+   [
+    4.05,
+    4.92
+   ],
+   [
+    4.3,
+    5.3
+   ],
+   "U3.6"
+  ],
+  "note": "raw front 014122 (300 px/mm): lane under the U3 body at y=4.92, bending down at both ends to pins 4 and 6"
  }
 ]

@@ -126,8 +126,27 @@ const zOf = (side, lift) => side === 'front' ? top + lift : -top - lift;
 
 // ---- board ----
 const shapeOf = pts => new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+// rounded rectangle w x h (corner radius r) centred on 0, as a point list; circle = r = w/2, oval/slot = r = min/2
+function rrPts(w, h, r, n = 8) {
+  r = Math.min(r, w / 2, h / 2);
+  const pts = [], cs = [[w / 2 - r, h / 2 - r, 0], [-w / 2 + r, h / 2 - r, 1], [-w / 2 + r, -h / 2 + r, 2], [w / 2 - r, -h / 2 + r, 3]];
+  for (const [cx, cy, q] of cs)
+    for (let i = 0; i <= n; i++) {
+      const a = (q + i / n) * Math.PI / 2;
+      pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+    }
+  return pts;
+}
+const rot2 = (pts, deg, ox = 0, oy = 0) => {
+  const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  return pts.map(([x, y]) => [ox + x * c - y * s, oy + x * s + y * c]);
+};
+const drillPts = p => rrPts(p.drill[0], p.drill[1], Math.min(p.drill[0], p.drill[1]) / 2, 12);
+// drilled holes through the board (plated pads and non-plated holes), in board coordinates
+const HOLES = S.pads.filter(p => p.drill).map(p => rot2(drillPts(p), p.rot, p.at[0], p.at[1]));
+const withHoles = sh => { for (const h of HOLES) sh.holes.push(new THREE.Path(h.slice().reverse().map(([x, y]) => new THREE.Vector2(x, y)))); return sh; };
 {
-  const g = new THREE.ExtrudeGeometry(shapeOf(S.outline), { depth: T, bevelEnabled: false });
+  const g = new THREE.ExtrudeGeometry(withHoles(shapeOf(S.outline)), { depth: T, bevelEnabled: false });
   const m = new THREE.Mesh(g, M.board);
   m.position.z = -top;
   root.add(m);
@@ -136,7 +155,7 @@ const shapeOf = pts => new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, 
 // ---- photos, laid on both faces (the back photo is already mirrored to the front view, as KiCad shows it) ----
 for (const side of ['front', 'back']) {
   if (!S.photos?.[side]) continue;
-  const g = new THREE.ShapeGeometry(shapeOf(S.outline));
+  const g = new THREE.ShapeGeometry(withHoles(shapeOf(S.outline)));
   const pos = g.attributes.position, uv = g.attributes.uv;
   for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) - minX) / boardW, (pos.getY(i) - minY) / boardH);
   const tex = new THREE.TextureLoader().load(S.photos[side]);
@@ -184,15 +203,25 @@ for (const v of S.vias) {
   register(m, { kind: 'via', net: v.net });
 }
 for (const p of S.pads) {
+  if (p.drill && p.drill[0] >= p.w - 1e-3 && p.drill[1] >= p.h - 1e-3) continue;   // non-plated hole: nothing but the hole
   // through-hole pads show on both faces
   for (const side of p.both ? ['front', 'back'] : [p.side]) {
-    const g = p.shape === 'circle' ? new THREE.CircleGeometry(p.w / 2, 24)
-      : p.shape === 'oval' ? stadium(Math.max(p.w, p.h) - Math.min(p.w, p.h), Math.min(p.w, p.h))
-      : new THREE.PlaneGeometry(p.w, p.h);
+    let g, extra = 0;
+    if (p.drill) {                 // annular pad: outline minus the drilled hole, in the pad's own frame
+      const r = p.shape === 'circle' ? p.w / 2 : p.shape === 'oval' ? Math.min(p.w, p.h) / 2 : 0;
+      const sh = shapeOf(rrPts(p.w, p.h, r, 12));
+      sh.holes.push(new THREE.Path(drillPts(p).reverse().map(([x, y]) => new THREE.Vector2(x, y))));
+      g = new THREE.ShapeGeometry(sh);
+    } else {
+      g = p.shape === 'circle' ? new THREE.CircleGeometry(p.w / 2, 24)
+        : p.shape === 'oval' ? stadium(Math.max(p.w, p.h) - Math.min(p.w, p.h), Math.min(p.w, p.h))
+        : new THREE.PlaneGeometry(p.w, p.h);
+      extra = p.shape === 'oval' && p.h > p.w ? Math.PI / 2 : 0;
+    }
     const m = new THREE.Mesh(g, M.pad);
     m.position.set(p.at[0], p.at[1], zOf(side, .012));
     // KiCad pad angles turn counter-clockwise in its y-down view, so the same way here with y up
-    m.rotation.z = p.rot * Math.PI / 180 + (p.shape === 'oval' && p.h > p.w ? Math.PI / 2 : 0);
+    m.rotation.z = p.rot * Math.PI / 180 + extra;
     groups.pads.add(m);
     register(m, { kind: 'pad', net: p.net, ref: p.ref, num: p.num, pin: p.pin, testpad: p.testpad, nc: p.nc, side });
   }

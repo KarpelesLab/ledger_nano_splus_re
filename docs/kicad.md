@@ -101,16 +101,17 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 - **USB-C / STUSB4500L**: VBUS (back pins B2/B3, then an inner layer: U5.1/U5.3, L1.2, R13, R15 are VBUS by function), shell GND, CC1+CC1DB tied (→ v95), CC2+CC2DB tied,
   VSYS/VREG_2V7/VDD + C19, DISCH → R13, VBUS_EN_SNK → TP19, I²C SDA → TP5 and SCL → TP4 (likely), VBUS_VS_DISCH → R15,
   ESD diodes D2/D3/D5 on pads 10/12/17 with common cathodes.
-- **U3 regulator (display boost)**: pin 1 = SW → L1.1 (and TP3, v23, v28); pin 2 GND; pin 3 = FB → R10/R8 divider;
+- **U3 regulator (display boost)**: pin 1 = SW → L1.1 (and TP3, v23, v28); pin 2 GND (thermal relief); pin 3 = FB → R10/R8 divider; pin 4 (EN) tied to pin 6 under the package;
   pin 5 → D6 cathode and C12; **pin 6 = VIN = VBUS** (C10.1 opens onto L1.2 on the front; D6 anode and v15 on the
-  same copper), so D6 is the VIN → VOUT bypass diode. **VOUT (pin 5, D6 cathode, C12) = panel VCC** (R8.1 → v3 → J1.12) is
+  same copper), so D6 is the VIN → VOUT bypass diode. **VOUT (pin 5, D6 cathode, C12, and C13 next to it, joined C12.2–C13.2; TP9 via v7) = panel VCC** (R8.1 → v3 → J1.12) is
   inferred by function: R8.1 is the top of the FB divider (R8/R10 → pin 3). The front copper of the two does not
   meet outside the U3 body (a lane runs under the package, y≈5.25, not resolvable).
 - **Display VDD source**: J1.3/J1.11/C16.2 have no other copper on the outer layers, and R16.1 (front, solder-mask
   window all round) sits exactly over C16.2 (back). An **inferred via-in-pad v120** joins them (and the inner supply
   plane); R16 is then the RES# pull-up to VDD.
+- **U3 pin 2 (GND)** meets the ground pour through thermal-relief spokes (as on the board), not a solid flood.
 - **C14/C15** use the measured land pattern (1.2 mm pitch, 0.78 × 0.95 mm pads), not the library 0603 one.
-- **Test pads**: TP1 (R2 pull-up), TP2 (SW2), TP3, TP4, TP5, TP6, TP7, TP9 (C13, via v7), TP12 (SE D2, R16), TP13 (SE D4),
+- **Test pads**: TP1 (R2 pull-up), TP2 (SW2), TP3, TP4, TP5, TP6, TP7, TP9 (panel VCC: C13, via v7), TP12 (SE D2, R16), TP13 (SE D4),
   TP11 (D/C#), TP14 (MOSI), TP15, TP16 (U5 EN), TP17/TP26 (GND), TP19, TP20, TP21 (D4), TP22 (VCOMH, C14), TP23 (R11), TP28 (NRST), TP29 (VBUS).
 
 **Buttons:** left SW2 → v34 → TP2 → back → v33 → R4 (pull-up) → **SE ball A3**; right SW1 → v89 → back lane along
@@ -141,7 +142,7 @@ their QFN pad.
 
 - **On a net** (traced or read from copper islands): all other pads.
 - **No copper leaves the pad on either outer layer, probably not connected** (marked no-connect in KiCad):
-  J2.1, J2.3, J2.6, J2.7, J2.9, J2.14, J2.15, J2.18, J2.20, U2.2, U2.3, U2.6, U2.7, U2.8, U2.9, U2.10, U2.11, U2.12, U2.13, U2.14, U2.15, U2.16, U2.25, U2.26, U2.27, U2.28, U2.29, U2.30, U2.32, U4.3, U4.11, U4.14, U4.15, U4.17, U3.4, U5.4, J1.13, J1.14, J1.15, J1.16, R14.2.
+  J2.1, J2.3, J2.6, J2.7, J2.9, J2.14, J2.15, J2.18, J2.20, U2.2, U2.3, U2.6, U2.7, U2.8, U2.9, U2.10, U2.11, U2.12, U2.13, U2.14, U2.15, U2.16, U2.25, U2.26, U2.27, U2.28, U2.29, U2.30, U2.32, U4.3, U4.11, U4.14, U4.15, U4.17, U5.4, J1.13, J1.14, J1.15, J1.16, R14.2.
 - **SE balls C2–C5 are not wired** (owner, confirmed on the photos: no trace, no via-in-pad). The four signals that
   drop through dead-end vias — display D/C# (J1.5 → TP11 → v24), display MOSI (J1.1 → TP14 → TP8 → v38), right button
   (SW1 → TP1 → v119) and TP10 (v113) — continue on an inner layer to a destination that is not visible on the outer

@@ -116,6 +116,8 @@ for ref, fp, xy, rot in [
         ("R15", R0402, (26.52, 8.88), 0), ("R12", R0402, (25.655, 12.905), 0), ("R13", R0402, (30.265, 4.015), 90),
         ("C18", C0603, (28.775, 10.92), 0), ("C19", C0603, (30.84, 11.73), 90), ("C17", C0603, (32.845, 10.53), 0)]:
     part(ref, fp, "C?" if ref[0] == "C" else "R?", xy, rot, sym="Device:C" if ref[0] == "C" else "Device:R")
+# pads tied to the ground pour through thermal-relief spokes on the board (not a solid flood)
+THERMAL_PADS = {"U3.2"}
 # back-side passives (corrected back coordinates)
 # C14/C15 (0603 on the back): pads measured on the raw back close-ups at 1.2 mm pitch, 0.78 x 0.95 mm
 PAD_PITCH = {"C14": (0.6, (0.78, 0.95)), "C15": (0.6, (0.78, 0.95))}
@@ -644,6 +646,9 @@ def build_pcb(sym_uuids, with_copper=True):
                 pd.SetNet(nets[n])
             elif "%s.%s" % (p["ref"], pd.GetNumber()) in NO_CONNECT:
                 pd.SetPinType("no_connect")
+            if "%s.%s" % (p["ref"], pd.GetNumber()) in THERMAL_PADS:   # photographed with thermal-relief spokes
+                pd.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+                pd.SetLocalThermalSpokeWidthOverride(mm(0.25)); pd.SetThermalGap(mm(0.12))
         if p["ref"] in MODEL_SUB:
             fp.Models()[0].m_Filename = "${KICAD10_3DMODEL_DIR}/" + MODEL_SUB[p["ref"]]
         fp.Reference().SetLayer(pcbnew.F_Fab if p["side"] == "F" else pcbnew.B_Fab)
