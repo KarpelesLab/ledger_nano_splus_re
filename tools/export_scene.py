@@ -80,7 +80,7 @@ for i in range(1, 6):
 TESTPADS = {"TP21": "CC2 (via v96)", "TP29": "USB D+ (PA12)", "TP30": "USB D- (PA11), to USB-C back pin B4", "TP20": "CC1 (STUSB4500 pins 1/2, via v95)", "TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
             "TP28": "MCU NRST (pin 4), on C3 (confirmed by the owner)",
             "TP11": "Display D/C# (J1.5), via v24 to an inner layer", "TP22": "Display VCOMH (J1.9, C14)",
-            "TP14": "Display MOSI (J1.1)", "TP10": "+3V0 / SE VCC test point (via -> C1 pad 1)", "TP8": "Display MOSI (SE D3)", "TP9": "Display panel VCC (C13, via v7)"}
+            "TP14": "Display MOSI (J1.1)", "TP10": "Display CS# (SE ball C1, owner continuity)", "TP8": "Display MOSI (SE D3)", "TP9": "Display panel VCC (C13, via v7)"}
 
 # SE ball names (top view, A1 = silk-dot corner), from docs/secure_element.md
 SE = {b: "GND" for b in ("A1", "A2", "A5", "A6", "B2", "B3", "B4", "B5", "B6", "C6", "D6", "D1")}

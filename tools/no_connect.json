@@ -52,6 +52,7 @@
  "measured": {
   "_doc": "Owner continuity measurements (no copper visible on the outer layers for the link).",
   "TP1-U1.C5": "right button TP1 beeps to SE ball C5",
-  "TP11-U1.C2": "display D/C# TP11 beeps to SE ball C2"
+  "TP11-U1.C2": "display D/C# TP11 beeps to SE ball C2",
+  "TP10-U1.C1": "display CS# test pad TP10 beeps to SE ball C1"
  }
 }

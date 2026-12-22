@@ -91,7 +91,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
   **8 CS#** → v11 → R7 pull-up → **SE C1**; **9 VCOMH** → lane at x≈5.24 → **C14 top pad → TP22** (C14 = VCOMH capacitor;
   its bottom pad opens into the ground pour that holds v14); **10 IREF** → TP23 → R11 to GND; **11 VDD** → C16;
   **12 VCC** → v3 → boost output.
-- **TP10** = +3V0 (SE supply test point): its via joins capacitor C1 pad 1 on the front (owner; lobe on the via ring and X-ray band).
+- **TP10** = display CS#: owner continuity TP10 ↔ SE ball C1 (TP10 → v113; the via-to-ball link is not visible, measured net).
 - **Display power**: panel VCC = U3 boost output (R8.1) → v3 → J1.12; J1.3 and J1.11 (VDD) tied.
 
 - **SE ↔ MCU**: I/O (A4/PA9/TP7), CLK (D5/PA8/TP6), D3/PA10 (R3 pull-down) which is also the **display MOSI** (v48 → R3.2 → front neck → v38 → TP8 → J1.1). SE VCC (B1 → v26 → C2.1; on the front R7.2 → C2.1 → C1.1 → R4.2/R1.2 is one rail, so SE VCC = +3V0). See `secure_element.md` §3.2.
