@@ -295,7 +295,8 @@ Other balls:
 | D2 | via in TP12 | high |
 | D4 | via v22 → back → v19 → TP13 | high |
 | C5 | right button (owner continuity: TP1 ↔ C5); no visible outer-layer copper | measured |
-| C2–C4 | no visible trace or via | owner |
+| C2 | display D/C# (owner continuity: TP11 ↔ C2); no visible outer-layer copper | measured |
+| C3–C4 | no visible trace or via | owner |
 
 So of the 10 "GPIO" balls from the block diagram, A4 (I/O) and D5 (CLK) are the MCU link, and **D3 = display MOSI** (also on MCU PA10, R3 pull-down). **D4 = display SCLK, D2 = display RES#, C1 = display CS#**; D2 and D4 continue to the
 display connector side (D2 → TP12 → R16; D4 → TP13 → v19 → v9 next to J1), and the MCU's own GPIOs that drove

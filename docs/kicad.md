@@ -184,11 +184,10 @@ the back test pads and the MCU pads within 0.03 mm.
   measurement: TP1 beeps to SE ball C5** — so the right button reaches the SE on C5 through a link not visible on the
   outer copper (entered as a measured net, no track).
 - **Display D/C#** (J1.5 → back lane → TP11 → **v24**): v24 has only the stub to TP11 on the back and an isolated ring
-  on the front.
+  on the front. **Owner continuity measurement: TP11 beeps to SE ball C2** (measured net, no track).
 
-No other copper touches these vias on either layer, and the board has only two layers. Unless something off-copper
-joins them, these two nets end there on this board (3-wire SPI would leave D/C# unused). One beep of TP1 / TP11
-against the MCU pins and SE balls would settle it.
+No other copper touches these vias on either layer, and the board has only two layers. Both reach the SE on inner balls (C5, C2) through links not visible on the outer copper or in the X-ray (the
+via-in-pads under the balls are probably filled/capped and hidden by the solder).
 
 ## Closing the gaps
 
