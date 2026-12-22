@@ -294,12 +294,12 @@ Other balls:
 | A3 | R4.1. R4.2 and R1.2 share one copper area (so R1 and R4 are pull-ups/downs to a common rail, probably SE VCC **[TBD]**) | high |
 | D2 | via in TP12 | high |
 | D4 | via v22 → back → v19 → TP13 | high |
-| C2–C5 | inner layer (no outer copper): by elimination C2 → display D/C# (TP11/v24 ← J1.5), C3 → right button, C4 → TP10, C5 → display MOSI (TP8) | inferred |
+| C2–C5 | not wired (no trace, no via) | owner-confirmed |
 
-So of the 10 "GPIO" balls from the block diagram, 3 are the MCU link (A4, D5, D3). **D4 = display SCLK, D2 = display RES#, C1 = display CS#, C5 = MOSI and C2 = D/C# (inferred)**; D2 and D4 continue to the
+So of the 10 "GPIO" balls from the block diagram, 3 are the MCU link (A4, D5, D3). **D4 = display SCLK, D2 = display RES#, C1 = display CS#**; D2 and D4 continue to the
 display connector side (D2 → TP12 → R16; D4 → TP13 → v19 → v9 next to J1), and the MCU's own GPIOs that drove
 the OLED on the Nano S are unconnected here: on the S+ the **SE drives the display directly**. A3 has a pull-up (R4).
-C2–C5 route on an inner layer; by elimination they carry the display D/C# (TP11), the right button, TP10 and the display MOSI.
+C2–C5 are not wired. The display MOSI and D/C# and the right button leave the outer layers through dead-end vias; their destination is on an inner layer.
 
 The ball-side traces were checked on `pics/20261015_171512.JPG`, a close-up of the footprint taken before
 the rework smear (D3, D5, A3, A4, D2, D4, B1, C1 all clearly visible).

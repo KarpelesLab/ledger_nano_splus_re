@@ -86,7 +86,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
   binarized); the lanes are nested so they cannot cross, and all functions match the Nano X pinout:
   **1 MOSI** → TP14 → v32 → v37 → v38/TP8 → inner layer → SE; **2 GND**; **3 VDD** → back lane on the *inner* side of the
   odd-pin column → **J1.11**; **4 SCLK** → v9 → v19 → **SE D4** (TP13); **5 D/C#** → lane rising at x≈4.5 (inside MOSI) →
-  along y=3.85 → **TP11 → v24** → inner layer (→ SE C2 by elimination); **6 RES#** → v10 → R16 pull-up → **SE D2** (TP12);
+  along y=3.85 → **TP11 → v24** → inner layer; **6 RES#** → v10 → R16 pull-up → **SE D2** (TP12);
   **7 GND** → lane at x≈4.97 → under the C14 "+" → along y=4.18 into the ground polygon at v17 (it does not touch C14);
   **8 CS#** → v11 → R7 pull-up → **SE C1**; **9 VCOMH** → lane at x≈5.24 → **C14 top pad → TP22** (C14 = VCOMH capacitor;
   its bottom pad opens into the ground pour that holds v14); **10 IREF** → TP23 → R11 to GND; **11 VDD** → C16;
@@ -142,17 +142,14 @@ their QFN pad.
 - **On a net** (traced or read from copper islands): all other pads.
 - **No copper leaves the pad on either outer layer, probably not connected** (marked no-connect in KiCad):
   J2.1, J2.3, J2.6, J2.7, J2.9, J2.14, J2.15, J2.18, J2.20, U2.2, U2.3, U2.6, U2.7, U2.8, U2.9, U2.10, U2.11, U2.12, U2.13, U2.14, U2.15, U2.16, U2.25, U2.26, U2.27, U2.28, U2.29, U2.30, U2.32, U4.3, U4.11, U4.14, U4.15, U4.17, U3.4, U5.4, J1.13, J1.14, J1.15, J1.16, R14.2.
-- **Inner layer** (the board has more than two layers): SE inner balls C2–C5 escape on an inner layer. Exactly four
-  signals reach it through vias whose outer copper is only a dead-end stub, so by elimination they map one-to-one:
-  **C2 → display D/C# (J1.5 → TP11 → v24), C3 → right button (v119/TP1), C4 → TP10 (v113), C5 → display MOSI
-  (TP8/v38/J1.1)**. (TP11 was briefly read as VDD; at 500 px/mm the lane clearly enters pad 5, and pin 3 is tied to
-  pin 11 on the inner side of the connector.) The pairing
-  follows the only non-crossing order of the escape directions; it is **inferred** — confirm with a meter (beep TP11,
-  TP1, TP10, TP8 against C2–C5).
+- **SE balls C2–C5 are not wired** (owner, confirmed on the photos: no trace, no via-in-pad). The four signals that
+  drop through dead-end vias — display D/C# (J1.5 → TP11 → v24), display MOSI (J1.1 → TP14 → TP8 → v38), right button
+  (SW1 → TP1 → v119) and TP10 (v113) — continue on an inner layer to a destination that is not visible on the outer
+  layers.
 - **Inferred by function** where the outer copper stops: VBUS on L1.2 (boost input), U5.1 (LDO input), R15.1 (VBUS sense); GND on TP18.
 
-All 12 used display connector pins are traced on the outer layers. Only the inner-layer leg (dead-end vias v24, v38,
-v113, v119 → SE balls C2–C5) is inferred; beeping TP11, TP8, TP10 and TP1 against C2–C5 would confirm it.
+All 12 used display connector pins are traced on the outer layers. MOSI and D/C# end in dead-end vias (v38, v24)
+whose inner-layer continuation is not visible; SE balls C2–C5 are not wired.
 
 **USB-C back pins (traced, raw 014226):** B2 ← TP21 (CC2), B3 ← TP29 (D+), B4 ← TP30 (D−), B6 ← v102 (VBUS_IN: D1,
 C17, TP15). This replaces the earlier guess that B2/B3 were VBUS and that CC2 was front pad 4.
@@ -173,7 +170,7 @@ side-specific, e.g. `B:v17` = v17 has a clearance ring on the back but is bonded
 the U2/U4 exposed pads are GND. Still without a net: v36, v40 (under the C9 label / back pour ring), v100
 (dead-end next to D2, probably the inner leg of the second D+ contact).
 
-What is left after that is the inner-layer connectivity: SE balls C2–C5 (via v24/v119/v113/v38) and the
+What is left after that is the inner-layer connectivity: the dead-end vias v24/v119/v113/v38 and the
 VBUS distribution from the USB-C back pins B2/B3.
 
 ## Adding the traces

@@ -29,13 +29,13 @@ secure element, which the Nano S+, Flex and Stax all share.
   D5 = CLK (PA8, TP6), D3 = RST (PA10). See `docs/secure_element.md` §3.2.
   The **SE also reads both buttons and drives the display (Hirose BM20, same as the Nano X) directly**; the MCU's
   old display GPIOs are unconnected. Display SPI: SCLK = D4, CS# = C1, RES# = D2 (traced), MOSI and D/C# reach
-  dead-end vias next to the SE (v38, v24) and drop to an inner layer of the 4-layer board, so C5 = MOSI and
-  C2 = D/C# are inferred by elimination (see `docs/kicad.md`).
+  dead-end vias (v38, v24) and drop to an inner layer of the 4-layer board; SE balls C2–C5 are **not wired**
+  (see `docs/kicad.md`).
 
 - **Main board:** reconstructed in KiCad from photos: outline, all 82 parts placed (±0.05 mm), 120 vias,
   photo underlays. Main chips: STM32F042K6 (MCU, as on the Nano S), STUSB4500L (USB-C sink controller),
   ST33K1M5 (SE), AD30 LDO, an unidentified SOT-23-6 `LTAEB` regulator with its inductor. All outer-layer
-  traces are entered; only the inner-layer legs to SE balls C2–C5 are inferred. See [docs/kicad.md](docs/kicad.md).
+  traces are entered; SE balls C2–C5 are not wired; four signals continue on an inner layer through dead-end vias. See [docs/kicad.md](docs/kicad.md).
 
 ![3D render](docs/img/render_iso.png)
 

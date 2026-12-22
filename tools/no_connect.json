@@ -41,18 +41,14 @@
   "J1.15",
   "J1.16",
   "U4.3",
-  "J2.4"
- ],
- "hidden": [
+  "J2.4",
+  "U1.C2",
+  "U1.C3",
+  "U1.C4",
   "U1.C5"
  ],
- "_inner": "Inner layer only: SE balls C2-C5. Three signals drop to an inner layer through vias with no copper on the other outer side and must end on them: display MOSI (J1.1 ... TP8 -> v38), the right button (SW1 -> TP1 -> v119), and a fourth (RES# or unused). Which ball is which cannot be seen on any outer layer: check with a meter.",
- "inferred_inner": {
-  "_doc": "SE inner balls C2-C5 escape on an inner layer. Signals that reach it through dead-end vias: display D/C# (J1.5 -> TP11 -> v24), right button (v119/TP1), TP10 (v113), display MOSI (J1.1 -> TP14 -> TP8 -> v38). Pairing by non-crossing escape order.",
-  "U1.C3": "right button (v119, TP1) - inferred",
-  "U1.C4": "TP10 (v113) - inferred",
-  "U1.C2": "display D/C# (J1.5 -> TP11 -> v24) - inferred"
- },
+ "hidden": [],
+ "_inner": "SE balls C2-C5 are not wired (owner, from the photos). Display D/C# (v24), MOSI (v38), right button (v119) and TP10 (v113) drop to an inner layer through dead-end vias; their destination is not visible.",
  "inferred_usb": {
   "_doc": "Back THT pins carry CC2 (B2 <- TP21), D+ (B3 <- TP29), D- (B4 <- TP30) and VBUS_IN (B6 <- v102/C17/D1/TP15): traced. Front: D- on 8 and 13, D+ on 11 (traced), 10 (via D2/v100, medium).",
   "J2.10": "D+ second front contact: J2.10 -> D2.1 -> v100 -> back branch of the TP29 lane (medium)"

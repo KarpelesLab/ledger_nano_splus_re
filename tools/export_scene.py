@@ -79,13 +79,15 @@ for i in range(1, 6):
                                      notes="Next to the USB-C receptacle: probably ESD protection."))
 TESTPADS = {"TP21": "CC2 (via v96)", "TP29": "USB D+ (PA12)", "TP30": "USB D- (PA11; both D- contacts, pads 8 and 13)", "TP20": "CC1 (STUSB4500 pins 1/2, via v95)", "TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
             "TP28": "MCU NRST (pin 4), on C3 (confirmed by the owner)",
-            "TP11": "Display D/C# (J1.5), via v24 to the inner layer (-> SE C2, inferred)", "TP22": "Display VCOMH (J1.9, C14)",
+            "TP11": "Display D/C# (J1.5), via v24 to an inner layer", "TP22": "Display VCOMH (J1.9, C14)",
             "TP14": "Display MOSI (J1.1)", "TP9": "C13 (via v7)"}
 
 # SE ball names (top view, A1 = silk-dot corner), from docs/secure_element.md
 SE = {b: "GND" for b in ("A1", "A2", "A5", "A6", "B2", "B3", "B4", "B5", "B6", "C6", "D6", "D1")}
 SE.update({"B1": "VCC (VCC1)", "C1": "not GND (VCC2?)"})
-for b in ("A3", "A4", "C2", "C3", "C4", "C5", "D2", "D3", "D4", "D5"):
+for b in ("C2", "C3", "C4", "C5"):
+    SE[b] = b + " (not wired)"
+for b in ("A3", "A4", "D2", "D3", "D4", "D5"):
     SE[b] = b + " (signal)"
 PIN_NAMES = {"U1": SE, "J1": {"1": "MOSI (SDIN)", "2": "GND", "3": "VDD 3.3 V", "4": "SCLK", "5": "D/C#", "6": "RES#",
               "7": "GND", "8": "CS#", "9": "VCOMH", "10": "IREF", "11": "VDD 3.3 V", "12": "VCC (panel, high voltage)",
@@ -118,14 +120,14 @@ NETS = {
     "VBUS": "VBUS as used on the board: LDO U5 (VIN/EN, TP16), boost U3 VIN/L1.2/C10/D6, STUSB4500 DISCH (R13) and VBUS_VS_DISCH (R15). Fed from VBUS_IN through the PMOS switch Q1: drain (pin 3) -> lane under the R15/R14 silk -> C20.2 (LDO input cap) -> U5.1.",
     "VCC_PANEL": "Display panel supply: U3 boost output (pin 5, D6 cathode, C12) and R8.1 (top of the feedback divider) -> v3 -> J1 pin 12 (VCC on the Nano X pinout). Pin 5 to R8.1 is inferred (hidden under U3).",
     "DISP_VDD": "Display logic VDD: J1 pins 3 and 11 tied by a back lane on the inner side of the connector; C16 decoupling; inferred via-in-pad v120 to R16.1 (RES# pull-up) and the inner supply.",
-    "DISP_DC": "Display D/C#: J1 pin 5 -> back lane along y=3.85 -> TP11 -> v24 -> inner layer -> SE ball C2 (ball pairing inferred).",
+    "DISP_DC": "Display D/C#: J1 pin 5 -> back lane along y=3.85 -> TP11 -> v24 -> inner layer (destination not visible; SE C2-C5 are not wired).",
     "DISP_VCOMH": "Display VCOMH: J1 pin 9 -> C14 top pad (VCOMH capacitor, other pad to the ground pour) -> test pad TP22.",
     "TP9_C13": "Test pad TP9 -> v7 -> front capacitor C13 (other pad GND): function not identified.",
-    "SE_C4_TP10": "SE ball C4 -> inner layer -> v113 -> test pad TP10 (pairing inferred).",
-    "DISP_MOSI": "Display MOSI: J1 pin 1 -> TP14 -> v32 -> v37 -> TP8 -> v38 -> inner layer -> SE ball C5 (ball pairing inferred).",
+    "TP10": "Test pad TP10 -> v113 -> inner layer (destination not visible).",
+    "DISP_MOSI": "Display MOSI: J1 pin 1 -> TP14 -> v32 -> v37 -> TP8 -> v38 -> inner layer (destination not visible).",
     "SWDIO": "SWD data: MCU PA13 -> v64 -> back -> v68 -> v117 -> test pad TP25.",
     "SWCLK": "SWD clock: MCU PA14 -> v62 -> back -> test pad TP24 (medium).",
-    "BTN_RIGHT": "Right button SW1 -> v89 -> back lane along the top edge -> TP1 (R2 pull-up via v59) -> v119 -> inner layer -> SE ball C3 (ball pairing inferred).",
+    "BTN_RIGHT": "Right button SW1 -> v89 -> back lane along the top edge -> TP1 (R2 pull-up via v59) -> v119 -> inner layer (destination not visible).",
     "BTN_LEFT": "Left button SW2 -> v34 -> TP2 -> back -> v33 -> R4 (pull-up to +3V0) -> SE ball A3: the SE reads the button directly.",
     "SW2_SIG": "Left button SW2 to test pad TP2 (MCU side not traced yet).",
     "U3_P1": "U3 pin 1 to the inductor L1 (switch node?).", 
