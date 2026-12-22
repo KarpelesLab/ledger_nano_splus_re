@@ -21,7 +21,7 @@ Each statement below is tagged:
 | Ball pitch | ≈ 0.40 mm both axes | [seen] |
 | Refdes on PCB | U1 (Nano S+) | [seen] 171512 |
 
-The same SE is used in the Nano S+, Flex and Stax.
+The same SE is used in the Nano S+, Nano Gen5, Flex and Stax.
 
 ### 1.0 Platform security target (primary hardware reference)
 
@@ -318,4 +318,4 @@ they are damage, not board connections.
 1. Continuity-test every pad on the bare footprint against a known GND (USB shield / battery −) to confirm or correct the GND list. D1 is confirmed GND and C1 confirmed not GND. Still to beep: the other 11 inferred GND balls.
 2. ~~Find VCC~~: B1 = VCC (measured). Next, check C1 against B1 (short?) and measure C1 under power (`VCC2`?).
 3. Trace A3/A4 through R1/R4 to the MCU (STM32 on the S+). Likely candidates are the SE↔MCU link (ISO7816-style IO/CLK/RST or SPI) **[TBD]**.
-4. Do the same on the Flex and Stax boards to confirm the footprint and pinout are identical.
+4. Do the same on the Nano Gen5, Flex and Stax boards to confirm the footprint and pinout are identical.

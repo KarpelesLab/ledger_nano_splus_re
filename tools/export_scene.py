@@ -34,7 +34,7 @@ PARTS = {
                notes="STMicroelectronics ST33K1M5 (maskset K460, die marked K460A): dual Cortex-M35P in lockstep, "
                      "up to 1.5 MB flash, EAL6+ platform. Runs Ledger's OS. B1 = VCC (measured); 12 GND balls joined "
                      "on the chip; C1 not GND (fed through R7); MCU link (same as the Nano S, USART1 smartcard mode): A4 = I/O (PA9, R1 pull-up, TP7), D5 = CLK (PA8, TP6), D3 = RST (PA10, R3). Same chip on the "
-                     "Nano S+, Flex and Stax.",
+                     "Nano S+, Nano Gen5, Flex and Stax.",
                marking="!L!\nKC7A6\n102", mark_box=[1.5, 1.2, 180]),
     "U2": dict(title="STM32F042K6", package="UFQFPN32, 5 x 5 mm",
                notes="Main (non-secure) MCU, as on the Nano S: USB, display, buttons. Marked F042K6 / 6Q23N 1693 / "
