@@ -726,6 +726,7 @@ def build_pcb(sym_uuids, with_copper=True):
                 ol.Append(V(OX + x, OY + y))
             z.SetLocalClearance(mm(0.12)); z.SetMinThickness(mm(0.1))
             z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+            z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)   # unstitched fill slivers
             board.Add(z)
 
     ds = board.GetDesignSettings()

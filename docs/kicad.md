@@ -14,7 +14,7 @@ or stop using the script and edit in KiCad.
 | Photos | Front (populated), back, and front with parts removed, stitched at 200 px/mm in one board frame (`docs/img/stitched_*.jpg`), embedded as locked underlays on **User.1** (front), **User.2** (back), **User.3** (front, bare). |
 | Parts | All 82 placed from measured pad centres (±0.05 mm): U1 SE, U2 MCU, U3, U4, U5, Q1, L1, D1–D6, 27 R/C, J1 (back), J2, SW1/SW2, TP1–TP30 (back), H1, FID1. |
 | Vias | 120 through vias (0.5/0.25 mm), every one seen on both sides. Back registered to front on the vias (68 matched, 0.03 mm RMS). Includes the via-in-pad holes in TP6/7/10/12/23/25/26 and the thermal vias under U2/U4. |
-| Nets | **Partial.** Only connections read with confidence off the photos are entered (`tools/nets_manual.json`, copied to `tools/nets.json`): the SE's VCC/A3/A4/C1/D2, MCU decoupling/NRST/BOOT0, SW2, part of U3. Everything else is unassigned. GND pour on both layers. No tracks yet. |
+| Nets | **Complete on the outer layers.** Every signal net is traced on copper read off the photos (hand routes in `tools/traces.json`, reviewed photo islands, `tools/nets_manual.json`) and checked by KiCad DRC: no shorts, no crossings, no unconnected signal pads. Tracks were audited against the 300 px/mm mosaics (`tools/audit_tracks.py`, `tools/audit_view.py`, `tools/uncovered.py`) and the cleaned close-ups of 2026-12-22 10:30. Left: four signals that end in dead-end vias to the inner layer (display MOSI v38, D/C# v24, right button v119, TP10 v113 — SE balls C2–C5 are not wired), and GND fill fragments that are joined through the inner layers. |
 
 Overlay check (red = KiCad pads, cyan = vias, magenta = outline):
 [front, bare](img/kicad_overlay_front_bare.jpg) · [back](img/kicad_overlay_back.jpg)
