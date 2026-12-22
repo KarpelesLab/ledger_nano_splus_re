@@ -91,6 +91,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
   **8 CS#** → v11 → R7 pull-up → **SE C1**; **9 VCOMH** → lane at x≈5.24 → **C14 top pad → TP22** (C14 = VCOMH capacitor;
   its bottom pad opens into the ground pour that holds v14); **10 IREF** → TP23 → R11 to GND; **11 VDD** → C16;
   **12 VCC** → v3 → boost output.
+- **TP10** = +3V0 (SE supply test point): its via joins capacitor C1 pad 1 on the front (owner; lobe on the via ring and X-ray band).
 - **Display power**: panel VCC = U3 boost output (R8.1) → v3 → J1.12; J1.3 and J1.11 (VDD) tied.
 
 - **SE ↔ MCU**: I/O (A4/PA9/TP7), CLK (D5/PA8/TP6), D3/PA10 (R3 pull-down) which is also the **display MOSI** (v48 → R3.2 → front neck → v38 → TP8 → J1.1). SE VCC (B1 → v26 → C2.1; on the front R7.2 → C2.1 → C1.1 → R4.2/R1.2 is one rail, so SE VCC = +3V0). See `secure_element.md` §3.2.
@@ -170,7 +171,7 @@ the back test pads and the MCU pads within 0.03 mm.
 - No copper shows in the X-ray that is not on one of the two outer layers (no inner signal layer).
 - Every signal via's clearance ring is broken only where an outer-layer trace leaves it. v38's ring opens toward R3.2
   (front neck, also seen on the cleaned photo 103222): display MOSI = SE D3. v24 (TP11 ← J1.5 D/C#),
-  v113 (TP10) and v119 (right button, from TP1/v59) each have exactly one exit, the back lane already traced: on this
+  v119 (right button, from TP1/v59) each have exactly one exit, the back lane already traced: on this
   board those nets end there.
 - SE balls C2–C5: no trace and no via-in-pad (back under the SE is plain lane/pour, no via caps).
 
