@@ -158,6 +158,23 @@ C17, TP15). This replaces the earlier guess that B2/B3 were VBUS and that CC2 wa
 **USB-C front pads:** D+ on 11 (via v103); pads 8 and 13 tied by the v104 → v105 back lane, not joined to TP30;
 pad 10 only reaches ESD diode D2, pad 12 only D3; v100 next to D2 is a bare dead-end via. Their roles are unknown.
 
+## X-ray check (2026-12-22, parts removed)
+
+`pics/202612220220940001_20261222001.png` / `…002.png` are X-rays of the bare board. They were registered to the board
+frame on the through-vias (`tools/xray/register.py`, affine, 49 / 45 vias matched, RMS 1.2 px = 0.04 mm;
+`tools/xray/xray_board_affine.json`) and resampled in the board frame: `docs/img/xray_board.jpg` (60 px/mm, front view).
+The X-ray is the union of both copper layers: copper is bright, isolation gaps are dark (checked against the photo
+copper masks: +6.5 on photo copper vs −19 on gaps). Front pads near the SE land 0.07–0.1 mm off (layer parallax),
+the back test pads and the MCU pads within 0.03 mm.
+
+- No copper shows in the X-ray that is not on one of the two outer layers (no inner signal layer).
+- Every signal via's clearance ring is broken only where an outer-layer trace leaves it. v24 (TP11 ← J1.5 D/C#),
+  v113 (TP10) and v119 (right button, from TP1/v59) each have exactly one exit, the back lane already traced: on this
+  board those nets end there.
+- SE balls C2–C5: no trace and no via-in-pad (back under the SE is plain lane/pour, no via caps).
+
+![X-ray, board frame](img/xray_board.jpg)
+
 ## Closing the gaps
 
 `tools/gaps.py <drc report>` lists each `unconnected_items` pair of a KiCad DRC run with the nearest points of the
