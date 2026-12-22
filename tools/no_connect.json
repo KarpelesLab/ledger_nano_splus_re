@@ -50,7 +50,6 @@
  "hidden": [],
  "_inner": "SE balls C2-C5 are not wired (owner, from the photos). Display D/C# (v24), MOSI (v38), right button (v119) and TP10 (v113) drop to an inner layer through dead-end vias; their destination is not visible.",
  "inferred_usb": {
-  "_doc": "Back THT pins carry CC2 (B2 <- TP21), D+ (B3 <- TP29), D- (B4 <- TP30) and VBUS_IN (B6 <- v102/C17/D1/TP15): traced. Front: D- on 8 and 13, D+ on 11 (traced), 10 (via D2/v100, medium).",
-  "J2.10": "D+ second front contact: J2.10 -> D2.1 -> v100 -> back branch of the TP29 lane (medium)"
+  "_doc": "Back THT pins: B2 <- TP21 (CC2), B3 <- TP29 (D+), B4 <- TP30 (D-), B6 <- v102 (VBUS_IN). Front: D+ also on pad 11 (TP29 -> v103). Pads 8 and 13 are tied together (v104 -> v105 back lane) but not to TP30: function unknown. Pad 10 only has ESD diode D2."
  }
 }

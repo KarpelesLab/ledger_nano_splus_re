@@ -73,7 +73,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
   TP26 = GND, TP28 = NRST. Read from the back lane bundle at 300–420 px/mm.
 - **USB-C CC**: **CC1** (U4.1/U4.2) → v95 → back → **TP20** → v101 → front → ESD **D5** → **J2.17**. **CC2** (U4.4/U4.5) → front lane → v96 → ESD **D4** and back → **TP21**.
   J2.12 carries ESD D3 (function not identified). v94 and v98 are GND stitching vias
-  (no isolation ring in the back pour), so the ESD diodes' common side (D2/D3/D5 pin 2, C17.2) is GND. USB test pads: **TP29 = D+** (PA12 → v70 → v103 → pad 11), **TP30 = D−** (PA11 → v71 → v104 → pad 8, and v104 → back lane → v105 → pad 13).
+  (no isolation ring in the back pour), so the ESD diodes' common side (D2/D3/D5 pin 2, C17.2) is GND. USB test pads: **TP29 = D+** (PA12 → v70 → v103 → pad 11), **TP30 = D−** (PA11 → v71 → TP30 → back lane under v105 → back pin B4).
   J2 back pin B6 ← v102 ← TP15/D1/C17 (lane clear).
 - **VBUS** also reaches L1.2 (front lane under the SW2 label → v44), U5 EN (TP16) and R13 (DISCH resistor, via v85 → v81).
 - **Q1 = PMOS VBUS load switch** (textbook STUSB4500 sink): source (pin 2) = **VBUS_IN** (R15.1 → v75 → Q1.2 on the
@@ -97,7 +97,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 - **MCU VDD is +3V0**: C7.2 → v47 → front lane along y≈4.6 under the U2 label → R2.1 (the +3V0 rail).
 - **+3V0 rail**: U5 (AD30) pin 5 → C21/C20/R2 → MCU VDDA (pin 5), C9/C1, R1/R4/R7 pull-ups, SE B1.
 - **MCU**: VDD (C7), VDDIO2 (C5), NRST (C3, TP28), BOOT0 to the exposed pad (GND), SWCLK PA14 → v62, SWDIO PA13 → v64,
-  **USB D+ PA12 → v70 → TP29 → v103 → USB-C pad 11, D− PA11 → v71 → TP30 → v104 → pad 8, v104 → v105 → pad 13** (the two D− contacts of the receptacle are tied by a clean back lane, raw 014226).
+  **USB D+ PA12 → v70 → TP29 → v103 → USB-C pad 11, and TP29 → back pin B3; D− PA11 → v71 → TP30 → back pin B4.** Front pads 8 and 13 are tied together (v104 → v105 back lane) but **not** to D− on any outer layer (role unknown).
 - **USB-C / STUSB4500L**: VBUS (back pins B2/B3, then an inner layer: U5.1/U5.3, L1.2, R13, R15 are VBUS by function), shell GND, CC1+CC1DB tied (→ v95), CC2+CC2DB tied,
   VSYS/VREG_2V7/VDD + C19, DISCH → R13, VBUS_EN_SNK → TP19, I²C SDA → TP5 and SCL → TP4 (likely), VBUS_VS_DISCH → R15,
   ESD diodes D2/D3/D5 on pads 10/12/17 with common cathodes.
@@ -154,11 +154,8 @@ whose inner-layer continuation is not visible; SE balls C2–C5 are not wired.
 **USB-C back pins (traced, raw 014226):** B2 ← TP21 (CC2), B3 ← TP29 (D+), B4 ← TP30 (D−), B6 ← v102 (VBUS_IN: D1,
 C17, TP15). This replaces the earlier guess that B2/B3 were VBUS and that CC2 was front pad 4.
 
-**(Superseded for CC2) USB-C pad roles by symmetry.** The receptacle's 20 front pads mirror as i ↔ 21−i: GND 2/19 and 5/16 and
-D− 8/13 are all traced (8 → v104, 13 → v105, joined by a back lane). So the second D+ contact is **J2.10** (with
-ESD diode D2), paired with J2.11, and **CC2 is J2.4**, paired with CC1 on J2.17. Both are entered as **inferred**: J2.4
-is hidden under the receptacle and J2.10's link to D+ is not on an outer layer (v100 is a dead-end via next to D2).
-J2.12 (ESD D3) mirrors J2.9 (no copper): role unknown (SBU?).
+**USB-C front pads:** D+ on 11 (via v103); pads 8 and 13 tied by the v104 → v105 back lane, not joined to TP30;
+pad 10 only reaches ESD diode D2, pad 12 only D3; v100 next to D2 is a bare dead-end via. Their roles are unknown.
 
 ## Closing the gaps
 
@@ -167,8 +164,7 @@ two items, so each gap can be checked on a crop. `--stubs 0.25` appends a 0.1 mm
 0.25 mm between an island polygon or track and its pad (segmentation slivers; the island already touches the pad on
 the photo). Vias: each via's two sides are checked separately (`exclude` entries in `tools/islands_review.json` may be
 side-specific, e.g. `B:v17` = v17 has a clearance ring on the back but is bonded to the front pour). Thermal vias in
-the U2/U4 exposed pads are GND. Still without a net: v36, v40 (under the C9 label / back pour ring), v100
-(dead-end next to D2, probably the inner leg of the second D+ contact).
+the U2/U4 exposed pads are GND. Still without a net: v100 (bare dead-end next to D2).
 
 What is left after that is the inner-layer connectivity: the dead-end vias v24/v119/v113/v38 and the
 VBUS distribution from the USB-C back pins B2/B3.

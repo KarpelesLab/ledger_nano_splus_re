@@ -77,7 +77,7 @@ PARTS = {
 for i in range(1, 6):
     PARTS.setdefault("D%d" % i, dict(title="Diode (marked P)", package="SOD-523",
                                      notes="Next to the USB-C receptacle: probably ESD protection."))
-TESTPADS = {"TP21": "CC2 (via v96)", "TP29": "USB D+ (PA12)", "TP30": "USB D- (PA11; both D- contacts, pads 8 and 13)", "TP20": "CC1 (STUSB4500 pins 1/2, via v95)", "TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
+TESTPADS = {"TP21": "CC2 (via v96)", "TP29": "USB D+ (PA12)", "TP30": "USB D- (PA11), to USB-C back pin B4", "TP20": "CC1 (STUSB4500 pins 1/2, via v95)", "TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
             "TP28": "MCU NRST (pin 4), on C3 (confirmed by the owner)",
             "TP11": "Display D/C# (J1.5), via v24 to an inner layer", "TP22": "Display VCOMH (J1.9, C14)",
             "TP14": "Display MOSI (J1.1)", "TP9": "C13 (via v7)"}
@@ -111,8 +111,10 @@ NETS = {
     "U4_SCL": "STUSB4500 SCL (pin 7) to back test pad TP4 via v91 (front path partly hidden: to confirm).",
     "U4_DISCH": "STUSB4500 DISCH (pin 9) to the discharge resistor R13.",
     "U4_VBUS_EN_SNK": "STUSB4500 VBUS_EN_SNK (pin 16) to back test pad TP19 via v80.",
-    "USB_DP": "USB D+: MCU PA12 -> v70 -> back -> TP29 -> v103 -> USB-C pad 11; second contact pad 10 (ESD D2) by symmetry with D- 8/13 (inferred).",
-    "USB_DM": "USB D-: MCU PA11 -> v71 -> back -> TP30 -> v104 -> USB-C pad 8, and v104 -> back lane -> v105 -> pad 13 (second D- contact).",
+    "USB_DP": "USB D+: MCU PA12 -> v70 -> back -> TP29 -> v103 -> USB-C pad 11, and TP29 -> USB-C back pin B3.",
+    "USB_DM": "USB D-: MCU PA11 -> v71 -> back -> TP30 -> back lane under v105 -> USB-C back pin B4.",
+    "J2_8_13": "USB-C front pads 8 and 13, tied by the back lane v104 -> v105; not joined to D- on the outer layers (role unknown).",
+    "J2_10": "USB-C front pad 10 with ESD diode D2 only.",
     "CC1": "USB-C CC1: STUSB4500 pins 1/2 -> v95 -> back -> TP20 -> v101 -> front -> ESD diode D5 -> USB-C pad 17.",
     "CC2": "USB-C CC2: STUSB4500 pins 4/5 -> v96 -> ESD diode D4 and back test pad TP21 -> diagonal back lane -> USB-C back pin B2.",
     "VBUS_IN": "USB-C VBUS at the connector: back pin B6 -> v102 -> TVS D1, C17, TP15 (v97) -> back lane -> v75 -> R15 (STUSB4500 VBUS_VS_DISCH sense) and Q1 source (pin 2), R12 (gate pull-up).",

@@ -702,16 +702,16 @@
   "note": "back photo"
  },
  {
-  "net": "USB_DP",
+  "net": "J2_10",
   "layer": "F",
   "pts": [
    "D2.1",
    "J2.10"
   ],
-  "note": "front photo; J2.10 = second D+ contact by the receptacle pad symmetry (inferred)"
+  "note": "front: J2.10 -> ESD diode D2 only"
  },
  {
-  "net": "USB_DM",
+  "net": "J2_8_13",
   "layer": "F",
   "pts": [
    "J2.13",
@@ -1423,40 +1423,7 @@
   "note": "raw back 014226/014220: pair lanes cannot cross; upper lane ends at the TP29/v103 junction (medium)"
  },
  {
-  "net": "USB_DM",
-  "layer": "B",
-  "pts": [
-   "TP30.1",
-   [
-    35.6,
-    8.6
-   ],
-   [
-    36.3,
-    9.25
-   ],
-   [
-    36.8,
-    9.25
-   ],
-   [
-    37.25,
-    8.6
-   ],
-   [
-    37.25,
-    6.7
-   ],
-   [
-    37.0,
-    6.4
-   ],
-   "v104"
-  ],
-  "note": "medium"
- },
- {
-  "net": "USB_DM",
+  "net": "J2_8_13",
   "layer": "F",
   "pts": [
    "v104",
@@ -2024,25 +1991,26 @@
   "w": 0.12
  },
  {
-  "net": "USB_DM",
+  "net": "J2_8_13",
   "layer": "B",
   "pts": [
    "v104",
    [
-    37.3,
-    6.55
+    37.1,
+    6.4
    ],
    [
-    37.3,
-    8.25
+    37.12,
+    8.35
    ],
    [
-    37.0,
+    36.95,
     8.6
    ],
    "v105"
   ],
-  "note": "raw back 014226 (420 px/mm): one clean lane v104 -> v105, tying the two D- contacts J2.8 and J2.13"
+  "note": "raw back 014226 (260 px/mm binarized): v104 lane down along x=37.15 into v105; joined to nothing else on the back (NOT TP30)",
+  "w": 0.12
  },
  {
   "net": "U3_P3",
@@ -2629,41 +2597,6 @@
   "note": "raw front 014122 (300 px/mm): C10.1 right side opens onto L1.2 (VBUS) - U3 pin 6 is VIN with input cap C10; D6 anode and v15 (teardrop on D6.2) on the same copper"
  },
  {
-  "net": "USB_DP",
-  "layer": "B",
-  "w": 0.1,
-  "pts": [
-   [
-    35.85,
-    6.5
-   ],
-   [
-    35.15,
-    6.6
-   ],
-   "v100"
-  ],
-  "note": "raw back 014226 (260 px/mm binarized): the TP29 -> v103 D+ lane has a Y branch at (35.85,6.5) running left under the TP30 silk and ending on v100 (medium: last 0.1 mm under the silk)"
- },
- {
-  "net": "USB_DP",
-  "layer": "F",
-  "w": 0.1,
-  "pts": [
-   "v100",
-   [
-    35.3,
-    6.6
-   ],
-   [
-    35.6,
-    6.3
-   ],
-   "D2.1"
-  ],
-  "note": "INFERRED: front copper between the D2 pads runs down to v100 under the silk; D2.1 is the J2.10 ESD diode, so J2.10 = second D+ contact"
- },
- {
   "net": "CC2",
   "layer": "B",
   "w": 0.12,
@@ -2718,32 +2651,32 @@
   "pts": [
    "TP30.1",
    [
-    35.85,
-    8.5
+    35.95,
+    8.75
    ],
    [
-    36.2,
-    9.12
+    36.3,
+    9.15
    ],
    [
-    36.75,
-    9.12
+    37.2,
+    9.15
    ],
    [
-    37.0,
-    8.85
+    37.42,
+    8.9
    ],
    [
-    37.0,
-    8.35
+    37.42,
+    8.15
    ],
    [
-    37.65,
-    7.65
+    37.8,
+    7.7
    ],
    "J2.B4"
   ],
-  "note": "raw back 014226 (190 px/mm binarized): lane from TP30 down-right, along y=8.95, then up into back pin B4"
+  "note": "raw back 014226 (260 px/mm binarized): TP30 lane down-right, along y=9.15 under v105, up along x=37.4, into back pin B4; nothing else joins it"
  },
  {
   "net": "Q1_GATE",
