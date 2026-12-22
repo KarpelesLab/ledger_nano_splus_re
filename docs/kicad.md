@@ -180,7 +180,9 @@ the back test pads and the MCU pads within 0.03 mm.
 ### Nets that end at a via (checked on photos, cleaned close-ups 10:30/12:44 and X-ray)
 
 - **Right button** (SW1 → v89 → TP1 → v59/R2 pull-up → back lane → **v119**, below the front "SW2" label): v119 is
-  tented on the back with that single lane, and sits isolated in its clearance ring on the front.
+  tented on the back with that single lane, and sits isolated in its clearance ring on the front. **Owner continuity
+  measurement: TP1 beeps to SE ball C5** — so the right button reaches the SE on C5 through a link not visible on the
+  outer copper (entered as a measured net, no track).
 - **Display D/C#** (J1.5 → back lane → TP11 → **v24**): v24 has only the stub to TP11 on the back and an isolated ring
   on the front.
 

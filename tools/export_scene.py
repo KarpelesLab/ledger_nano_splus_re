@@ -85,7 +85,8 @@ TESTPADS = {"TP21": "CC2 (via v96)", "TP29": "USB D+ (PA12)", "TP30": "USB D- (P
 # SE ball names (top view, A1 = silk-dot corner), from docs/secure_element.md
 SE = {b: "GND" for b in ("A1", "A2", "A5", "A6", "B2", "B3", "B4", "B5", "B6", "C6", "D6", "D1")}
 SE.update({"B1": "VCC (VCC1)", "C1": "not GND (VCC2?)"})
-for b in ("C2", "C3", "C4", "C5"):
+SE["C5"] = "C5: right button (continuity to TP1, measured)"
+for b in ("C2", "C3", "C4"):
     SE[b] = b + " (not wired)"
 for b in ("A3", "A4", "D2", "D3", "D4", "D5"):
     SE[b] = b + " (signal)"
