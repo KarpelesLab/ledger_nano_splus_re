@@ -177,6 +177,17 @@ the back test pads and the MCU pads within 0.03 mm.
 
 ![X-ray, board frame](img/xray_board.jpg)
 
+### Nets that end at a via (checked on photos, cleaned close-ups 10:30/12:44 and X-ray)
+
+- **Right button** (SW1 → v89 → TP1 → v59/R2 pull-up → back lane → **v119**, below the front "SW2" label): v119 is
+  tented on the back with that single lane, and sits isolated in its clearance ring on the front.
+- **Display D/C#** (J1.5 → back lane → TP11 → **v24**): v24 has only the stub to TP11 on the back and an isolated ring
+  on the front.
+
+No other copper touches these vias on either layer, and the board has only two layers. Unless something off-copper
+joins them, these two nets end there on this board (3-wire SPI would leave D/C# unused). One beep of TP1 / TP11
+against the MCU pins and SE balls would settle it.
+
 ## Closing the gaps
 
 `tools/gaps.py <drc report>` lists each `unconnected_items` pair of a KiCad DRC run with the nearest points of the
