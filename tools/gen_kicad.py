@@ -748,6 +748,7 @@ def build_pcb(sym_uuids, with_copper=True):
     ds.m_HoleToHoleMin = mm(0.2)
     ds.m_ViasMinAnnularWidth = mm(0.05); ds.m_ViasMinSize = mm(0.2)
     ds.m_MicroViasMinSize = mm(0.2); ds.m_MicroViasMinDrill = mm(0.1)
+    nc = ds.m_NetSettings.GetDefaultNetclass(); nc.SetuViaDiameter(mm(0.2)); nc.SetuViaDrill(mm(0.1))
     path = os.path.join(OUT, PRJ + ".kicad_pcb")
     board.Save(path)
     if "GND" in nets:
