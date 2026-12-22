@@ -122,7 +122,7 @@ function register(mesh, info) {
 const groups = { pours: new THREE.Group(), tracks: new THREE.Group(), parts: new THREE.Group(), silk: new THREE.Group(),
                  pads: new THREE.Group(), photo: new THREE.Group() };
 Object.values(groups).forEach(g => root.add(g));
-const zOf = (side, lift) => side === 'front' ? top + lift : -top - lift;
+const zOf = (side, lift) => side === 'front' ? top + lift : side === 'inner' ? 0 : -top - lift;
 
 // ---- board ----
 const shapeOf = pts => new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));

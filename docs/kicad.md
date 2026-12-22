@@ -168,7 +168,11 @@ The X-ray is the union of both copper layers: copper is bright, isolation gaps a
 copper masks: +6.5 on photo copper vs −19 on gaps). Front pads near the SE land 0.07–0.1 mm off (layer parallax),
 the back test pads and the MCU pads within 0.03 mm.
 
-- No copper shows in the X-ray that is not on one of the two outer layers (no inner signal layer).
+- The X-ray does show a few links that are on **neither outer layer**: the board has a **middle layer** reached by
+  microvias in the SE ball pads (owner, from the X-ray). Modelled as a 4-layer board with tracks on In1.Cu:
+  TP11/v24 → In1 → microvia in ball **C2** (D/C#; lane straight down from v24 visible on the X-ray), TP10/v113 → In1 →
+  ball **C1** (CS#), TP1/v119 → In1 → ball **C5** (right button). Endpoints are owner continuity measurements; the
+  In1 routes are approximate (the v119 → C5 one is schematic).
 - Every signal via's clearance ring is broken only where an outer-layer trace leaves it. v38's ring opens toward R3.2
   (front neck, also seen on the cleaned photo 103222): display MOSI = SE D3. v24 (TP11 ← J1.5 D/C#),
   v119 (right button, from TP1/v59) each have exactly one exit, the back lane already traced: on this

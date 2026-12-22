@@ -230,7 +230,7 @@ def main():
                                   "net": t.GetNetname()})
         else:
             scene["tracks"].append({"a": P(t.GetStart()), "b": P(t.GetEnd()), "w": round(mm(t.GetWidth()), 3),
-                                    "side": "front" if t.GetLayer() == pcbnew.F_Cu else "back", "net": t.GetNetname()})
+                                    "side": {pcbnew.F_Cu: "front", pcbnew.B_Cu: "back"}.get(t.GetLayer(), "inner"), "net": t.GetNetname()})
 
     for z in board.Zones():
         for layer, side in ((pcbnew.F_Cu, "front"), (pcbnew.B_Cu, "back")):

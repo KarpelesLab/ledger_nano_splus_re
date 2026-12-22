@@ -170,6 +170,9 @@ VIAS = [(0.44, 0.762), (0.512, 9.786), (0.524, 11.798), (0.838, 7.678), (1.06, 1
 # v4 is the centre of hole H2 (owner), not a via; kept in VIAS so via numbers stay stable
 NOT_VIAS = {(1.06, 12.959)}
 NETS = {}            # filled from tools/nets.json
+# Microvias F.Cu -> In1.Cu under SE balls (owner continuity + X-ray)
+MICROVIAS = [((9.785, 10.38), "SE_C1"), ((9.785, 10.78), "DISP_DC"), ((9.785, 11.98), "BTN_RIGHT")]
+
 _ncf = os.path.join(ROOT, "tools", "no_connect.json")
 NO_CONNECT = set(json.load(open(_ncf))["nc"]) if os.path.exists(_ncf) else set()
 NETS_FILE = os.path.join(ROOT, "tools", "nets.json")
@@ -596,7 +599,7 @@ MODEL_SUB = {"U2": "Package_DFN_QFN.3dshapes/QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45
 
 def build_pcb(sym_uuids, with_copper=True):
     board = pcbnew.BOARD()
-    board.SetCopperLayerCount(2)
+    board.SetCopperLayerCount(4)   # X-ray: a middle layer carries a few SE links (microvias at the balls)
     ls = board.GetEnabledLayers()
     for l in (pcbnew.User_1, pcbnew.User_2, pcbnew.User_3):
         ls.AddLayer(l)
@@ -675,12 +678,22 @@ def build_pcb(sym_uuids, with_copper=True):
             v.SetNet(nets[n])
         board.Add(v)
 
+    # Microvias F.Cu -> In1.Cu in the SE ball pads (hidden under the solder; X-ray + owner continuity)
+    for (x, y), n in MICROVIAS:
+        v = pcbnew.PCB_VIA(board)
+        v.SetViaType(pcbnew.VIATYPE_MICROVIA)
+        v.SetPosition(V(OX + x, OY + y)); v.SetLayerPair(pcbnew.F_Cu, pcbnew.In1_Cu)
+        v.SetWidth(mm(0.2)); v.SetDrill(mm(0.1))
+        if n in nets:
+            v.SetNet(nets[n])
+        board.Add(v)
+
     # Tracks converted from the hand-drawn trace layers (tools/strokes_to_tracks.py)
     for t in tracks:
         for a, b in zip(t["pts"][:-1], t["pts"][1:]):
             tr = pcbnew.PCB_TRACK(board)
             tr.SetStart(V(OX + a[0], OY + a[1])); tr.SetEnd(V(OX + b[0], OY + b[1]))
-            tr.SetWidth(mm(t.get("w", 0.15))); tr.SetLayer(pcbnew.F_Cu if t["layer"] == "F" else pcbnew.B_Cu)
+            tr.SetWidth(mm(t.get("w", 0.15))); tr.SetLayer({"F": pcbnew.F_Cu, "B": pcbnew.B_Cu, "I": pcbnew.In1_Cu}[t["layer"]])
             if t.get("net"):
                 tr.SetNet(nets[t["net"]])
             board.Add(tr)
@@ -733,6 +746,8 @@ def build_pcb(sym_uuids, with_copper=True):
     ds.m_TrackMinWidth = mm(0.08); ds.m_MinClearance = mm(0.08)
     ds.m_MinThroughDrill = mm(0.2); ds.m_HoleClearance = mm(0.1); ds.m_CopperEdgeClearance = mm(0.1)
     ds.m_HoleToHoleMin = mm(0.2)
+    ds.m_ViasMinAnnularWidth = mm(0.05); ds.m_ViasMinSize = mm(0.2)
+    ds.m_MicroViasMinSize = mm(0.2); ds.m_MicroViasMinDrill = mm(0.1)
     path = os.path.join(OUT, PRJ + ".kicad_pcb")
     board.Save(path)
     if "GND" in nets:

@@ -3858,5 +3858,80 @@
    "R3.2"
   ],
   "note": "cleaned front 20261222_103222 + X-ray: v38 annular ring has a neck into the R3.2 pad; so display MOSI (TP8/v38) is the SE D3 / MCU PA10 net, R3 = pull-down"
+ },
+ {
+  "net": "DISP_DC",
+  "layer": "I",
+  "w": 0.1,
+  "pts": [
+   "v24",
+   [
+    9.2,
+    8.4
+   ],
+   [
+    9.2,
+    10.55
+   ],
+   [
+    9.45,
+    10.78
+   ],
+   [
+    9.785,
+    10.78
+   ]
+  ],
+  "note": "In1 (middle layer): X-ray shows a lane straight down from v24 at x~9.2 that is on neither outer layer; ends on a microvia in SE ball C2 (owner continuity TP11-C2)"
+ },
+ {
+  "net": "SE_C1",
+  "layer": "I",
+  "w": 0.1,
+  "pts": [
+   "v113",
+   [
+    10.65,
+    10.05
+   ],
+   [
+    10.05,
+    10.05
+   ],
+   [
+    9.785,
+    10.38
+   ]
+  ],
+  "note": "In1: X-ray shows hidden copper from v113 up-left toward the ball array; microvia in SE ball C1 (owner continuity TP10-C1). Route approximate"
+ },
+ {
+  "net": "BTN_RIGHT",
+  "layer": "I",
+  "w": 0.1,
+  "pts": [
+   "v119",
+   [
+    13.3,
+    5.4
+   ],
+   [
+    12.6,
+    6.4
+   ],
+   [
+    12.6,
+    11.6
+   ],
+   [
+    12.2,
+    12.0
+   ],
+   [
+    9.785,
+    11.98
+   ]
+  ],
+  "note": "In1: endpoints measured (owner continuity TP1-C5) and v119 has no outer-layer exit; the middle-layer path is not resolved on the X-ray - ROUTE IS SCHEMATIC"
  }
 ]
