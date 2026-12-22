@@ -7,6 +7,7 @@ D, out, side = sys.argv[1], sys.argv[2], sys.argv[3]
 x0, y0, x1, y1 = map(float, sys.argv[4:8]); sc = float(sys.argv[8]) if len(sys.argv) > 8 else 1.0
 P, O = 300.0, 330
 im = cv2.imread(os.path.join(D, "m3_bare.jpg" if side == "F" else "m3_back.jpg"))
+x0, y0 = max(x0, -1.0), max(y0, -1.0)
 c = im[int(y0 * P + O):int(y1 * P + O), int(x0 * P + O):int(x1 * P + O)]
 hsv = cv2.cvtColor(c, cv2.COLOR_BGR2HSV); v = cv2.GaussianBlur(hsv[..., 2].astype(np.float32), (0, 0), 3)
 bg = cv2.GaussianBlur(v, (0, 0), 42); m = (v - bg) > 0

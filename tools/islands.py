@@ -146,13 +146,21 @@ def cmd_build():
         for k in ks:
             u(k, ks[0]); names[k] = net
     excl = set(rv.get("exclude", []))
-    polys = []
+    polys, gnd_polys = [], []
     for s, (lab, st, islands, _) in res.items():
         for key, ts in islands.items():
             nodes = [n for n in key.split(":", 1)[1].split() if n not in excl and "%s:%s" % (s, n) not in excl]
             if key in rv.get("pour", []):
                 for n in nodes:
                     u(n, "GND")
+                for tt in ts:                      # pour outlines, for diagnostics only (tools/copper_gnd.json)
+                    x, y, w, h, _ = st[tt]
+                    m = (lab[y:y + h, x:x + w] == tt).astype(np.uint8)
+                    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+                    for c in cs:
+                        if cv2.contourArea(c) >= 200 * SCALE * SCALE:
+                            c = cv2.approxPolyDP(c, 1.5, True)[:, 0, :]
+                            gnd_polys.append({"layer": s, "pts": [[round(float(px + x - O) / PX, 3), round(float(py + y - O) / PX, 3)] for px, py in c]})
                 continue
             if key not in rv.get("accept", {}):
                 continue
@@ -201,6 +209,7 @@ def cmd_build():
     json.dump({k: sorted(v) for k, v in sorted(nets.items())}, open(os.path.join(ROOT, "tools/nets.json"), "w"), indent=1)
     json.dump(via_nets, open(os.path.join(ROOT, "tools/via_nets.json"), "w"), indent=0)
     json.dump({"polys": [p for p in polys if p["net"] != "GND"], "vias": []}, open(os.path.join(ROOT, "tools/copper.json"), "w"))
+    json.dump(gnd_polys + [p for p in polys if p["net"] == "GND"], open(os.path.join(ROOT, "tools/copper_gnd.json"), "w"))
     for ns, mem in conflicts:
         print("CONFLICT", " / ".join(ns), ":", " ".join(mem))
     allpads = {n for s in res.values() for n in s[3] if "." in n}
