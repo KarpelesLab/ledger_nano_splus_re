@@ -283,7 +283,7 @@ USART1 in smartcard mode, three lines.
 |---|---|---|---|---|---|
 | **I/O** | **A4** | A4 → R1.1 → via v114 → back → via v67 → U2 | **PA9** (USART1_TX, pin 19) | **TP7** | high |
 | **CLK** | **D5** | D5 → front trace along the bottom edge → via v115 (in TP6) → back → via v66 → U2 | **PA8** (USART1_CK, pin 18) | **TP6** | high |
-| **RST** | **D3** | D3 → via v20 → back → via v48 → via v65 → U2 | **PA10** (pin 20) | — (R3.2 on v48) | high |
+| **MOSI / PA10** | **D3** | D3 → via v20 → back → via v48 → via v65 → U2; R3.2 on v48 → v38 → TP8 → **display MOSI (J1.1)** | **PA10** (pin 20) | TP8 | high (front neck v38 → R3.2 on the cleaned photo and the X-ray) |
 
 Other balls:
 
@@ -296,7 +296,7 @@ Other balls:
 | D4 | via v22 → back → v19 → TP13 | high |
 | C2–C5 | not wired (no trace, no via) | owner-confirmed |
 
-So of the 10 "GPIO" balls from the block diagram, 3 are the MCU link (A4, D5, D3). **D4 = display SCLK, D2 = display RES#, C1 = display CS#**; D2 and D4 continue to the
+So of the 10 "GPIO" balls from the block diagram, A4 (I/O) and D5 (CLK) are the MCU link, and **D3 = display MOSI** (also on MCU PA10, R3 pull-down). **D4 = display SCLK, D2 = display RES#, C1 = display CS#**; D2 and D4 continue to the
 display connector side (D2 → TP12 → R16; D4 → TP13 → v19 → v9 next to J1), and the MCU's own GPIOs that drove
 the OLED on the Nano S are unconnected here: on the S+ the **SE drives the display directly**. A3 has a pull-up (R4).
 C2–C5 are not wired. The display MOSI and D/C# and the right button leave the outer layers through dead-end vias; their destination is on an inner layer.

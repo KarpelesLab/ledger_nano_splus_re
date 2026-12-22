@@ -433,7 +433,7 @@
   "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
-  "net": "SE_RST",
+  "net": "DISP_MOSI",
   "layer": "F",
   "pts": [
    "U1.D3",
@@ -454,7 +454,7 @@
   "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
-  "net": "SE_RST",
+  "net": "DISP_MOSI",
   "layer": "B",
   "pts": [
    "v20",
@@ -502,7 +502,7 @@
   ]
  },
  {
-  "net": "SE_RST",
+  "net": "DISP_MOSI",
   "layer": "B",
   "pts": [
    "v48",
@@ -515,7 +515,7 @@
   "note": "hi-res back (300 px/mm profiles): lane at y=10.71 to x=21.0, diagonal to (22.95,8.75), into v65"
  },
  {
-  "net": "SE_RST",
+  "net": "DISP_MOSI",
   "layer": "F",
   "pts": [
    "v65",
@@ -524,7 +524,7 @@
   "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
-  "net": "SE_RST",
+  "net": "DISP_MOSI",
   "layer": "F",
   "pts": [
    "R3.2",
@@ -3847,5 +3847,19 @@
    "v23"
   ],
   "note": "hi-res back: v15 lane up-right to (7.47,7.43), hidden under the TP13/TP11 silk, visible at x=9.2 (y 5.8-6.35) between the TP11 and TP22 labels, under TP22 silk, then the v23 lane. D6 anode on the switch node = textbook boost (L1 VIN->SW, D6 SW->VOUT); front D6.2/v15 copper is isolated from the VBUS area (medium: parts under silk)"
+ },
+ {
+  "net": "DISP_MOSI",
+  "layer": "F",
+  "w": 0.15,
+  "pts": [
+   "v38",
+   [
+    14.45,
+    10.5
+   ],
+   "R3.2"
+  ],
+  "note": "cleaned front 20261222_103222 + X-ray: v38 annular ring has a neck into the R3.2 pad; so display MOSI (TP8/v38) is the SE D3 / MCU PA10 net, R3 = pull-down"
  }
 ]

@@ -7,7 +7,7 @@
 	(property "Reference" "REF**"
 		(at 0 0 0)
 		(layer "F.SilkS")
-		(uuid "74e6ec6d-83b2-467d-adb0-1d9adb660f21")
+		(uuid "cb0760ff-4e87-4bbf-9221-85260bb58878")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -17,7 +17,7 @@
 	(property "Value" "USB_C_MidMount_NanoSPlus"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "04e69b91-4522-4b27-8602-d3dd181b417a")
+		(uuid "ad342e73-cc62-4fd6-89d0-b453e77fc254")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -28,7 +28,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "79b01659-4066-4909-b5bf-7eea78caf492")
+		(uuid "afaa27f2-036a-436d-a79c-cb578dddcc5f")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39,7 +39,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "aae3820c-08d1-44c0-bcd0-bcf976fe71bc")
+		(uuid "9d75c7c5-a4c5-4a18-9b98-e5f793bf6292")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -55,7 +55,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "350fd0be-fbdd-4ad8-b221-2de156267181")
+		(uuid "25865a45-0e58-432b-9082-b583a09e58cb")
 	)
 	(fp_line
 		(start -2 6.2)
@@ -65,7 +65,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "e940e3fb-d49d-4023-bede-618a7fb4f1e3")
+		(uuid "9d62c64d-6a96-4826-b083-6e956c829a59")
 	)
 	(fp_line
 		(start 7.3 -6.2)
@@ -75,7 +75,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "bac44f68-2311-431d-90ba-3b6cc83efcc3")
+		(uuid "2c0a5eb3-d9f6-4958-91b1-0e87b2cbd761")
 	)
 	(fp_line
 		(start 7.3 6.2)
@@ -85,7 +85,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "96024a77-2ed2-40fb-8673-7a48ef1e1641")
+		(uuid "e81da49e-60e2-4a8f-9c98-fc0e3bf2e1bb")
 	)
 	(fp_line
 		(start -0.4 -4.47)
@@ -95,7 +95,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "8c02e6bd-1156-4645-879a-d65219757435")
+		(uuid "caa7175a-b728-451b-a9e0-bf2bc7a667ef")
 	)
 	(fp_line
 		(start -0.4 4.47)
@@ -105,7 +105,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "ee58a5de-fbfc-4157-99f7-5f339b2486da")
+		(uuid "f27ba89d-c6f5-4ea5-9c35-9f2abc42bdde")
 	)
 	(fp_line
 		(start 7.1 -4.47)
@@ -115,7 +115,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "1e3681d3-5928-4064-b13e-a3cd49a624d2")
+		(uuid "affadbed-f75b-4ff8-b572-5104c395919c")
 	)
 	(fp_line
 		(start 7.1 4.47)
@@ -125,7 +125,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "2b3704c3-8ca6-417f-bb63-c1689f939da0")
+		(uuid "544c3e58-2aaa-4dc0-9e7e-d247702f4b4c")
 	)
 	(pad "1" smd roundrect
 		(at -1.59 -3.765)
@@ -133,7 +133,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "fe76d5b2-acd3-44dc-8b81-e7ebc3bca622")
+		(uuid "ffd45094-a2bf-4dcd-8baa-e3b09badbb8f")
 	)
 	(pad "2" smd roundrect
 		(at -1.59 -3.365)
@@ -141,7 +141,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "bfee28ca-356a-4ce5-b4a7-4837ee749aa7")
+		(uuid "50471558-fa40-480f-bfe4-db855895db36")
 	)
 	(pad "3" smd roundrect
 		(at -1.59 -2.965)
@@ -149,7 +149,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "091c2044-823a-4f95-8338-9d4c74785081")
+		(uuid "18eb1b8e-06ee-4d92-8609-cabba0ae8bea")
 	)
 	(pad "4" smd roundrect
 		(at -1.59 -2.565)
@@ -157,7 +157,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "68d2123e-5133-47e4-a9e6-75d2e552bc1b")
+		(uuid "9f5b32a3-b17d-4c1a-8439-05ea1327e6d5")
 	)
 	(pad "5" smd roundrect
 		(at -1.59 -2.165)
@@ -165,7 +165,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "6b8bfb3b-38ec-4c89-80da-560423716d0b")
+		(uuid "fd6845d0-f061-49d1-a1d2-8c182efa0a0f")
 	)
 	(pad "6" smd roundrect
 		(at -1.59 -1.765)
@@ -173,7 +173,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "2caee1b4-4939-483e-8ee4-474d2ebef1ce")
+		(uuid "5ca47ddc-4442-49e5-8321-bc3391b1ca08")
 	)
 	(pad "7" smd roundrect
 		(at -1.59 -1.365)
@@ -181,7 +181,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "0307d2b8-fddb-4cb1-8cac-2096aa24ce99")
+		(uuid "636accd6-5d12-48eb-9563-ac0b14e017e0")
 	)
 	(pad "8" smd roundrect
 		(at -1.59 -0.964999)
@@ -189,7 +189,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "0c667c80-5ee2-42cd-9c90-4dd7446697a2")
+		(uuid "2a6dda88-8070-4163-8ca4-45aff45c2340")
 	)
 	(pad "9" smd roundrect
 		(at -1.59 -0.565)
@@ -197,7 +197,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "2a9fc709-c8c6-4e0f-a751-dd047a39b91f")
+		(uuid "9b138c56-d1c0-4cef-a4e2-d2f8eb795326")
 	)
 	(pad "10" smd roundrect
 		(at -1.59 -0.165)
@@ -205,7 +205,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "3cddfbd2-2960-40ee-b03b-9e9f73e75e82")
+		(uuid "4ef3695e-7a84-4922-8b9b-f8132bd0e654")
 	)
 	(pad "11" smd roundrect
 		(at -1.59 0.234999)
@@ -213,7 +213,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "8b1a4334-35d3-4e0d-b3b7-9076ea8505ca")
+		(uuid "e38c8997-80d0-4732-b656-21359e0b126a")
 	)
 	(pad "12" smd roundrect
 		(at -1.59 0.634999)
@@ -221,7 +221,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "31f2610e-b18f-4e8d-b5a2-9b1e68de2325")
+		(uuid "53b6d581-6f6a-4099-8b9c-f07dc7b4bfa4")
 	)
 	(pad "13" smd roundrect
 		(at -1.59 1.035)
@@ -229,7 +229,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "52e1e90c-e1c0-4b1b-872d-28b761fd6232")
+		(uuid "70c92c49-d40c-41a2-9682-fdd7bda39c9e")
 	)
 	(pad "14" smd roundrect
 		(at -1.59 1.435)
@@ -237,7 +237,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "d30545fb-72d6-4565-9664-028e64099ae4")
+		(uuid "0b845838-a131-4297-ba8b-94a24e961153")
 	)
 	(pad "15" smd roundrect
 		(at -1.59 1.834999)
@@ -245,7 +245,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "80537960-c9bb-487c-865f-dee11c15e492")
+		(uuid "93683839-d0cc-4c9e-b4e7-8fd7b25d2b76")
 	)
 	(pad "16" smd roundrect
 		(at -1.59 2.234999)
@@ -253,7 +253,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "d777bf51-54b6-4a00-8619-c191fcd4537c")
+		(uuid "9e6e8a89-d795-457e-ba83-03a6b303803d")
 	)
 	(pad "17" smd roundrect
 		(at -1.59 2.635)
@@ -261,7 +261,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "ed4bb75d-bf92-442d-8f79-a839e40c136a")
+		(uuid "c233a6fb-f94d-4c42-9355-d146ad03a9ec")
 	)
 	(pad "18" smd roundrect
 		(at -1.59 3.035)
@@ -269,7 +269,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "875bb7c2-992b-4b95-bead-5c8a1422a7d1")
+		(uuid "b527daa9-64b8-40ba-959b-409f263415a3")
 	)
 	(pad "19" smd roundrect
 		(at -1.59 3.435)
@@ -277,7 +277,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "132d8ac8-9c23-4837-a1f0-704a3aa14b49")
+		(uuid "87916325-0d64-482c-964f-a7d8fbbcfbe5")
 	)
 	(pad "20" smd roundrect
 		(at -1.59 3.834999)
@@ -285,7 +285,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "8d8923e2-9f90-426d-a1d1-d1036484b401")
+		(uuid "ff58a4e2-7347-40b5-bcd9-c5566c9a4f30")
 	)
 	(pad "B1" thru_hole rect
 		(at -0.58 -2.05)
@@ -294,7 +294,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "f1d0e389-6c19-4e92-8da1-cb18c7d3ee01")
+		(uuid "674f88b9-73b0-48ed-8736-40974cea1230")
 	)
 	(pad "B2" thru_hole rect
 		(at -0.58 -1.25)
@@ -303,7 +303,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "fe5ea91c-ef95-4ff6-b081-da30e8596aa6")
+		(uuid "3b74b60d-e90b-4109-b165-160ad2600154")
 	)
 	(pad "B3" thru_hole rect
 		(at -0.58 -0.45)
@@ -312,7 +312,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "e6657b59-095b-4025-8cc1-c8d539a4b721")
+		(uuid "822e1566-29e3-46ff-ac59-3e7ccc3fd686")
 	)
 	(pad "B4" thru_hole rect
 		(at -0.58 0.349999)
@@ -321,7 +321,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "ed5de697-12b8-4a29-85c2-bbcac5a7c5c5")
+		(uuid "1843173d-881c-4323-b436-397fd4f75e5f")
 	)
 	(pad "B5" thru_hole rect
 		(at -0.58 1.15)
@@ -330,7 +330,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "f28d3836-f6bf-4895-b71f-216a299702ae")
+		(uuid "28887282-4db4-4f69-a997-feeca914e6e0")
 	)
 	(pad "B6" thru_hole rect
 		(at -0.58 1.949999)
@@ -339,7 +339,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "a411abda-bcc7-4fb5-b8dd-c8124b81fe91")
+		(uuid "7216ab38-f1e3-4fa3-91ed-9f2a3d7e5ff0")
 	)
 	(pad "E1" smd roundrect
 		(at -1.4 -4.515)
@@ -347,7 +347,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "1efbda5b-d544-4924-8bd4-a2bca98e6293")
+		(uuid "3b9b9b6d-000c-45de-a347-de04f1f1864f")
 	)
 	(pad "E2" smd roundrect
 		(at -1.4 4.584999)
@@ -355,7 +355,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(thermal_bridge_angle 45)
-		(uuid "86c307c6-4485-4b86-86bf-1e0260d86df9")
+		(uuid "ef3ff55d-2870-4bd4-b62d-24654af2cfc3")
 	)
 	(pad "SH" thru_hole oval
 		(at -0.92 5.41)
@@ -364,7 +364,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "da1fe2c7-44d2-4b28-ae00-73e67997e603")
+		(uuid "45d76d55-775d-4a88-8ba0-8862d7c516c9")
 	)
 	(pad "SH" thru_hole oval
 		(at -0.914999 -5.51)
@@ -373,7 +373,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "1974c7ca-3b84-49e3-86b9-4929c455a612")
+		(uuid "5c8ece4c-189b-4583-aa26-dcbb1b936c18")
 	)
 	(pad "SH" thru_hole oval
 		(at 3.96 5.41)
@@ -382,7 +382,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "524c909a-2241-4647-b17a-28ae2e9d23bc")
+		(uuid "f76ed512-e34f-461b-ae47-0156193a432a")
 	)
 	(pad "SH" thru_hole oval
 		(at 4 -5.51)
@@ -391,7 +391,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "aa02d96d-0f19-4d50-beee-512f54913e30")
+		(uuid "fd07134b-8b12-4b7e-afdc-4c317b52678f")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/ledger_nano_splus.3dshapes/USB_C_MidMount.wrl"

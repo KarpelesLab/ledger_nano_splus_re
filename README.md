@@ -26,11 +26,10 @@ secure element, which the Nano S+, Nano Gen5, Flex and Stax all share.
   photos, plus measurements: **B1 = VCC**, **D1 = GND**, **C1 ≠ GND**. The layout matches ST's block
   diagram exactly: 12 GND, B1 = VCC1, C1 = VCC2 (hypothesis), and A3, A4, C2–C5, D2–D5 = the 10 GPIOs.
   **SE ↔ MCU link traced** (same as the Nano S, USART1 smartcard mode): ball A4 = I/O (MCU PA9, test pad TP7),
-  D5 = CLK (PA8, TP6), D3 = RST (PA10). See `docs/secure_element.md` §3.2.
+  D5 = CLK (PA8, TP6); D3 drives the display MOSI and is also on MCU PA10 (R3 pull-down). See `docs/secure_element.md` §3.2.
   The **SE also reads both buttons and drives the display (Hirose BM20, same as the Nano X) directly**; the MCU's
-  old display GPIOs are unconnected. Display SPI: SCLK = D4, CS# = C1, RES# = D2 (traced), MOSI and D/C# reach
-  dead-end vias (v38, v24) and drop to an inner layer of the 4-layer board; SE balls C2–C5 are **not wired**
-  (see `docs/kicad.md`).
+  old display GPIOs are unconnected. Display SPI: SCLK = D4, CS# = C1, RES# = D2, MOSI = D3 (all traced). D/C# only reaches TP11
+  (3-wire SPI?); SE balls C2–C5 are **not wired**. The board is 2-layer (X-ray, see `docs/kicad.md`).
 
 - **Main board:** reconstructed in KiCad from photos: outline, all 82 parts placed (±0.05 mm), 120 vias,
   photo underlays. Main chips: STM32F042K6 (MCU, as on the Nano S), STUSB4500L (USB-C sink controller),

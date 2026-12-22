@@ -84,7 +84,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 
 - **Display (J1, Hirose BM20)** — every J1 lane read on the back (raw close-ups 014159/014204, 400–550 px/mm,
   binarized); the lanes are nested so they cannot cross, and all functions match the Nano X pinout:
-  **1 MOSI** → TP14 → v32 → v37 → v38/TP8 → inner layer → SE; **2 GND**; **3 VDD** → back lane on the *inner* side of the
+  **1 MOSI** → TP14 → v32 → v37 → TP8/v38 → front neck → R3.2 → v48 → **SE D3** (and MCU PA10); **2 GND**; **3 VDD** → back lane on the *inner* side of the
   odd-pin column → **J1.11**; **4 SCLK** → v9 → v19 → **SE D4** (TP13); **5 D/C#** → lane rising at x≈4.5 (inside MOSI) →
   along y=3.85 → **TP11 → v24** → inner layer; **6 RES#** → v10 → R16 pull-up → **SE D2** (TP12);
   **7 GND** → lane at x≈4.97 → under the C14 "+" → along y=4.18 into the ground polygon at v17 (it does not touch C14);
@@ -93,7 +93,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
   **12 VCC** → v3 → boost output.
 - **Display power**: panel VCC = U3 boost output (R8.1) → v3 → J1.12; J1.3 and J1.11 (VDD) tied.
 
-- **SE ↔ MCU**: I/O (A4/PA9/TP7), CLK (D5/PA8/TP6), RST (D3/PA10, R3). SE VCC (B1 → v26 → C2.1; on the front R7.2 → C2.1 → C1.1 → R4.2/R1.2 is one rail, so SE VCC = +3V0). See `secure_element.md` §3.2.
+- **SE ↔ MCU**: I/O (A4/PA9/TP7), CLK (D5/PA8/TP6), D3/PA10 (R3 pull-down) which is also the **display MOSI** (v48 → R3.2 → front neck → v38 → TP8 → J1.1). SE VCC (B1 → v26 → C2.1; on the front R7.2 → C2.1 → C1.1 → R4.2/R1.2 is one rail, so SE VCC = +3V0). See `secure_element.md` §3.2.
 - **MCU VDD is +3V0**: C7.2 → v47 → front lane along y≈4.6 under the U2 label → R2.1 (the +3V0 rail).
 - **+3V0 rail**: U5 (AD30) pin 5 → C21/C20/R2 → MCU VDDA (pin 5), C9/C1, R1/R4/R7 pull-ups, SE B1.
 - **MCU**: VDD (C7), VDDIO2 (C5), NRST (C3, TP28), BOOT0 to the exposed pad (GND), SWCLK PA14 → v62, SWDIO PA13 → v64,
@@ -168,7 +168,8 @@ copper masks: +6.5 on photo copper vs −19 on gaps). Front pads near the SE lan
 the back test pads and the MCU pads within 0.03 mm.
 
 - No copper shows in the X-ray that is not on one of the two outer layers (no inner signal layer).
-- Every signal via's clearance ring is broken only where an outer-layer trace leaves it. v24 (TP11 ← J1.5 D/C#),
+- Every signal via's clearance ring is broken only where an outer-layer trace leaves it. v38's ring opens toward R3.2
+  (front neck, also seen on the cleaned photo 103222): display MOSI = SE D3. v24 (TP11 ← J1.5 D/C#),
   v113 (TP10) and v119 (right button, from TP1/v59) each have exactly one exit, the back lane already traced: on this
   board those nets end there.
 - SE balls C2–C5: no trace and no via-in-pad (back under the SE is plain lane/pour, no via caps).
