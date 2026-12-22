@@ -41,8 +41,8 @@ PARTS = {
                      "CHN 821 A. BOOT0 (pin 31) is tied to the exposed pad (GND).",
                marking="F042K6\n6Q23N 1693\nCHN 821 A", mark_box=[3.9, 2.4, -90]),
     "U3": dict(title="LT3461 boost converter (marked LTAEB): 1 SW, 2 GND, 3 FB, 4 SHDN, 5 VOUT, 6 VIN; display panel VCC", package="SOT-23-6",
-               notes="Not identified yet. Pin 1 drives the power inductor L1; pin 5 goes to D6 and C12. Probably the "
-                     "display supply (boost) or a buck converter.",
+               notes="Analog Devices LT3461ES6 step-up converter (marking LTAEB). VIN/SHDN = VBUS, SW -> L1, "
+                     "VOUT (C12/C13/D6 cathode) = display panel VCC via R8 -> J1 pin 12; FB from the R8/R10 divider.",
                marking="LTAEB", mark_box=[2.4, 0.8, 180]),
     "U4": dict(title="STUSB4500L USB-C sink controller", package="QFN-24, 4 x 4 mm",
                notes="USB Type-C / Power Delivery sink controller (identified from the 4500L marking, ST logo). "
