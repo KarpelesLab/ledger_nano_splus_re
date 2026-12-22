@@ -375,24 +375,21 @@
     12.05
    ],
    [
-    8.85,
-    12.85
-   ],
-   [
-    9.3,
+    8.84,
     13.1
    ],
    [
-    13.5,
-    13.1
+    9.14,
+    13.4
    ],
    [
-    14.1,
-    12.95
+    15.25,
+    13.4
    ],
    "v115"
   ],
-  "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
+  "note": "cleaned front 103222 (profiles x=10.9/11.5/12.3: lane centre y=13.40, gaps 13.20-13.34 and 13.46-13.60): CLK runs under the U1 / E2329 silk close to the board edge (owner), so the SE ground pour above it reaches the left side",
+  "w": 0.1
  },
  {
   "net": "SE_CLK",
