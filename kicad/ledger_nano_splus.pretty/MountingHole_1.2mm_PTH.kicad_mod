@@ -7,7 +7,7 @@
 	(property "Reference" "REF**"
 		(at 0 0 0)
 		(layer "F.SilkS")
-		(uuid "ea28867c-32dd-4fd9-9b1f-cae9109e3e31")
+		(uuid "1c30ee7b-8813-43f7-a4b8-10e0674071ff")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -17,7 +17,7 @@
 	(property "Value" "MountingHole_1.2mm_PTH"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "8998863f-2d15-49af-ac4f-d974336aec18")
+		(uuid "674f2b75-a891-4877-87bc-395379746048")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -28,7 +28,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "c1c9d441-1e04-4f57-8008-9e4a234d70e1")
+		(uuid "5619aff8-9706-4409-ba98-1ca62e2f7a33")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39,7 +39,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "04d6b7cb-2af7-4f1c-bda1-54e1e2d49e12")
+		(uuid "fb77f3f9-f043-4c84-af8d-b6cc4ab2543a")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -53,7 +53,7 @@
 		(drill 1.2)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "0ddb951a-7c17-41be-bffe-ee6daed8b7ff")
+		(uuid "859f594f-6e50-4cbb-ae74-697a11c7b1c9")
 	)
 	(embedded_fonts no)
 )

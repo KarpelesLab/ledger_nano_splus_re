@@ -120,7 +120,7 @@ NETS = {
     "VBUS_IN": "USB-C VBUS at the connector: back pin B6 -> v102 -> TVS D1, C17, TP15 (v97) -> back lane -> v75 -> R15 (STUSB4500 VBUS_VS_DISCH sense) and Q1 source (pin 2), R12 (gate pull-up).",
     "Q1_GATE": "Gate of the PMOS VBUS switch Q1 (pin 1): R12 to VBUS_IN (off by default), R14 to STUSB4500 VBUS_EN_SNK (pulls the gate low once a contract is in place); front v72 -> back -> v76 -> R14.1.",
     "VBUS": "VBUS as used on the board: LDO U5 (VIN/EN, TP16), boost U3 VIN/L1.2/C10/D6, STUSB4500 DISCH (R13) and VBUS_VS_DISCH (R15). Fed from VBUS_IN through the PMOS switch Q1: drain (pin 3) -> lane under the R15/R14 silk -> C20.2 (LDO input cap) -> U5.1.",
-    "VCC_PANEL": "Display panel supply: U3 boost output (pin 5, D6 cathode, C12) and R8.1 (top of the feedback divider) -> v3 -> J1 pin 12 (VCC on the Nano X pinout). Pin 5 to R8.1 is inferred (hidden under U3).",
+    "VCC_PANEL": "Display panel supply: U3 boost output (pin 5, D6 cathode, C12) and R8.1 (top of the feedback divider) -> v3 -> J1 pin 12 (VCC on the Nano X pinout). Pin 5 / C12 / C13 -> v7 -> TP9 -> back lane -> v3 -> R8.1 and J1 pin 12.",
     "DISP_VDD": "Display logic VDD: J1 pins 3 and 11 tied by a back lane on the inner side of the connector; C16 decoupling; inferred via-in-pad v120 to R16.1 (RES# pull-up) and the inner supply.",
     "DISP_DC": "Display D/C#: J1 pin 5 -> back lane along y=3.85 -> TP11 -> v24 -> inner layer (destination not visible; SE C2-C5 are not wired).",
     "DISP_VCOMH": "Display VCOMH: J1 pin 9 -> C14 top pad (VCOMH capacitor, other pad to the ground pour) -> test pad TP22.",
@@ -131,7 +131,7 @@ NETS = {
     "BTN_RIGHT": "Right button SW1 -> v89 -> back lane along the top edge -> TP1 (R2 pull-up via v59) -> v119 -> inner layer (destination not visible).",
     "BTN_LEFT": "Left button SW2 -> v34 -> TP2 -> back -> v33 -> R4 (pull-up to +3V0) -> SE ball A3: the SE reads the button directly.",
     "SW2_SIG": "Left button SW2 to test pad TP2 (MCU side not traced yet).",
-    "U3_P1": "U3 pin 1 to the inductor L1 (switch node?).", 
+    "U3_SW": "Boost switch node: U3 pin 1 -> L1.1 (and TP3, v23, v28) -> back lane under the TP22/TP11/TP13 labels -> v15 -> D6 anode (D6 cathode = panel VCC).", 
     "U3_P3": "U3 pin 3 with R10.", "R11_P2": "R11 to back test pad TP23.",
 }
 
