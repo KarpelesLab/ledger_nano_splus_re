@@ -5,9 +5,9 @@ carries each signal is in [`secure_element.md`](secure_element.md) §3.2 and
 [`kicad.md`](kicad.md); this file names signals only.
 
 Besides the tags from the README (**[seen]**, **[inferred]**, **[TBD]**), this file uses
-**[trace]**: recorded on the lines of a simulated device. The byte values and the order of
-events are as recorded; timings are approximate. Nothing tagged **[trace]** has been confirmed
-with a logic analyser on a real board yet.
+**[trace]**: taken from a recording of the lines. The byte values and the order of events are
+as recorded; timings are approximate. Nothing tagged **[trace]** has been confirmed with a logic
+analyser on the board yet.
 
 ```
   host <== USB ==> MCU <== CLK, I/O, RST ==> SE ==> OLED (SCLK, MOSI, CS#, D/C#, RES#)
@@ -17,6 +17,9 @@ with a logic analyser on a real board yet.
 
 The screen and the buttons are wired to the SE only. **No display data and no button state
 crosses the SE ↔ MCU link.**
+
+Unless noted, §1–§3 describe OS 1.6.0 with the MCU firmware it ships with (4.7.0). §4 lists what
+changes in other OS versions (1.0.0 to 1.7.2) and with other MCU firmware.
 
 ## 1. SE ↔ MCU link (ISO 7816-3 style, three wires)
 
@@ -36,7 +39,7 @@ crosses the SE ↔ MCU link.**
 | ~112 | RST goes high |
 | ~114.7 | SE sends its ATR (about 30 000 clocks after RST rises, inside ISO 7816-3's 40 000-clock window) |
 | ~137.5 | MCU sends a PPS. The SE echoes it, then both sides switch rate |
-| ~239.8 | First packet from the SE (§1.4) |
+| ~239.8 | SE asks for the session start (`1F`, §1.4). OS versions before 1.5.0 send nothing here and wait (§4.1) |
 
 ### 1.3 Character format and rates
 
@@ -51,8 +54,9 @@ crosses the SE ↔ MCU link.**
   TS T0 TA1 |-- 05 "1.6.0" ---| |-04 target_id 0x33100004-|
   ```
   `TA1 = 87`: Fi = 8 (reserved in ISO 7816-3), Di = 7 (D = 64). No TDi, so T=0 only and no TCK.
-  The historical bytes are two length-prefixed fields: a version string, which differs between
-  units (`1.0.2` on the measured one), and the target id.
+  The historical bytes are two length-prefixed fields: the OS version string (`1.0.2` on the
+  measured unit) and the target id. T0's low nibble is the historical byte count, so it follows the
+  version string's length (§4.1).
 - **PPS** (MCU → SE, then the SE echoes the same 4 bytes) **[trace]**:
 
   ```
@@ -77,7 +81,8 @@ e.g. `4E 00 02 00 64` = tag `0x4E`, 2 bytes of payload, `00 64`.
 
 Turn taking (half duplex) **[trace]**:
 
-1. The SE opens with `1F 00 01 01`. The MCU answers with **one** packet, the session start (`01`).
+1. The session start (`01`) is the MCU's first packet. From OS 1.5.0 the SE asks for it with
+   `1F 00 01 01`; older versions send nothing and wait for it (§4.1).
 2. In its turn the SE sends any number of **commands** (tags `0x30`–`0x5F`), then **one status**
    (tags `0x60`–`0x6F`, normally `60 00 02 00 00`). The status ends its turn.
 3. The MCU then sends **exactly one event** (tags `0x01`–`0x2F`), once it has one (a timer tick,
@@ -90,7 +95,7 @@ From power-on through USB enumeration and one APDU (`E0 01 00 00 00`):
 
 | Tag | SDK name | Dir | Payload as seen | Content |
 |---|---|---|---|---|
-| `1F` | SE_READY_TO_RECEIVE_START_SESSION | SE→MCU | `01` | opens the session |
+| `1F` | SE_READY_TO_RECEIVE_START_SESSION | SE→MCU | `01` | asks for the session start (OS 1.5.0 and later) |
 | `01` | SESSION_START_EVENT | MCU→SE | `00 18 00 03 01` `05 "4.7.0"` `04 f4 d8 aa 43` `06 "3.16.0"` `04 f1 30 89 74` | kind byte (`00`), a 32-bit word, then length-prefixed fields: MCU firmware version, a key id, MCU bootloader version, a key id |
 | `4E` | SET_TICKER_INTERVAL | SE→MCU | `00 64` | tick period in ms, u16 BE (100 ms) |
 | `0E` | TICKER_EVENT | MCU→SE | (none) | one tick per period (seen every ~104 ms) |
@@ -98,7 +103,8 @@ From power-on through USB enumeration and one APDU (`E0 01 00 00 00`):
 | `33` | UNSEC_CHUNK_READ_EXT | SE→MCU | e.g. `00 20 02 00 00 4d 60`, `00 f0 02 00 00 00 f0` | asks the MCU for a chunk of its memory (32 or 240 bytes). Layout **[inferred]**: u16 length, u8 area, u32 offset |
 | `12` | UNSEC_CHUNK_EVENT | MCU→SE | the bytes asked for | answer to `33` |
 | `31` | MCU | SE→MCU | `01` | **[TBD]** |
-| `52` | REQUEST_STATUS | SE→MCU | (none) | about once a second **[TBD]** |
+| `52` | REQUEST_STATUS | SE→MCU | (none) | now and then; how often varies from run to run **[TBD]** |
+| `4C` | MORE_TIME | SE→MCU | (none) | OS before 1.2.0 only: sent before the status on every tick (§4.1) |
 | `4F` | USB_CONFIG | SE→MCU | §1.6 | USB device control |
 | `0F` | USB_EVENT | MCU→SE | `01` | bus reset (the SDK also defines `02` SOF, `04` suspend, `08` resume) |
 | `10` | USB_EP_XFER_EVENT | MCU→SE | `ep type len data…` | a USB transfer completed, §1.6 |
@@ -179,8 +185,8 @@ There's no MISO line: nothing is read back from the controller.
 
 ### 2.2 Byte format **[trace]**
 
-SPI **mode 0**, **MSB first**. A 128-byte page takes about 0.55 ms (≈ 1.9 Mbit/s); the rate on a
-real board and its regularity are **[TBD]**.
+SPI **mode 0**, **MSB first**. A 128-byte page takes about 0.55 ms (≈ 1.9 Mbit/s); the exact rate and
+its regularity are **[TBD]**.
 
 ```
 D/C#  ==X=========(command: low / data: high)==============================X== (back low)
@@ -218,7 +224,8 @@ A4          display follows RAM
 22 00 07    page range 0..7
 ```
 
-Whether every unit gets this same sequence is **[TBD]**.
+Every OS version sends this sequence. It goes out
+right after the session start, so its timing follows whatever the session start's timing is.
 
 ### 2.4 Frame updates **[trace]**
 
@@ -234,7 +241,8 @@ CMD   B7          DATA 128 bytes                 page 7
 ```
 
 That's 8 × 128 = 1024 data bytes, one bit per pixel, each byte a vertical strip of 8 rows (LSB on
-top). The first frame is followed by `AF` (display on). **The `DB`, `D5` and `81` values vary
+top). Up to 1.6.0 the pages go out in order, 0 to 7; from 1.6.1 each frame sends them in a
+different order (§4.3). The first frame is followed by `AF` (display on). **The `DB`, `D5` and `81` values vary
 from frame to frame**: `DB 40`→`DB 60`, `D5 60`→`D5 20`, `81 43`→`81 42` in the capture.
 
 ## 3. Buttons
@@ -249,11 +257,58 @@ GND when pressed **[inferred]**. They're plain levels read by the SE; nothing ab
 the SE ↔ MCU link, even while a button is pressed **[trace]** (unlike the Nano S, where the MCU
 reads the buttons).
 
-## 4. Open points
+## 4. Differences between versions **[trace]**
 
-- Probe it all on a real board: CLK frequency, the RST-rise-to-ATR delay, the PPS, the display
+Every Nano S+ OS release from 1.0.0 to 1.7.2 was run, each with the MCU firmware it ships
+with, through power-up, USB enumeration and one APDU. **The packet framing (§1.4) is identical in
+all of them**, as are the electrical side, the PPS (`FF 10 97 78`) and the rates. What changes is
+the exchange.
+
+### 4.1 OS (SE side)
+
+| OS versions | Who starts the session | On each tick, the SE sends | MCU memory reads (`33`/`12`) | USB device | Interfaces (config length) |
+|---|---|---|---|---|---|
+| before 1.2.0 | **the MCU, unprompted**: the SE sends nothing after the PPS | `4C 00 00` then `60 00 02 00 00` | 298–299 reads, at most `0x70` bytes each | `2C97:5011` | 2 HID (0x40 bytes), EP `0x82/0x02`, `0x83/0x03` |
+| 1.2.0 | the MCU, unprompted | `60 00 02 00 00` | 298 reads, at most `0x70` | `2C97:5011` | 2 HID (0x40) |
+| 1.3.0 … 1.3.2 | the MCU, unprompted | `60 00 02 00 00` | 298 reads, at most `0x70` | `2C97:5000` | 2 HID (0x40) |
+| 1.4.0 … 1.4.1 | the MCU, unprompted | `60 00 02 00 00` | 144 reads, at most `0xF0` | `2C97:5000` | 3 HID (0x60), adds EP `0x81/0x01`; EP0 now also set up with `USB_CONFIG 04` |
+| **1.5.0 … 1.7.2** | **the SE asks**: `1F 00 01 01` about 100 ms after the PPS | `60 00 02 00 00` | 144 reads, at most `0xF0` | `2C97:5000` | 3 HID (0x60) |
+
+For an OS before 1.5.0 (1.0.2, for instance) this means that after the PPS echo the SE stays
+silent until it receives a session start; nothing on the line prompts for one. The packets it
+sends after that use the same tags and the same framing as later versions.
+
+**ATR.** Every release carries a 5-character version and sends `3B 1B 87 05 …` (11 historical
+bytes). The target id `0x33100004` and TA1 `87` are the same in every version.
+
+### 4.2 MCU firmware (MCU side)
+
+Pairing each OS with other MCU firmware shows which side drives each difference:
+
+- **Answering `1F`:** MCU 4.7.0 sends the session start as soon as it receives `1F`. Without one
+  (an OS before 1.5.0), it sends it anyway after about 1.34 s. MCU 4.02 sends it at about 760 ms
+  and 4.6.1 at about 648 ms whether or not `1F` came first.
+- **Session start payload:** the strings carry the MCU's own version and bootloader version, so
+  its length changes with the MCU: with 4.02 it's
+  `00 18 00 03 01 04 "4.02" 04 f4 d8 aa 43 04 "3.12" 04 f1 30 89 74` (`01 00 19` header).
+  With 4.7.0 it's §1.5's `05 "4.7.0" … 06 "3.16.0" …` (`01 00 1C`).
+- Every OS/MCU pairing tried (1.0.2 with 4.7.0, 1.6.0 with 4.02 and 4.6.1, 1.4.1 with 4.7.0)
+  completes the session and answers the APDU.
+
+### 4.3 Display
+
+| OS versions | Panel set-up | Prelude of each frame | Page order |
+|---|---|---|---|
+| 1.0.0 … 1.6.0 | §2.3 (31 bytes) | §2.4, with `DB`/`D5`/`81` values varying between frames | 0 … 7 |
+| 1.6.1 … 1.7.2 | §2.3 | §2.4 | **different every frame**, e.g. `2 4 5 1 3 7 6 0`, then `7 3 0 4 2 5 6 1` |
+
+Each page is still selected with its own `B0`+n command, so the reordering doesn't change how a
+page is addressed or sized (128 data bytes).
+
+## 5. Open points
+
+- Probe it all with a logic analyser on the board: CLK frequency, the RST-rise-to-ATR delay, the PPS, the display
   rate and per-byte CS# framing.
-- Whether all units get the same display set-up.
 - Whether the SE flags parity errors on I/O.
 - The layout of `UNSEC_CHUNK_READ_EXT`; tag `31` with `01`; `REQUEST_STATUS`; the `82` in the OUT
   report's `ep` byte.
