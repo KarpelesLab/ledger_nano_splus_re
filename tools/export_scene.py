@@ -237,7 +237,10 @@ def main():
         for layer, side in ((pcbnew.F_Cu, "front"), (pcbnew.B_Cu, "back")):
             if not z.IsOnLayer(layer):
                 continue
-            polys = z.GetFilledPolysList(layer)
+            # KiCad stores fills fractured (holes joined to the outline by zero-width slits); triangulating that
+            # leaves hairline cracks in the viewer, so export real outlines + holes
+            polys = pcbnew.SHAPE_POLY_SET(z.GetFilledPolysList(layer))
+            polys.Unfracture()
             for i in range(polys.OutlineCount()):
                 rings = [ring(polys.Outline(i))] + [ring(polys.Hole(i, j)) for j in range(polys.HoleCount(i))]
                 scene["fills"].append({"side": side, "net": z.GetNetname(), "rings": rings})

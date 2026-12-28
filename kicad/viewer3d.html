@@ -73,7 +73,9 @@ const T = S.thickness, top = T / 2;
 const $ = id => document.getElementById(id);
 
 // ---- renderer, camera, lights ----
-const renderer = new THREE.WebGLRenderer({ antialias: true });
+// copper, silk and pads sit a few microns above the board faces: a linear depth buffer cannot separate them
+// from the board at viewing distance (z-fighting shards, worst on the back), a logarithmic one can
+const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 $('view').append(renderer.domElement);
