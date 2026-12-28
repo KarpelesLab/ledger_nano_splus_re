@@ -148,7 +148,7 @@ their QFN pad.
   drop through dead-end vias — display D/C# (J1.5 → TP11 → v24), right button
   (SW1 → TP1 → v119) and TP10 (v113) — continue on an inner layer to a destination that is not visible on the outer
   layers.
-- **Inferred by function** where the outer copper stops: VBUS on L1.2 (boost input), U5.1 (LDO input), R15.1 (VBUS sense); GND on TP18.
+- **Inferred by function** where the outer copper stops: VBUS on L1.2 (boost input), U5.1 (LDO input), R15.1 (VBUS sense). TP18 is +3V0 (owner powered the SE through it and got an ATR, 2026-12-28).
 
 All 12 used display connector pins are traced on the outer layers. D/C# ends in a dead-end via (v24)
 whose inner-layer continuation is not visible; SE balls C2–C5 are not wired.

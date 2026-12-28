@@ -1,6 +1,6 @@
 # Secure Element (U1, ST33K1M5) – Ledger Nano S+ / Flex / Stax
 
-Status: **visual analysis only** (photos in `../pics/`). Nothing has been checked electrically yet.
+Status: mostly visual analysis (photos in `../pics/`), plus owner continuity measurements. The ISO 7816 link (VCC/IO/RST/CLK test pads) is **confirmed electrically**: the SE answers to reset (ATR in §3.3).
 Each statement below is tagged:
 
 - **[seen]**: visible directly in a photo
@@ -310,6 +310,27 @@ the rework smear (D3, D5, A3, A4, D2, D4, B1, C1 all clearly visible).
 
 Rework note: the later removal photos show solder smears bridging D3–C3, C5–B5 and D4/D5 on the bare footprint;
 they are damage, not board connections.
+
+### 3.3 Answer to reset (measured, 2026-12-28)
+
+Reader wired to the back test pads: **VCC = TP18** (+3V0), **I/O = TP7**, **RST = TP8**, **CLK = TP6**, GND = TP26.
+The SE answers, which confirms the four pads and the §3.2 routing (A4 = I/O, D5 = CLK, C4 = RST).
+
+```
+3B 1B 87 05 31 2E 30 2E 32 04 33 10 00 04
+```
+
+| Bytes | Field | Meaning |
+|---|---|---|
+| `3B` | TS | direct convention |
+| `1B` | T0 | only TA1 follows; 11 historical bytes |
+| `87` | TA1 | Fi = 8, Di = 7. Di = 7 is D = 64; **Fi = 8 is reserved in ISO 7816-3** (not a standard F), so the fast rate is ST/Ledger-specific and a generic reader may refuse the PPS |
+| — | TD1 absent | T=0 only, so no TCK checksum byte |
+| `05 31 2E 30 2E 32` | historical | length 5 + ASCII **`1.0.2`** (a version string; which component it names is **[TBD]**) |
+| `04 33 10 00 04` | historical | length 4 + **`0x33100004`** = Ledger's `target_id` for the Nano S+ |
+
+The historical bytes are two length-prefixed fields, not ISO 7816-4 compact-TLV (first byte `05` is not a
+standard category indicator).
 
 ## 4. Other observations
 
