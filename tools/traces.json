@@ -3897,5 +3897,34 @@
    ]
   ],
   "note": "In1: endpoints measured (owner continuity TP1-C5) and v119 has no outer-layer exit; the middle-layer path is not resolved on the X-ray - ROUTE IS SCHEMATIC"
+ },
+ {
+  "net": "SE_RST",
+  "layer": "I",
+  "w": 0.1,
+  "pts": [
+   "v38",
+   [
+    14.136,
+    13.15
+   ],
+   [
+    9.585,
+    13.15
+   ],
+   [
+    9.585,
+    11.68
+   ],
+   [
+    9.685,
+    11.58
+   ],
+   [
+    9.785,
+    11.58
+   ]
+  ],
+  "note": "In1: endpoints measured (owner continuity TP8-C4, 'it seems') and v38 has no further outer-layer exit; the middle-layer path is not resolved on the X-ray - ROUTE IS SCHEMATIC (looped south only to stay clear of the equally schematic BTN_RIGHT route); microvia in SE ball C4"
  }
 ]

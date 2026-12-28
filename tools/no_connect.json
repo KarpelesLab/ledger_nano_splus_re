@@ -41,11 +41,10 @@
   "J1.16",
   "U4.3",
   "J2.4",
-  "U1.C3",
-  "U1.C4"
+  "U1.C3"
  ],
  "hidden": [],
- "_inner": "SE balls C2-C5 are not wired (owner, from the photos). Display D/C# (v24), right button (v119) and TP10 (v113) drop to an inner layer through dead-end vias; their destination is not visible.",
+ "_inner": "SE ball C3 is not wired (no trace, no via-in-pad, no continuity found). Display D/C# (v24 -> C2), right button (v119 -> C5), TP10 (v113 -> C1) and SE reset (v38/TP8 -> C4) reach their balls on the middle layer through microvias in the ball pads (owner continuity).",
  "inferred_usb": {
   "_doc": "Back THT pins: B2 <- TP21 (CC2), B3 <- TP29 (D+), B4 <- TP30 (D-), B6 <- v102 (VBUS_IN). Front: D+ also on pad 11 (TP29 -> v103). Pads 8 and 13 are tied together (v104 -> v105 back lane) but not to TP30: function unknown. Pad 10 only has ESD diode D2."
  },
@@ -53,6 +52,7 @@
   "_doc": "Owner continuity measurements (no copper visible on the outer layers for the link).",
   "TP1-U1.C5": "right button TP1 beeps to SE ball C5",
   "TP11-U1.C2": "display D/C# TP11 beeps to SE ball C2",
-  "TP10-U1.C1": "display CS# test pad TP10 beeps to SE ball C1"
+  "TP10-U1.C1": "display CS# test pad TP10 beeps to SE ball C1",
+  "TP8-U1.C4": "SE reset test pad TP8 (MCU PA10) beeps to SE ball C4"
  }
 }

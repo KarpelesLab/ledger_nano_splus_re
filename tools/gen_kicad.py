@@ -171,7 +171,7 @@ VIAS = [(0.44, 0.762), (0.512, 9.786), (0.524, 11.798), (0.838, 7.678), (1.06, 1
 NOT_VIAS = {(1.06, 12.959)}
 NETS = {}            # filled from tools/nets.json
 # Microvias F.Cu -> In1.Cu under SE balls (owner continuity + X-ray)
-MICROVIAS = [((9.785, 10.38), "SE_C1"), ((9.785, 10.78), "DISP_DC"), ((9.785, 11.98), "BTN_RIGHT")]
+MICROVIAS = [((9.785, 10.38), "SE_C1"), ((9.785, 10.78), "DISP_DC"), ((9.785, 11.98), "BTN_RIGHT"), ((9.785, 11.58), "SE_RST")]
 
 _ncf = os.path.join(ROOT, "tools", "no_connect.json")
 NO_CONNECT = set(json.load(open(_ncf))["nc"]) if os.path.exists(_ncf) else set()
