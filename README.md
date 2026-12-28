@@ -26,7 +26,7 @@ secure element, which the Nano S+, Nano Gen5, Flex and Stax all share.
   photos, plus measurements: **B1 = VCC**, **D1 = GND**, **C1 ≠ GND**. The layout matches ST's block
   diagram exactly: 12 GND, B1 = VCC1, C1 = VCC2 (hypothesis), and A3, A4, C2–C5, D2–D5 = the 10 GPIOs.
   **SE ↔ MCU link traced** (same as the Nano S, USART1 smartcard mode): ball A4 = I/O (MCU PA9, test pad TP7),
-  D5 = CLK (PA8, TP6); D3 drives the display MOSI and is also on MCU PA10 (R3 pull-down). See `docs/secure_element.md` §3.2.
+  D5 = CLK (PA8, TP6); D3 is the display MOSI only (D3 → v20 → back lane around v38 → v37 → J1.1); MCU PA10 is a separate net (TP8, R3 pull-down) that reaches no SE ball on the outer layers. See `docs/secure_element.md` §3.2.
   The **SE also reads both buttons and drives the display (Hirose BM20, same as the Nano X) directly**; the MCU's
   old display GPIOs are unconnected. Display SPI: SCLK = D4, CS# = C1, RES# = D2, MOSI = D3 (all traced). D/C# = C2 and the right button = C5 (owner
   continuity; they reach the balls on a middle layer through microvias). Three SE links (C1, C2, C5) run on a middle layer through microvias in the ball pads (X-ray + continuity, see `docs/kicad.md`).

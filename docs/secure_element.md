@@ -283,7 +283,7 @@ USART1 in smartcard mode, three lines.
 |---|---|---|---|---|---|
 | **I/O** | **A4** | A4 → R1.1 → via v114 → back → via v67 → U2 | **PA9** (USART1_TX, pin 19) | **TP7** | high |
 | **CLK** | **D5** | D5 → front trace along the bottom edge → via v115 (in TP6) → back → via v66 → U2 | **PA8** (USART1_CK, pin 18) | **TP6** | high |
-| **MOSI / PA10** | **D3** | D3 → via v20 → back → via v48 → via v65 → U2; R3.2 on v48 → v38 → TP8 → **display MOSI (J1.1)** | **PA10** (pin 20) | TP8 | high (front neck v38 → R3.2 on the cleaned photo and the X-ray) |
+| *(none)* | — | PA10 → via v65 → back → via v48 → R3.2 (R3 pull-down) → front neck → via v38 → TP8. No SE ball on the outer layers (an earlier reading joined this net to D3; the D3 lane only passes around v38) | **PA10** (pin 20) | TP8 | high (raw back 014204, cleaned front 103222) |
 
 Other balls:
 
@@ -292,16 +292,17 @@ Other balls:
 | B1 (VCC, measured) | via v26 → C2.1 (decoupling), owner-confirmed | confirmed |
 | C1 (not GND, measured) | R7.1 | high |
 | A3 | R4.1. R4.2 and R1.2 share one copper area (so R1 and R4 are pull-ups/downs to a common rail, probably SE VCC **[TBD]**) | high |
+| D3 | **display MOSI**: via v20 → back lane along y≈11.33 → around v38 → under the TP8 label → v37 → v32 → TP14 → J1.1. Not connected to the MCU | high (raw back 014204) |
 | D2 | via in TP12 | high |
 | D4 | via v22 → back → v19 → TP13 | high |
 | C5 | right button (owner continuity: TP1 ↔ C5); no visible outer-layer copper | measured |
 | C2 | display D/C# (owner continuity: TP11 ↔ C2); no visible outer-layer copper | measured |
 | C3–C4 | no visible trace or via | owner |
 
-So of the 10 "GPIO" balls from the block diagram, A4 (I/O) and D5 (CLK) are the MCU link, and **D3 = display MOSI** (also on MCU PA10, R3 pull-down). **D4 = display SCLK, D2 = display RES#, C1 = display CS#**; D2 and D4 continue to the
+So of the 10 "GPIO" balls from the block diagram, A4 (I/O) and D5 (CLK) are the MCU link, and **D3 = display MOSI** (SE only; MCU PA10 with TP8 and R3 is a separate net). **D4 = display SCLK, D2 = display RES#, C1 = display CS#**; D2 and D4 continue to the
 display connector side (D2 → TP12 → R16; D4 → TP13 → v19 → v9 next to J1), and the MCU's own GPIOs that drove
 the OLED on the Nano S are unconnected here: on the S+ the **SE drives the display directly**. A3 has a pull-up (R4).
-C2–C5 are not wired. The display MOSI and D/C# and the right button leave the outer layers through dead-end vias; their destination is on an inner layer.
+C2–C5 are not wired. The display D/C# and the right button leave the outer layers through dead-end vias; their destination is on an inner layer.
 
 The ball-side traces were checked on `pics/20261015_171512.JPG`, a close-up of the footprint taken before
 the rework smear (D3, D5, A3, A4, D2, D4, B1, C1 all clearly visible).

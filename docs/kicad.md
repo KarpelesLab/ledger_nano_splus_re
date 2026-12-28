@@ -14,7 +14,7 @@ or stop using the script and edit in KiCad.
 | Photos | Front (populated), back, and front with parts removed, stitched at 200 px/mm in one board frame (`docs/img/stitched_*.jpg`), embedded as locked underlays on **User.1** (front), **User.2** (back), **User.3** (front, bare). |
 | Parts | All 82 placed from measured pad centres (±0.05 mm): U1 SE, U2 MCU, U3, U4, U5, Q1, L1, D1–D6, 27 R/C, J1 (back), J2, SW1/SW2, TP1–TP30 (back), H1, FID1. |
 | Vias | 120 through vias (0.5/0.25 mm), every one seen on both sides. Back registered to front on the vias (68 matched, 0.03 mm RMS). Includes the via-in-pad holes in TP6/7/10/12/23/25/26 and the thermal vias under U2/U4. |
-| Nets | **Complete on the outer layers.** Every signal net is traced on copper read off the photos (hand routes in `tools/traces.json`, reviewed photo islands, `tools/nets_manual.json`) and checked by KiCad DRC: no shorts, no crossings, no unconnected signal pads. Tracks were audited against the 300 px/mm mosaics (`tools/audit_tracks.py`, `tools/audit_view.py`, `tools/uncovered.py`) and the cleaned close-ups of 2026-12-22 10:30. Left: four signals that end in dead-end vias to the inner layer (display MOSI v38, D/C# v24, right button v119, TP10 v113 — SE balls C2–C5 are not wired), and GND fill fragments that are joined through the inner layers. |
+| Nets | **Complete on the outer layers.** Every signal net is traced on copper read off the photos (hand routes in `tools/traces.json`, reviewed photo islands, `tools/nets_manual.json`) and checked by KiCad DRC: no shorts, no crossings, no unconnected signal pads. Tracks were audited against the 300 px/mm mosaics (`tools/audit_tracks.py`, `tools/audit_view.py`, `tools/uncovered.py`) and the cleaned close-ups of 2026-12-22 10:30. Left: three signals that end in dead-end vias to the inner layer (D/C# v24, right button v119, TP10 v113 — SE balls C2–C5 are not wired), and GND fill fragments that are joined through the inner layers. |
 
 Overlay check (red = KiCad pads, cyan = vias, magenta = outline):
 [front, bare](img/kicad_overlay_front_bare.jpg) · [back](img/kicad_overlay_back.jpg)
@@ -84,7 +84,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 
 - **Display (J1, Hirose BM20)** — every J1 lane read on the back (raw close-ups 014159/014204, 400–550 px/mm,
   binarized); the lanes are nested so they cannot cross, and all functions match the Nano X pinout:
-  **1 MOSI** → TP14 → v32 → v37 → TP8/v38 → front neck → R3.2 → v48 → **SE D3** (and MCU PA10); **2 GND**; **3 VDD** → back lane on the *inner* side of the
+  **1 MOSI** → TP14 → v32 → v37 → back lane under the TP8 label, around v38 (not connected to it), along y≈11.33 → v20 → **SE D3**; **2 GND**; **3 VDD** → back lane on the *inner* side of the
   odd-pin column → **J1.11**; **4 SCLK** → v9 → v19 → **SE D4** (TP13); **5 D/C#** → lane rising at x≈4.5 (inside MOSI) →
   along y=3.85 → **TP11 → v24** → inner layer; **6 RES#** → v10 → R16 pull-up → **SE D2** (TP12);
   **7 GND** → lane at x≈4.97 → under the C14 "+" → along y=4.18 into the ground polygon at v17 (it does not touch C14);
@@ -94,7 +94,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 - **TP10** = display CS#: owner continuity TP10 ↔ SE ball C1 (TP10 → v113; the via-to-ball link is not visible, measured net).
 - **Display power**: panel VCC = U3 boost output (R8.1) → v3 → J1.12; J1.3 and J1.11 (VDD) tied.
 
-- **SE ↔ MCU**: I/O (A4/PA9/TP7), CLK (D5/PA8/TP6), D3/PA10 (R3 pull-down) which is also the **display MOSI** (v48 → R3.2 → front neck → v38 → TP8 → J1.1). SE VCC (B1 → v26 → C2.1; on the front R7.2 → C2.1 → C1.1 → R4.2/R1.2 is one rail, so SE VCC = +3V0). See `secure_element.md` §3.2.
+- **SE ↔ MCU**: I/O (A4/PA9/TP7), CLK (D5/PA8/TP6), and nothing else on the outer layers: PA10 (pin 20) → v65 → v48 → R3.2 (R3 pull-down) → front neck → v38 → TP8 is its own net (`MCU_PA10`) and does **not** reach SE D3 or the display. The display MOSI is SE D3 only, so the MCU cannot see or drive the display bus. SE VCC (B1 → v26 → C2.1; on the front R7.2 → C2.1 → C1.1 → R4.2/R1.2 is one rail, so SE VCC = +3V0). See `secure_element.md` §3.2.
 - **MCU VDD is +3V0**: C7.2 → v47 → front lane along y≈4.6 under the U2 label → R2.1 (the +3V0 rail).
 - **+3V0 rail**: U5 (AD30) pin 5 → C21/C20/R2 → MCU VDDA (pin 5), C9/C1, R1/R4/R7 pull-ups, SE B1.
 - **MCU**: VDD (C7), VDDIO2 (C5), NRST (C3, TP28), BOOT0 to the exposed pad (GND), SWCLK PA14 → v62, SWDIO PA13 → v64,
@@ -145,12 +145,12 @@ their QFN pad.
 - **No copper leaves the pad on either outer layer, probably not connected** (marked no-connect in KiCad):
   J2.1, J2.3, J2.6, J2.7, J2.9, J2.14, J2.15, J2.18, J2.20, U2.2, U2.3, U2.6, U2.7, U2.8, U2.9, U2.10, U2.11, U2.12, U2.13, U2.14, U2.15, U2.16, U2.25, U2.26, U2.27, U2.28, U2.29, U2.30, U2.32, U4.3, U4.11, U4.14, U4.15, U4.17, U5.4, J1.13, J1.14, J1.15, J1.16, R14.2.
 - **SE balls C2–C5 are not wired** (owner, confirmed on the photos: no trace, no via-in-pad). The four signals that
-  drop through dead-end vias — display D/C# (J1.5 → TP11 → v24), display MOSI (J1.1 → TP14 → TP8 → v38), right button
+  drop through dead-end vias — display D/C# (J1.5 → TP11 → v24), right button
   (SW1 → TP1 → v119) and TP10 (v113) — continue on an inner layer to a destination that is not visible on the outer
   layers.
 - **Inferred by function** where the outer copper stops: VBUS on L1.2 (boost input), U5.1 (LDO input), R15.1 (VBUS sense); GND on TP18.
 
-All 12 used display connector pins are traced on the outer layers. MOSI and D/C# end in dead-end vias (v38, v24)
+All 12 used display connector pins are traced on the outer layers. D/C# ends in a dead-end via (v24)
 whose inner-layer continuation is not visible; SE balls C2–C5 are not wired.
 
 **USB-C back pins (traced, raw 014226):** B2 ← TP21 (CC2), B3 ← TP29 (D+), B4 ← TP30 (D−), B6 ← v102 (VBUS_IN: D1,
@@ -174,7 +174,7 @@ the back test pads and the MCU pads within 0.03 mm.
   ball **C1** (CS#), TP1/v119 → In1 → ball **C5** (right button). Endpoints are owner continuity measurements; the
   In1 routes are approximate (the v119 → C5 one is schematic).
 - Every signal via's clearance ring is broken only where an outer-layer trace leaves it. v38's ring opens toward R3.2
-  (front neck, also seen on the cleaned photo 103222): display MOSI = SE D3. v24 (TP11 ← J1.5 D/C#),
+  (front neck, also seen on the cleaned photo 103222) and toward TP8 on the back; the display MOSI lane only passes around it (raw back 014204), so v38 = TP8 = MCU PA10, not the display. v24 (TP11 ← J1.5 D/C#),
   v119 (right button, from TP1/v59) each have exactly one exit, the back lane already traced: on this
   board those nets end there.
 - SE balls C2–C5: no trace and no via-in-pad (back under the SE is plain lane/pour, no via caps).
@@ -202,7 +202,7 @@ the photo). Vias: each via's two sides are checked separately (`exclude` entries
 side-specific, e.g. `B:v17` = v17 has a clearance ring on the back but is bonded to the front pour). Thermal vias in
 the U2/U4 exposed pads are GND. Still without a net: v100 (bare dead-end next to D2).
 
-What is left after that is the inner-layer connectivity: the dead-end vias v24/v119/v113/v38 and the
+What is left after that is the inner-layer connectivity: the dead-end vias v24/v119/v113 and the
 VBUS distribution from the USB-C back pins B2/B3.
 
 ## Adding the traces
