@@ -61,8 +61,8 @@ PARTS = {
     "J2": dict(title="USB-C receptacle (Hirose)", package="mid-mount in a 9 mm board slot",
                notes="Marked HRS / H1C22A. 20 SMT contacts on the front, 6 plated pins on the back, 4 shell legs. "
                      "Pad numbers are positional; the USB-C contact mapping is not traced yet."),
-    "SW1": dict(title="Right button", package="side-actuated tactile switch", notes="Not traced yet."),
-    "SW2": dict(title="Left button", package="side-actuated tactile switch",
+    "SW1": dict(title="Left button", package="side-actuated tactile switch", notes="Not traced yet."),
+    "SW2": dict(title="Right button", package="side-actuated tactile switch",
                 notes="Pads 1/3 go to test pad TP2 through a via; pads 2/4 to ground."),
     "D6": dict(title="Diode", package="SOD-123", notes="With U3 (pin 5) and C12: rectifier or catch diode?"),
     "C2": dict(title="Capacitor", package="0402", notes="Secure element VCC decoupling (U1 ball B1)."),
@@ -77,7 +77,7 @@ PARTS = {
 for i in range(1, 6):
     PARTS.setdefault("D%d" % i, dict(title="Diode (marked P)", package="SOD-523",
                                      notes="Next to the USB-C receptacle: probably ESD protection."))
-TESTPADS = {"TP21": "CC2 (via v96)", "TP29": "USB D+ (PA12)", "TP30": "USB D- (PA11), to USB-C back pin B4", "TP20": "CC1 (STUSB4500 pins 1/2, via v95)", "TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
+TESTPADS = {"TP21": "CC2 (via v96)", "TP29": "USB D+ (PA12)", "TP30": "USB D- (PA11), to USB-C back pin B4", "TP20": "CC1 (STUSB4500 pins 1/2, via v95)", "TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Right button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
             "TP28": "MCU NRST (pin 4), on C3 (confirmed by the owner)",
             "TP11": "Display D/C# (J1.5), via v24 to an inner layer", "TP22": "Display VCOMH (J1.9, C14)",
             "TP14": "Display MOSI (J1.1)", "TP10": "Display CS# (SE ball C1, owner continuity)", "TP8": "SE reset (MCU PA10 -> SE ball C4, owner continuity; v38, R3 pull-down)", "TP9": "Display panel VCC (C13, via v7)"}
@@ -85,7 +85,7 @@ TESTPADS = {"TP21": "CC2 (via v96)", "TP29": "USB D+ (PA12)", "TP30": "USB D- (P
 # SE ball names (top view, A1 = silk-dot corner), from docs/secure_element.md
 SE = {b: "GND" for b in ("A1", "A2", "A5", "A6", "B2", "B3", "B4", "B5", "B6", "C6", "D6", "D1")}
 SE.update({"B1": "VCC (VCC1)", "C1": "not GND (VCC2?)"})
-SE["C5"] = "C5: right button (continuity to TP1, measured)"
+SE["C5"] = "C5: left button (continuity to TP1, measured)"
 SE["C2"] = "C2: display D/C# (continuity to TP11, measured)"
 SE["C3"] = "C3 (not wired)"
 SE["C4"] = "C4: reset from MCU PA10 (continuity to TP8, measured)"
@@ -129,9 +129,9 @@ NETS = {
     "SE_RST": "SE reset, driven by MCU PA10 (pin 20, owner): PA10 -> v65 -> back -> v48 -> R3.2 (R3 pull-down) -> front neck -> v38 -> TP8. Then v38 -> middle layer -> microvia in SE ball C4 (owner continuity TP8-C4; In1 route schematic).",
     "SWDIO": "SWD data: MCU PA13 -> v64 -> back -> v68 -> v117 -> test pad TP25.",
     "SWCLK": "SWD clock: MCU PA14 -> v62 -> back -> test pad TP24 (medium).",
-    "BTN_RIGHT": "Right button SW1 -> v89 -> back lane along the top edge -> TP1 (R2 pull-up via v59) -> v119 ... SE ball C5 (owner continuity measurement).",
-    "BTN_LEFT": "Left button SW2 -> v34 -> TP2 -> back -> v33 -> R4 (pull-up to +3V0) -> SE ball A3: the SE reads the button directly.",
-    "SW2_SIG": "Left button SW2 to test pad TP2 (MCU side not traced yet).",
+    "BTN_LEFT": "Left button SW1 -> v89 -> back lane along the top edge -> TP1 (R2 pull-up via v59) -> v119 ... SE ball C5 (owner continuity measurement).",
+    "BTN_RIGHT": "Right button SW2 -> v34 -> TP2 -> back -> v33 -> R4 (pull-up to +3V0) -> SE ball A3: the SE reads the button directly.",
+    "SW2_SIG": "Right button SW2 to test pad TP2 (MCU side not traced yet).",
     "U3_SW": "Boost switch node: U3 pin 1 -> L1.1 (and TP3, v23, v28) -> back lane under the TP22/TP11/TP13 labels -> v15 -> D6 anode (D6 cathode = panel VCC).", 
     "U3_P3": "U3 pin 3 with R10.", "R11_P2": "R11 to back test pad TP23.",
 }

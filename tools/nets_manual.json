@@ -281,7 +281,7 @@
    "3"
   ]
  ],
- "BTN_LEFT": [
+ "BTN_RIGHT": [
   [
    "SW2",
    "1"
@@ -443,7 +443,7 @@
   ]
  ],
  "DISP_MOSI": [],
- "BTN_RIGHT": [
+ "BTN_LEFT": [
   [
    "U1",
    "C5"

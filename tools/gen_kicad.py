@@ -162,7 +162,7 @@ VIAS = [(0.44, 0.762), (0.512, 9.786), (0.524, 11.798), (0.838, 7.678), (1.06, 1
         (18.78, 9.33), (19.89, 9.33), (20.99, 9.33), (29.54, 7.10), (30.40, 7.10), (30.40, 8.05),
         # via-in-pad / pad-adjacent vias at back test pads
         (8.07, 10.58), (11.03, 10.54), (12.58, 12.52), (15.72, 13.08), (20.78, 13.06), (23.34, 13.05), (4.03, 11.12),
-        # mask-covered via, no copper on the front: the right-button lane drops to an inner layer here
+        # mask-covered via, no copper on the front: the left-button lane drops to an inner layer here
         (13.95, 4.75),
         # v120: inferred via-in-pad joining R16.1 (front) and C16.2 (back), hidden under the solder
         (5.53, 10.42)]
@@ -171,7 +171,7 @@ VIAS = [(0.44, 0.762), (0.512, 9.786), (0.524, 11.798), (0.838, 7.678), (1.06, 1
 NOT_VIAS = {(1.06, 12.959)}
 NETS = {}            # filled from tools/nets.json
 # Microvias F.Cu -> In1.Cu under SE balls (owner continuity + X-ray)
-MICROVIAS = [((9.785, 10.38), "SE_C1"), ((9.785, 10.78), "DISP_DC"), ((9.785, 11.98), "BTN_RIGHT"), ((9.785, 11.58), "SE_RST")]
+MICROVIAS = [((9.785, 10.38), "SE_C1"), ((9.785, 10.78), "DISP_DC"), ((9.785, 11.98), "BTN_LEFT"), ((9.785, 11.58), "SE_RST")]
 
 _ncf = os.path.join(ROOT, "tools", "no_connect.json")
 NO_CONNECT = set(json.load(open(_ncf))["nc"]) if os.path.exists(_ncf) else set()

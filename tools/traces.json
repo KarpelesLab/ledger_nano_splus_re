@@ -53,7 +53,7 @@
   "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
-  "net": "BTN_LEFT",
+  "net": "BTN_RIGHT",
   "layer": "F",
   "pts": [
    "U1.A3",
@@ -690,7 +690,7 @@
   "w": 0.1
  },
  {
-  "net": "BTN_RIGHT",
+  "net": "BTN_LEFT",
   "layer": "B",
   "pts": [
    "TP1.1",
@@ -716,7 +716,7 @@
   "w": 0.1
  },
  {
-  "net": "BTN_RIGHT",
+  "net": "BTN_LEFT",
   "layer": "F",
   "pts": [
    "v59",
@@ -1048,7 +1048,7 @@
   "w": 0.12
  },
  {
-  "net": "BTN_LEFT",
+  "net": "BTN_RIGHT",
   "layer": "B",
   "pts": [
    "TP2.1",
@@ -1081,7 +1081,7 @@
   "note": "raw back 014204: clear"
  },
  {
-  "net": "BTN_LEFT",
+  "net": "BTN_RIGHT",
   "layer": "F",
   "pts": [
    "v33",
@@ -1152,7 +1152,7 @@
   "note": "front island v32-v37"
  },
  {
-  "net": "BTN_RIGHT",
+  "net": "BTN_LEFT",
   "layer": "F",
   "pts": [
    "SW1.3",
@@ -1181,7 +1181,7 @@
   "note": "raw front 014141: clear"
  },
  {
-  "net": "BTN_RIGHT",
+  "net": "BTN_LEFT",
   "layer": "F",
   "pts": [
    "SW1.1",
@@ -1210,7 +1210,7 @@
   "note": "switch contact pair"
  },
  {
-  "net": "BTN_RIGHT",
+  "net": "BTN_LEFT",
   "layer": "B",
   "pts": [
    "v89",
@@ -1487,7 +1487,7 @@
   "note": "medium: TP27 can only reach the lowest SE-link lane (CLK) without crossing"
  },
  {
-  "net": "BTN_RIGHT",
+  "net": "BTN_LEFT",
   "layer": "B",
   "pts": [
    "v59",
@@ -2463,7 +2463,7 @@
   "note": "front: v76 drops straight onto R14.1"
  },
  {
-  "net": "BTN_LEFT",
+  "net": "BTN_RIGHT",
   "layer": "F",
   "pts": [
    "v34",
@@ -2488,7 +2488,7 @@
   "note": "front: v34 lane to SW2.1"
  },
  {
-  "net": "BTN_LEFT",
+  "net": "BTN_RIGHT",
   "layer": "F",
   "pts": [
    "v34",
@@ -2509,7 +2509,7 @@
   "note": "front: the same island loops from v34 down to SW2.3"
  },
  {
-  "net": "BTN_LEFT",
+  "net": "BTN_RIGHT",
   "layer": "B",
   "pts": [
    "v34",
@@ -3870,7 +3870,7 @@
   "note": "In1: X-ray shows hidden copper from v113 up-left toward the ball array; microvia in SE ball C1 (owner continuity TP10-C1). Route approximate"
  },
  {
-  "net": "BTN_RIGHT",
+  "net": "BTN_LEFT",
   "layer": "I",
   "w": 0.1,
   "pts": [
@@ -3925,6 +3925,6 @@
     11.58
    ]
   ],
-  "note": "In1: endpoints measured (owner continuity TP8-C4, 'it seems') and v38 has no further outer-layer exit; the middle-layer path is not resolved on the X-ray - ROUTE IS SCHEMATIC (looped south only to stay clear of the equally schematic BTN_RIGHT route); microvia in SE ball C4"
+  "note": "In1: endpoints measured (owner continuity TP8-C4, 'it seems') and v38 has no further outer-layer exit; the middle-layer path is not resolved on the X-ray - ROUTE IS SCHEMATIC (looped south only to stay clear of the equally schematic BTN_LEFT route); microvia in SE ball C4"
  }
 ]

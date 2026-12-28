@@ -14,7 +14,7 @@ or stop using the script and edit in KiCad.
 | Photos | Front (populated), back, and front with parts removed, stitched at 200 px/mm in one board frame (`docs/img/stitched_*.jpg`), embedded as locked underlays on **User.1** (front), **User.2** (back), **User.3** (front, bare). |
 | Parts | All 82 placed from measured pad centres (±0.05 mm): U1 SE, U2 MCU, U3, U4, U5, Q1, L1, D1–D6, 27 R/C, J1 (back), J2, SW1/SW2, TP1–TP30 (back), H1, FID1. |
 | Vias | 120 through vias (0.5/0.25 mm), every one seen on both sides. Back registered to front on the vias (68 matched, 0.03 mm RMS). Includes the via-in-pad holes in TP6/7/10/12/23/25/26 and the thermal vias under U2/U4. |
-| Nets | **Complete on the outer layers.** Every signal net is traced on copper read off the photos (hand routes in `tools/traces.json`, reviewed photo islands, `tools/nets_manual.json`) and checked by KiCad DRC: no shorts, no crossings, no unconnected signal pads. Tracks were audited against the 300 px/mm mosaics (`tools/audit_tracks.py`, `tools/audit_view.py`, `tools/uncovered.py`) and the cleaned close-ups of 2026-12-22 10:30. Left: three signals that end in dead-end vias to the inner layer (D/C# v24, right button v119, TP10 v113 — SE balls C2–C5 are not wired), and GND fill fragments that are joined through the inner layers. |
+| Nets | **Complete on the outer layers.** Every signal net is traced on copper read off the photos (hand routes in `tools/traces.json`, reviewed photo islands, `tools/nets_manual.json`) and checked by KiCad DRC: no shorts, no crossings, no unconnected signal pads. Tracks were audited against the 300 px/mm mosaics (`tools/audit_tracks.py`, `tools/audit_view.py`, `tools/uncovered.py`) and the cleaned close-ups of 2026-12-22 10:30. Left: three signals that end in dead-end vias to the inner layer (D/C# v24, left button v119, TP10 v113 — SE balls C2–C5 are not wired), and GND fill fragments that are joined through the inner layers. |
 
 Overlay check (red = KiCad pads, cyan = vias, magenta = outline):
 [front, bare](img/kicad_overlay_front_bare.jpg) · [back](img/kicad_overlay_back.jpg)
@@ -115,7 +115,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 - **Test pads**: TP1 (R2 pull-up), TP2 (SW2), TP3, TP4, TP5, TP6, TP7, TP9 (panel VCC: C13, via v7), TP12 (SE D2, R16), TP13 (SE D4),
   TP11 (D/C#), TP14 (MOSI), TP15, TP16 (U5 EN), TP17/TP26 (GND), TP19, TP20, TP21 (D4), TP22 (VCOMH, C14), TP23 (R11), TP28 (NRST), TP29 (VBUS).
 
-**Buttons:** left SW2 → v34 → TP2 → back → v33 → R4 (pull-up) → **SE ball A3**; right SW1 → v89 → back lane along
+**Buttons:** right SW2 → v34 → TP2 → back → v33 → R4 (pull-up) → **SE ball A3**; left SW1 → v89 → back lane along
 the top edge → TP1 → v59 → R2 (pull-up), continuing toward the SE. **The SE reads the buttons directly.**
 
 **The MCU does not drive the display.** On the Nano S the OLED is on the MCU's PA0–PA7. Here MCU pins 6–16
@@ -134,7 +134,7 @@ drives the display's SPI directly**.
 - The 0.8 mm board would allow a 4-layer stackup; the GND pours on both outer layers and the paired vias also
   suggest it.
 
-So the remaining display SPI lines, the right button's last leg to the SE, and the C2–C5 balls most likely run on
+So the remaining display SPI lines, the left button's last leg to the SE, and the C2–C5 balls most likely run on
 inner layers. **They need a continuity meter** (or an X-ray): beep SE balls C2–C5 / D2 / D4 against J1 pins
 1/4/5/6/8 and TP1. Same for the MCU pins below, which look unconnected but could drop to an inner layer through
 their QFN pad.
@@ -145,7 +145,7 @@ their QFN pad.
 - **No copper leaves the pad on either outer layer, probably not connected** (marked no-connect in KiCad):
   J2.1, J2.3, J2.6, J2.7, J2.9, J2.14, J2.15, J2.18, J2.20, U2.2, U2.3, U2.6, U2.7, U2.8, U2.9, U2.10, U2.11, U2.12, U2.13, U2.14, U2.15, U2.16, U2.25, U2.26, U2.27, U2.28, U2.29, U2.30, U2.32, U4.3, U4.11, U4.14, U4.15, U4.17, U5.4, J1.13, J1.14, J1.15, J1.16, R14.2.
 - **SE balls C2–C5 are not wired** (owner, confirmed on the photos: no trace, no via-in-pad). The four signals that
-  drop through dead-end vias — display D/C# (J1.5 → TP11 → v24), right button
+  drop through dead-end vias — display D/C# (J1.5 → TP11 → v24), left button
   (SW1 → TP1 → v119) and TP10 (v113) — continue on an inner layer to a destination that is not visible on the outer
   layers.
 - **Inferred by function** where the outer copper stops: VBUS on L1.2 (boost input), U5.1 (LDO input), R15.1 (VBUS sense). TP18 is +3V0 (owner powered the SE through it and got an ATR, 2026-12-28).
@@ -171,11 +171,11 @@ the back test pads and the MCU pads within 0.03 mm.
 - The X-ray does show a few links that are on **neither outer layer**: the board has a **middle layer** reached by
   microvias in the SE ball pads (owner, from the X-ray). Modelled as a 4-layer board with tracks on In1.Cu:
   TP11/v24 → In1 → microvia in ball **C2** (D/C#; lane straight down from v24 visible on the X-ray), TP10/v113 → In1 →
-  ball **C1** (CS#), TP1/v119 → In1 → ball **C5** (right button), TP8/v38 → In1 → ball **C4** (SE reset from MCU PA10). Endpoints are owner continuity measurements; the
+  ball **C1** (CS#), TP1/v119 → In1 → ball **C5** (left button), TP8/v38 → In1 → ball **C4** (SE reset from MCU PA10). Endpoints are owner continuity measurements; the
   In1 routes are approximate (the v119 → C5 and v38 → C4 ones are schematic).
 - Every signal via's clearance ring is broken only where an outer-layer trace leaves it. v38's ring opens toward R3.2
   (front neck, also seen on the cleaned photo 103222) and toward TP8 on the back; the display MOSI lane only passes around it (raw back 014204), so v38 = TP8 = SE reset (MCU PA10), not the display. v24 (TP11 ← J1.5 D/C#),
-  v119 (right button, from TP1/v59) each have exactly one exit, the back lane already traced: on this
+  v119 (left button, from TP1/v59) each have exactly one exit, the back lane already traced: on this
   board those nets end there.
 - SE balls C2–C5: no trace and no via-in-pad (back under the SE is plain lane/pour, no via caps).
 
@@ -183,9 +183,9 @@ the back test pads and the MCU pads within 0.03 mm.
 
 ### Nets that end at a via (checked on photos, cleaned close-ups 10:30/12:44 and X-ray)
 
-- **Right button** (SW1 → v89 → TP1 → v59/R2 pull-up → back lane → **v119**, below the front "SW2" label): v119 is
+- **Left button** (SW1 → v89 → TP1 → v59/R2 pull-up → back lane → **v119**, below the front "SW2" label): v119 is
   tented on the back with that single lane, and sits isolated in its clearance ring on the front. **Owner continuity
-  measurement: TP1 beeps to SE ball C5** — so the right button reaches the SE on C5 through a link not visible on the
+  measurement: TP1 beeps to SE ball C5** — so the left button reaches the SE on C5 through a link not visible on the
   outer copper (entered as a measured net, no track).
 - **Display D/C#** (J1.5 → back lane → TP11 → **v24**): v24 has only the stub to TP11 on the back and an isolated ring
   on the front. **Owner continuity measurement: TP11 beeps to SE ball C2** (measured net, no track).
