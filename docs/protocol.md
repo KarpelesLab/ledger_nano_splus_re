@@ -100,8 +100,8 @@ From power-on through USB enumeration and one APDU (`E0 01 00 00 00`):
 | `4E` | SET_TICKER_INTERVAL | SE→MCU | `00 64` | tick period in ms, u16 BE (100 ms) |
 | `0E` | TICKER_EVENT | MCU→SE | (none) | one tick per period (seen every ~104 ms) |
 | `60` | GENERAL_STATUS | SE→MCU | `00 00` | ends the SE's turn |
-| `33` | UNSEC_CHUNK_READ_EXT | SE→MCU | e.g. `00 20 02 00 00 4d 60`, `00 f0 02 00 00 00 f0` | asks the MCU for a chunk of its memory (32 or 240 bytes). Layout **[inferred]**: u16 length, u8 area, u32 offset |
-| `12` | UNSEC_CHUNK_EVENT | MCU→SE | the bytes asked for | answer to `33` |
+| `33` | UNSEC_CHUNK_READ_EXT | SE→MCU | `00 04 04`, then e.g. `00 20 02 00 00 4d 60`, `00 f0 02 00 00 00 f0` | read request: u16 length, u8 area, then for area 2 a u32 BE offset (§1.5.1) |
+| `12` | UNSEC_CHUNK_EVENT | MCU→SE | `length` bytes, nothing else | answer to `33`: just the data, no area or offset echoed |
 | `31` | MCU | SE→MCU | `01` | **[TBD]** |
 | `52` | REQUEST_STATUS | SE→MCU | (none) | now and then; how often varies from run to run **[TBD]** |
 | `4C` | MORE_TIME | SE→MCU | (none) | OS before 1.2.0 only: sent before the status on every tick (§4.1) |
@@ -109,6 +109,24 @@ From power-on through USB enumeration and one APDU (`E0 01 00 00 00`):
 | `0F` | USB_EVENT | MCU→SE | `01` | bus reset (the SDK also defines `02` SOF, `04` suspend, `08` resume) |
 | `10` | USB_EP_XFER_EVENT | MCU→SE | `ep type len data…` | a USB transfer completed, §1.6 |
 | `50` | USB_EP_PREPARE | SE→MCU | `ep dir len data…` | arm an endpoint or send data, §1.6 |
+
+#### 1.5.1 MCU flash reads (`33` / `12`)
+
+Right after the session start the SE reads the MCU's flash (the STM32F042's 32 KiB at
+`0x0800_0000`: bootloader plus MCU firmware), one request per turn:
+
+1. **Area 4, no offset:** `33 00 03 00 04 04`. The answer is 4 bytes, the u32 BE offset in MCU flash
+   where the MCU firmware's signature starts: `12 00 04 00 00 7F B8`. At `0x7FB8` the flash holds a
+   DER ECDSA signature (`30 45 02 21 …`) running to the end of the 32 KiB.
+2. **Area 2, offset:** `33 00 07 <u16 len> 02 <u32 BE offset>`, answered with `12 <u16 len>` and
+   the flash bytes at `0x0800_0000 + offset`. The SE first reads four 32-byte pieces (1.0.2:
+   offsets `0x340`, `0x160`, `0x3080`, `0x6CE0`; 1.6.0: `0x4D60`, `0x6340`, `0x7940`, `0x5BE0`),
+   then sweeps `0x0000`–`0x8000` in chunks of at most
+   `0x70` bytes (1.4.0 and later: `0xF0`).
+
+The answers are the MCU's actual flash content. If the area-4 answer isn't the signature's
+offset, the SE doesn't go on to area 2: it repeats the area-4 request. (Seen from an MCU stand-in
+answering `00 00 47 FF` or code bytes; 1.0.2 then gives up after about 70 tries and only ticks.)
 
 Volume: in the first second after the session start there are 144 chunk read/answer pairs. Then,
 when idle, the line carries one tick every 100 ms, each answered with `60 00 02 00 00`. Tags the
@@ -310,5 +328,5 @@ page is addressed or sized (128 data bytes).
 - Probe it all with a logic analyser on the board: CLK frequency, the RST-rise-to-ATR delay, the PPS, the display
   rate and per-byte CS# framing.
 - Whether the SE flags parity errors on I/O.
-- The layout of `UNSEC_CHUNK_READ_EXT`; tag `31` with `01`; `REQUEST_STATUS`; the `82` in the OUT
+- What areas other than 2 and 4 exist in `UNSEC_CHUNK_READ_EXT`; tag `31` with `01`; `REQUEST_STATUS`; the `82` in the OUT
   report's `ep` byte.
