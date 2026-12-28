@@ -94,7 +94,7 @@ ground pours). `tools/islands.py build` merges them into `tools/nets.json`, `too
 - **TP10** = display CS#: owner continuity TP10 ↔ SE ball C1 (TP10 → v113; the via-to-ball link is not visible, measured net).
 - **Display power**: panel VCC = U3 boost output (R8.1) → v3 → J1.12; J1.3 and J1.11 (VDD) tied.
 
-- **SE ↔ MCU**: I/O (A4/PA9/TP7), CLK (D5/PA8/TP6), and nothing else on the outer layers: PA10 (pin 20) → v65 → v48 → R3.2 (R3 pull-down) → front neck → v38 → TP8 is its own net (`MCU_PA10`) and does **not** reach SE D3 or the display. The display MOSI is SE D3 only, so the MCU cannot see or drive the display bus. SE VCC (B1 → v26 → C2.1; on the front R7.2 → C2.1 → C1.1 → R4.2/R1.2 is one rail, so SE VCC = +3V0). See `secure_element.md` §3.2.
+- **SE ↔ MCU**: I/O (A4/PA9/TP7), CLK (D5/PA8/TP6), and **RST** (owner: U2 pin 20 = reset): PA10 → v65 → v48 → R3.2 (R3 pull-down, R3.1 in the GND pour) → front neck → v38 → TP8, net `SE_RST`. It does **not** reach SE D3 or the display, and no SE ball on the outer layers: the last hop to the SE is on the middle layer, to ball C3 or C4 (the only unassigned ones; not resolved on the X-ray, needs a continuity reading from TP8). The display MOSI is SE D3 only, so the MCU cannot see or drive the display bus. SE VCC (B1 → v26 → C2.1; on the front R7.2 → C2.1 → C1.1 → R4.2/R1.2 is one rail, so SE VCC = +3V0). See `secure_element.md` §3.2.
 - **MCU VDD is +3V0**: C7.2 → v47 → front lane along y≈4.6 under the U2 label → R2.1 (the +3V0 rail).
 - **+3V0 rail**: U5 (AD30) pin 5 → C21/C20/R2 → MCU VDDA (pin 5), C9/C1, R1/R4/R7 pull-ups, SE B1.
 - **MCU**: VDD (C7), VDDIO2 (C5), NRST (C3, TP28), BOOT0 to the exposed pad (GND), SWCLK PA14 → v62, SWDIO PA13 → v64,
@@ -174,7 +174,7 @@ the back test pads and the MCU pads within 0.03 mm.
   ball **C1** (CS#), TP1/v119 → In1 → ball **C5** (right button). Endpoints are owner continuity measurements; the
   In1 routes are approximate (the v119 → C5 one is schematic).
 - Every signal via's clearance ring is broken only where an outer-layer trace leaves it. v38's ring opens toward R3.2
-  (front neck, also seen on the cleaned photo 103222) and toward TP8 on the back; the display MOSI lane only passes around it (raw back 014204), so v38 = TP8 = MCU PA10, not the display. v24 (TP11 ← J1.5 D/C#),
+  (front neck, also seen on the cleaned photo 103222) and toward TP8 on the back; the display MOSI lane only passes around it (raw back 014204), so v38 = TP8 = SE reset (MCU PA10), not the display. v24 (TP11 ← J1.5 D/C#),
   v119 (right button, from TP1/v59) each have exactly one exit, the back lane already traced: on this
   board those nets end there.
 - SE balls C2–C5: no trace and no via-in-pad (back under the SE is plain lane/pour, no via caps).

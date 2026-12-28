@@ -82,7 +82,7 @@
   ]
  },
  {
-  "net": "MCU_PA10",
+  "net": "SE_RST",
   "layer": "B",
   "pts": [
    "TP8.1",
@@ -496,7 +496,7 @@
   "note": "raw back 20261222_014204 (full res): the SE D3 lane along y=11.33 does not go on to v48 (solid pour there); it wraps around v38 as an octagon (clearance all round v38) and rises under the TP8 label into the v37 stem. SE D3 -> display MOSI directly, no MCU pin on it"
  },
  {
-  "net": "MCU_PA10",
+  "net": "SE_RST",
   "layer": "B",
   "pts": [
    "v48",
@@ -509,7 +509,7 @@
   "note": "hi-res back (300 px/mm profiles): lane at y=10.71 to x=21.0, diagonal to (22.95,8.75), into v65"
  },
  {
-  "net": "MCU_PA10",
+  "net": "SE_RST",
   "layer": "F",
   "pts": [
    "v65",
@@ -518,7 +518,7 @@
   "note": "confirmed on pics/20261015_171512.JPG (pre-rework close-up)"
  },
  {
-  "net": "MCU_PA10",
+  "net": "SE_RST",
   "layer": "F",
   "pts": [
    "R3.2",
@@ -3810,7 +3810,7 @@
   "note": "hi-res back: v15 lane up-right to (7.47,7.43), hidden under the TP13/TP11 silk, visible at x=9.2 (y 5.8-6.35) between the TP11 and TP22 labels, under TP22 silk, then the v23 lane. D6 anode on the switch node = textbook boost (L1 VIN->SW, D6 SW->VOUT); front D6.2/v15 copper is isolated from the VBUS area (medium: parts under silk)"
  },
  {
-  "net": "MCU_PA10",
+  "net": "SE_RST",
   "layer": "F",
   "w": 0.15,
   "pts": [
@@ -3821,7 +3821,7 @@
    ],
    "R3.2"
   ],
-  "note": "cleaned front 20261222_103222: v38 annular ring has a neck into the R3.2 pad; TP8/v38 is the MCU PA10 net (R3 pull-down), not the display"
+  "note": "cleaned front 20261222_103222: v38 annular ring has a neck into the R3.2 pad; TP8/v38 is the SE reset net from MCU PA10 (owner: U2 pin 20 = reset; R3 pull-down), not the display"
  },
  {
   "net": "DISP_DC",

@@ -283,7 +283,7 @@ USART1 in smartcard mode, three lines.
 |---|---|---|---|---|---|
 | **I/O** | **A4** | A4 → R1.1 → via v114 → back → via v67 → U2 | **PA9** (USART1_TX, pin 19) | **TP7** | high |
 | **CLK** | **D5** | D5 → front trace along the bottom edge → via v115 (in TP6) → back → via v66 → U2 | **PA8** (USART1_CK, pin 18) | **TP6** | high |
-| *(none)* | — | PA10 → via v65 → back → via v48 → R3.2 (R3 pull-down) → front neck → via v38 → TP8. No SE ball on the outer layers (an earlier reading joined this net to D3; the D3 lane only passes around v38) | **PA10** (pin 20) | TP8 | high (raw back 014204, cleaned front 103222) |
+| **RST** | **C3 or C4** (open) | PA10 → via v65 → back → via v48 → R3.2 (R3 pull-down) → front neck → via v38 → TP8; then middle layer to the SE. No SE ball on the outer layers (an earlier reading joined this net to D3; the D3 lane only passes around v38) | **PA10** (pin 20, reset per owner) | TP8 | MCU side high (raw back 014204, cleaned front 103222); SE ball not measured |
 
 Other balls:
 
@@ -299,7 +299,7 @@ Other balls:
 | C2 | display D/C# (owner continuity: TP11 ↔ C2); no visible outer-layer copper | measured |
 | C3–C4 | no visible trace or via | owner |
 
-So of the 10 "GPIO" balls from the block diagram, A4 (I/O) and D5 (CLK) are the MCU link, and **D3 = display MOSI** (SE only; MCU PA10 with TP8 and R3 is a separate net). **D4 = display SCLK, D2 = display RES#, C1 = display CS#**; D2 and D4 continue to the
+So of the 10 "GPIO" balls from the block diagram, A4 (I/O) and D5 (CLK) are the MCU link, and **D3 = display MOSI** (SE only; MCU PA10 with TP8 and R3 is the SE reset, a separate net). **D4 = display SCLK, D2 = display RES#, C1 = display CS#**; D2 and D4 continue to the
 display connector side (D2 → TP12 → R16; D4 → TP13 → v19 → v9 next to J1), and the MCU's own GPIOs that drove
 the OLED on the Nano S are unconnected here: on the S+ the **SE drives the display directly**. A3 has a pull-up (R4).
 C2–C5 are not wired. The display D/C# and the right button leave the outer layers through dead-end vias; their destination is on an inner layer.

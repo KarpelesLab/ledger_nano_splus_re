@@ -33,7 +33,7 @@ PARTS = {
     "U1": dict(title="ST33K1M5 secure element", package="WLCSP-24 (4 x 6 balls, 0.4 mm), ~1.8 x 2.6 mm",
                notes="STMicroelectronics ST33K1M5 (maskset K460, die marked K460A): dual Cortex-M35P in lockstep, "
                      "up to 1.5 MB flash, EAL6+ platform. Runs Ledger's OS. B1 = VCC (measured); 12 GND balls joined "
-                     "on the chip; C1 not GND (fed through R7); MCU link (same as the Nano S, USART1 smartcard mode): A4 = I/O (PA9, R1 pull-up, TP7), D5 = CLK (PA8, TP6). D3 = display MOSI (not on the MCU). Same chip on the "
+                     "on the chip; C1 not GND (fed through R7); MCU link (same as the Nano S, USART1 smartcard mode): A4 = I/O (PA9, R1 pull-up, TP7), D5 = CLK (PA8, TP6), RST = PA10 (TP8, R3 pull-down; reaches the SE on the middle layer, ball C3 or C4, not measured). D3 = display MOSI (not on the MCU). Same chip on the "
                      "Nano S+, Nano Gen5, Flex and Stax.",
                marking="!L!\nKC7A6\n102", mark_box=[1.5, 1.2, 180]),
     "U2": dict(title="STM32F042K6", package="UFQFPN32, 5 x 5 mm",
@@ -71,7 +71,7 @@ PARTS = {
     "C7": dict(title="Capacitor", package="0402", notes="MCU VDD decoupling (pin 1)."),
     "R1": dict(title="Resistor", package="0402", notes="Pull-up on the SE I/O line (ball A4)."),
     "R4": dict(title="Resistor", package="0402", notes="Pull-up on SE ball A3."),
-    "R3": dict(title="Resistor", package="0402", notes="Pull-down on MCU PA10 (R3.2 at via v48, neck to v38/TP8); R3.1 = GND."),
+    "R3": dict(title="Resistor", package="0402", notes="Pull-down on the SE reset line from MCU PA10 (R3.2 at via v48, neck to v38/TP8); R3.1 = GND."),
     "R7": dict(title="Resistor", package="0402", notes="Feeds SE ball C1 (VCC2 or a pulled-up GPIO)."),
 }
 for i in range(1, 6):
@@ -80,7 +80,7 @@ for i in range(1, 6):
 TESTPADS = {"TP21": "CC2 (via v96)", "TP29": "USB D+ (PA12)", "TP30": "USB D- (PA11), to USB-C back pin B4", "TP20": "CC1 (STUSB4500 pins 1/2, via v95)", "TP18": "+3V0 (SWD supply)", "TP24": "SWCLK", "TP25": "SWDIO", "TP26": "GND", "TP16": "VBUS (LDO EN/input)", "TP2": "Left button SW2 (via next to SW2)", "TP12": "Secure element ball D2 (via in the pad)",
             "TP28": "MCU NRST (pin 4), on C3 (confirmed by the owner)",
             "TP11": "Display D/C# (J1.5), via v24 to an inner layer", "TP22": "Display VCOMH (J1.9, C14)",
-            "TP14": "Display MOSI (J1.1)", "TP10": "Display CS# (SE ball C1, owner continuity)", "TP8": "MCU PA10 (v38, R3 pull-down); not on the display or the SE", "TP9": "Display panel VCC (C13, via v7)"}
+            "TP14": "Display MOSI (J1.1)", "TP10": "Display CS# (SE ball C1, owner continuity)", "TP8": "SE reset (MCU PA10, v38, R3 pull-down)", "TP9": "Display panel VCC (C13, via v7)"}
 
 # SE ball names (top view, A1 = silk-dot corner), from docs/secure_element.md
 SE = {b: "GND" for b in ("A1", "A2", "A5", "A6", "B2", "B3", "B4", "B5", "B6", "C6", "D6", "D1")}
@@ -126,7 +126,7 @@ NETS = {
     "DISP_DC": "Display D/C#: J1 pin 5 -> back lane along y=3.85 -> TP11 -> v24 -> SE ball C2 (owner continuity measurement).",
     "DISP_VCOMH": "Display VCOMH: J1 pin 9 -> C14 top pad (VCOMH capacitor, other pad to the ground pour) -> test pad TP22.",
     "DISP_MOSI": "Display MOSI = SE ball D3 only: D3 -> v20 -> back lane (y=11.33) -> around v38 -> v37 -> v32 -> TP14 -> J1 pin 1. No MCU pin on it.",
-    "MCU_PA10": "MCU PA10 (pin 20) -> v65 -> back -> v48 -> R3.2 (R3 pull-down) -> front neck -> v38 -> TP8. Reaches no SE ball and no display pin on the outer layers; function not identified.",
+    "SE_RST": "SE reset, driven by MCU PA10 (pin 20, owner): PA10 -> v65 -> back -> v48 -> R3.2 (R3 pull-down) -> front neck -> v38 -> TP8. No SE ball on the outer layers: continues on the middle layer to ball C3 or C4 (not measured, not drawn).",
     "SWDIO": "SWD data: MCU PA13 -> v64 -> back -> v68 -> v117 -> test pad TP25.",
     "SWCLK": "SWD clock: MCU PA14 -> v62 -> back -> test pad TP24 (medium).",
     "BTN_RIGHT": "Right button SW1 -> v89 -> back lane along the top edge -> TP1 (R2 pull-up via v59) -> v119 ... SE ball C5 (owner continuity measurement).",
